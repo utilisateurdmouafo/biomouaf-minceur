@@ -22,7 +22,16 @@ export async function expectNoHorizontalOverflow(page: Page) {
 export async function login(page: Page, phone: string) {
   await page.goto("/connexion");
   await page.locator('input[name="phone"]').fill(phone);
-  await page.getByRole("button", { name: /recevoir le code|get the code/i }).click();
+  // Supabase n'envoie qu'un code toutes les 5 s par numéro : on réessaie si besoin
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await page.getByRole("button", { name: /recevoir le code|get the code/i }).click();
+    const outcome = await Promise.race([
+      page.locator('input[name="code"]').waitFor().then(() => "code" as const),
+      page.locator("p[role=alert]").waitFor().then(() => "error" as const),
+    ]);
+    if (outcome === "code") break;
+    await page.waitForTimeout(3_000);
+  }
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: /valider|confirm/i }).click();
   await page.waitForURL((url) => !url.pathname.includes("connexion"));

@@ -142,5 +142,54 @@
     "rejected": "The shop could not confirm your payment: {reason}",
     "resubmit": "Send a new code",
     "paidWith": "Paid with {operator}, code {code}"
+  },
+  "pro": {
+    "nav": {
+      "orders": "Orders",
+      "stock": "Stock",
+      "deliveries": "My deliveries",
+      "agenda": "Schedule",
+      "availability": "Availability",
+      "clients": "Clients",
+      "quotes": "Quotes",
+      "products": "Products",
+      "team": "Team",
+      "places": "Shops and pickup points",
+      "zones": "Delivery zones",
+      "messages": "Messages"
+    },
+    "shop": {
+      "title": "Shop orders",
+      "filters": {
+        "a_verifier": "To check",
+        "a_traiter": "To handle",
+        "en_cours": "In progress",
+        "terminees": "Done"
+      },
+      "none": "No orders here.",
+      "validate": "Payment received: confirm",
+      "reject": "Reject payment",
+      "rejectReason": "Reason (shown to the client)",
+      "rejectPlaceholder": "E.g. code not found in our transactions",
+      "confirmReject": "Confirm rejection",
+      "verifyHint": "Check in your {operator} app that a {amount} transaction with code {code} was received.",
+      "prepare": "Mark as being prepared",
+      "assign": "Assign to a driver",
+      "chooseLivreur": "Choose an available driver",
+      "noLivreur": "No driver available right now.",
+      "ready": "Ready for pickup",
+      "pickedUp": "Picked up by client",
+      "ship": "Shipped by coach company",
+      "agency": "Company name",
+      "shipment": "Shipment number",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "stockTitle": "Shop stock",
+      "qty": "Quantity",
+      "saved": "Saved",
+      "error": "Action failed: {message}",
+      "order": "Order no. {number}",
+      "clientContact": "Client"
+    }
   }
 }

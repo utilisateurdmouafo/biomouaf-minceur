@@ -22,3 +22,7 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 4: Ruling: le client peut annuler tant que le paiement n'est pas validé (stock rendu) — conception : « annuler seulement avant de payer » ; ici « avant validation » car la boutique n'a encore rien préparé — si Dario veut interdire l'annulation dès la saisie du code, retirer le bouton.
 - Task 4: Ruling: test de commandes simultanées fait avec deux vraies connexions (tests/integration, `npm run test:integration`) en plus de pgTAP — pgTAP ne peut pas ouvrir deux transactions — aucun coût.
 - Task 4: complete (tests: supabase test db 21/21 ; vitest 18/18 ; intégration 1/1 ; playwright 9/9)
+- Task 5: Ruling: hébergement Render au lieu de Vercel (choix de Dario, 15/12) — `render.yaml` déployé depuis la branche `realisation` pendant les phases — aucun coût.
+- Task 5: Ruling: actions boutique en fonctions SQL (`validate_payment`, `assign_livreur`…) plutôt qu'en mises à jour directes — la base vérifie la boutique et le statut — aucun coût. Ajout de `mark_preparing` et `mark_shipped` (agence).
+- Task 5: Ruling: un livreur peut être rattaché à une boutique (`profiles.boutique_id`) ; sans boutique, il est visible de toutes — Douala et Yaoundé ont des équipes distinctes — aucun coût.
+- Task 5: complete (tests: supabase test db 33/33 ; vitest 19/19 ; playwright 13/13)

@@ -142,5 +142,54 @@
     "rejected": "La boutique n'a pas pu valider votre paiement : {reason}",
     "resubmit": "Envoyer un nouveau code",
     "paidWith": "Payé par {operator}, code {code}"
+  },
+  "pro": {
+    "nav": {
+      "orders": "Commandes",
+      "stock": "Stock",
+      "deliveries": "Mes livraisons",
+      "agenda": "Agenda",
+      "availability": "Disponibilités",
+      "clients": "Clients",
+      "quotes": "Devis",
+      "products": "Produits",
+      "team": "Équipe",
+      "places": "Boutiques et retraits",
+      "zones": "Zones de livraison",
+      "messages": "Messages"
+    },
+    "shop": {
+      "title": "Commandes de la boutique",
+      "filters": {
+        "a_verifier": "À vérifier",
+        "a_traiter": "À traiter",
+        "en_cours": "En cours",
+        "terminees": "Terminées"
+      },
+      "none": "Aucune commande ici.",
+      "validate": "Paiement reçu : valider",
+      "reject": "Refuser le paiement",
+      "rejectReason": "Motif du refus (visible par le client)",
+      "rejectPlaceholder": "Ex. : code introuvable dans nos transactions",
+      "confirmReject": "Confirmer le refus",
+      "verifyHint": "Vérifiez dans votre application {operator} qu'une transaction de {amount} avec le code {code} a bien été reçue.",
+      "prepare": "Marquer « en préparation »",
+      "assign": "Confier à un livreur",
+      "chooseLivreur": "Choisir un livreur disponible",
+      "noLivreur": "Aucun livreur disponible pour l'instant.",
+      "ready": "Prête à retirer",
+      "pickedUp": "Retirée par le client",
+      "ship": "Expédiée par agence",
+      "agency": "Nom de l'agence",
+      "shipment": "Numéro d'expédition",
+      "call": "Appeler",
+      "whatsapp": "WhatsApp",
+      "stockTitle": "Stock de la boutique",
+      "qty": "Quantité",
+      "saved": "Enregistré",
+      "error": "Action impossible : {message}",
+      "order": "Commande n° {number}",
+      "clientContact": "Client"
+    }
   }
 }

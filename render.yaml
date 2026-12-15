@@ -1,0 +1,26 @@
+# Déploiement sur Render (Blueprint). Les valeurs secrètes se saisissent dans le tableau de bord Render.
+services:
+  - type: web
+    name: biomouaf-minceur
+    runtime: node
+    region: frankfurt
+    plan: starter
+    # Branche de travail pendant la réalisation ; passer à main à la mise en ligne
+    branch: realisation
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false

@@ -34,3 +34,22 @@ insert into zone_quarters (zone_id, quarter) values
   ('00000000-0000-0000-0000-0000000000e2', 'Bastos'), ('00000000-0000-0000-0000-0000000000e2', 'Mvan'),
   ('00000000-0000-0000-0000-0000000000e3', 'Akwa'), ('00000000-0000-0000-0000-0000000000e3', 'Bonapriso'),
   ('00000000-0000-0000-0000-0000000000e4', 'Tout Bafoussam');
+
+-- Comptes de démonstration (connexion locale avec le code 123456)
+insert into auth.users (id, instance_id, aud, role, phone, phone_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data,
+                        email, confirmation_token, recovery_token, email_change_token_new, email_change, phone_change, phone_change_token, email_change_token_current, reauthentication_token)
+select id::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', phone, now(), now(), now(),
+       '{"provider":"phone","providers":["phone"]}', '{}', null, '', '', '', '', '', '', '', ''
+from (values
+  ('00000000-0000-0000-0000-0000000000d2', '237690000002'),  -- diététicien Yaoundé
+  ('00000000-0000-0000-0000-0000000000a3', '237690000003'),  -- boutique Yaoundé
+  ('00000000-0000-0000-0000-0000000000d4', '237690000004'),  -- livreur Yaoundé
+  ('00000000-0000-0000-0000-0000000000a5', '237690000005'),  -- gérant
+  ('00000000-0000-0000-0000-0000000000d1', '237690000001')   -- diététicienne principale
+) as u(id, phone);
+
+update profiles set role = 'dieteticien', boutique_id = '00000000-0000-0000-0000-0000000000b1', full_name = 'Diététicien Yaoundé' where id = '00000000-0000-0000-0000-0000000000d2';
+update profiles set role = 'boutique', boutique_id = '00000000-0000-0000-0000-0000000000b1', full_name = 'Boutique Odza' where id = '00000000-0000-0000-0000-0000000000a3';
+update profiles set role = 'livreur', boutique_id = '00000000-0000-0000-0000-0000000000b1', full_name = 'Livreur Yaoundé', available = true where id = '00000000-0000-0000-0000-0000000000d4';
+update profiles set role = 'gerant', full_name = 'Gérant' where id = '00000000-0000-0000-0000-0000000000a5';
+update profiles set role = 'dieteticienne_principale', full_name = 'Diététicienne principale' where id = '00000000-0000-0000-0000-0000000000d1';
