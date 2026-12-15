@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { prepareProductPhoto } from "@/lib/photo";
 import { getProfile } from "@/lib/auth";
+import { brand } from "@/config/brand";
 
 /** Toutes les actions d'administration sont réservées au gérant (vérifié avant tout travail, en plus des règles de la base). */
 async function assertGerant() {
@@ -33,7 +34,7 @@ function done(error: { message: string; code?: string } | null, id?: string): Fo
 const productSchema = z.object({
   id: optGuid,
   name_fr: req(120), name_en: text(120), desc_fr: text(4000), desc_en: text(4000),
-  price_fcfa: int(0), position: int(0), active: bool,
+  price_fcfa: int(0), position: int(0), active: bool, category_id: optGuid.optional(),
 });
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
@@ -105,6 +106,21 @@ export async function movePhoto(imageId: string, dir: -1 | 1) {
   [ids[at], ids[to]] = [ids[to], ids[at]];
   await Promise.all(ids.map((id, position) => supabase.from("product_images").update({ position }).eq("id", id)));
   revalidatePath("/", "layout");
+}
+
+// Espaces (catégories) ----------------------------------------------------------
+export async function saveSpace(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
+  const i = z.object({ id: optGuid, name_fr: req(80), name_en: text(80), desc_fr: text(300), desc_en: text(300), position: int(0), active: bool })
+    .safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const { id, ...row } = i.data;
+  const values = { ...row, name_en: row.name_en || row.name_fr, desc_en: row.desc_en || row.desc_fr };
+  const supabase = await createClient();
+  const { error } = id
+    ? await supabase.from("categories").update(values).eq("id", id)
+    : await supabase.from("categories").insert({ ...values, slug: slugify(row.name_fr.replace(new RegExp(`^${brand.shortName}\\s+`, "i"), "")) });
+  return done(error);
 }
 
 // Boutiques et points de retrait ---------------------------------------------

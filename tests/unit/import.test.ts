@@ -13,14 +13,22 @@ describe("import des produits", () => {
 
   it("transforme les lignes en produits, avec les erreurs par ligne", () => {
     const { products, errors } = toProductRows([
-      { nom_fr: "Thé Minceur", prix_fcfa: "12 500", photos: "the-1.jpg | the-2.jpg", visible: "oui" },
+      { nom_fr: "Thé Minceur", prix_fcfa: "12 500", photos: "the-1.jpg | the-2.jpg", visible: "oui", espace: "Beauty Hair" },
       { nom_fr: "", prix_fcfa: "1000" },
       { nom_fr: "Gélules", prix_fcfa: "abc" },
     ]);
     expect(products).toEqual([{
       slug: "the-minceur", name_fr: "Thé Minceur", name_en: "Thé Minceur", desc_fr: "", desc_en: "",
-      price_fcfa: 12500, position: 0, active: true, photos: ["the-1.jpg", "the-2.jpg"],
+      price_fcfa: 12500, position: 0, active: true, photos: ["the-1.jpg", "the-2.jpg"], espace: "beauty-hair",
     }]);
     expect(errors).toEqual(["ligne 3 : nom_fr manquant", "ligne 4 : prix_fcfa invalide (abc)"]);
+  });
+
+  it("reconnaît l'espace par son nom, avec ou sans « Biomouaf » et les accents", () => {
+    const { products } = toProductRows([
+      { nom_fr: "A", prix_fcfa: "1", espace: "Biomouaf Santé" },
+      { nom_fr: "B", prix_fcfa: "1" },
+    ]);
+    expect(products.map((p) => p.espace)).toEqual(["sante", undefined]);
   });
 });

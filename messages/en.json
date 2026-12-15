@@ -19,9 +19,11 @@
   "home": {
     "bookAppointment": "Book an appointment",
     "requestQuote": "Request a quote",
-    "tagline": "Natural slimming products and dietitian follow-up, across Cameroon.",
+    "tagline": "Biomouaf Solution, the wellness solution for women.",
     "products": "Our products",
-    "empty": "Products are coming soon."
+    "empty": "Products are coming soon.",
+    "allSpaces": "All",
+    "spaces": "Our spaces"
   },
   "login": {
     "title": "Sign in",
@@ -162,7 +164,8 @@
       "places": "Shops and pickup points",
       "zones": "Delivery zones",
       "messages": "Messages",
-      "settings": "Settings"
+      "settings": "Settings",
+      "spaces": "Spaces"
     },
     "shop": {
       "title": "Shop orders",
@@ -485,7 +488,12 @@
     "settingsTitle": "Settings",
     "priceBilan": "Assessment price (FCFA)",
     "priceSuivi": "Follow-up price (FCFA)",
-    "slotMinutes": "Slot length (minutes)"
+    "slotMinutes": "Slot length (minutes)",
+    "spacesTitle": "Shop spaces",
+    "spacesHelp": "Spaces group products (Slimming, Health…). A hidden space disappears from the site.",
+    "newSpace": "New space",
+    "space": "Space",
+    "noSpace": "None"
   },
   "legal": {
     "privacyLink": "Privacy",

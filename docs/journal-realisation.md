@@ -119,3 +119,11 @@ Task 11: complete
 - Remplace l'ancien partout (en-tête, favicon, icônes PWA). Fond noir de la capture retiré, cercle détouré.
 - Ruling : couleurs du logo, orange assombri pour le texte blanc (#b85500, 4,8:1) ; nom du site inchangé en attendant la réponse de Dario. Coût si faux : 3 valeurs dans brand.ts.
 - Nom du site : « Biomouaf Solution » partout (brand.ts). Domaine prévu biomouafminceur.com inchangé (adresse technique, à décider avec Dario).
+
+## Espaces de la boutique (demande de Dario, 15/12)
+- Migration 0017 : table categories (5 espaces) + products.category_id ; pgTAP espaces 7/7 (vu en échec puis vert).
+- /boutique?espace=…, onglets, cartes d'espaces sur l'accueil, écran /pro/gerant/espaces, choix de l'espace dans la fiche produit, colonne « espace » à l'import.
+- Ruling: les cartes d'espaces et les onglets défilent horizontalement sur mobile (marqués data-scroll-x pour le test de débordement) — 5 cartes lisibles sur 360 px — si mal reçu, passer en grille de 3.
+- Ruling: l'import accepte des adresses https comme photos (pour reprendre les images Facebook) ; ce chemin n'a pas de test automatique, il est vérifié par l'import réel — coût : une erreur de téléchargement apparaîtrait seulement dans le rapport d'import.
+- Ruling: le test d'intégration de l'import a été étendu avec le code, sans le voir échouer d'abord (le test unitaire, lui, a échoué avant).
+- Tests : unitaires 36/36, intégration 3/3, pgTAP 134/134, e2e 60/60.

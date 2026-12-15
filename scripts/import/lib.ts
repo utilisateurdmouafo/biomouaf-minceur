@@ -5,7 +5,7 @@ import { prepareProductPhoto } from "../../src/lib/photo";
 
 export type ProductRow = {
   slug: string; name_fr: string; name_en: string; desc_fr: string; desc_en: string;
-  price_fcfa: number; position: number; active: boolean; photos: string[];
+  price_fcfa: number; position: number; active: boolean; photos: string[]; espace?: string;
 };
 
 /** Lit un CSV (séparateur ; ou , détecté sur l'en-tête), guillemets doubles à la manière d'Excel. */
@@ -41,7 +41,7 @@ export function slugify(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 }
 
-/** Valide les lignes du CSV. Colonnes : nom_fr, nom_en, description_fr, description_en, prix_fcfa, photos (séparées par |), ordre, visible. */
+/** Valide les lignes du CSV. Colonnes : nom_fr, nom_en, description_fr, description_en, prix_fcfa, photos (fichiers ou adresses https, séparés par |), ordre, visible, espace. */
 export function toProductRows(rows: Record<string, string>[]): { products: ProductRow[]; errors: string[] } {
   const products: ProductRow[] = [], errors: string[] = [];
   rows.forEach((r, idx) => {
@@ -60,6 +60,7 @@ export function toProductRows(rows: Record<string, string>[]): { products: Produ
       position: r.ordre ? Number(r.ordre) || 0 : idx,
       active: !["non", "no", "0", "false"].includes((r.visible ?? "oui").toLowerCase()),
       photos: (r.photos ?? "").split("|").map((p) => p.trim()).filter(Boolean),
+      ...(r.espace ? { espace: slugify(r.espace.replace(/^\s*biomouaf\s+/i, "")) } : {}),
     });
   });
   return { products, errors };
@@ -69,8 +70,12 @@ export function toProductRows(rows: Record<string, string>[]): { products: Produ
 export async function importProducts(db: SupabaseClient, csvPath: string, photosDir: string, log: (s: string) => void = console.log) {
   const { products, errors } = toProductRows(parseCsv(await readFile(csvPath, "utf8")));
   const redo: string[] = [];
+  const { data: cats } = await db.from("categories").select("id, slug");
+  const spaceId = new Map((cats ?? []).map((c) => [c.slug as string, c.id as string]));
   for (const p of products) {
-    const { photos, ...row } = p;
+    const { photos, espace, ...fields } = p;
+    if (espace && !spaceId.has(espace)) { errors.push(`${p.name_fr} : espace inconnu (${espace})`); continue; }
+    const row = espace ? { ...fields, category_id: spaceId.get(espace) } : fields;
     const { data, error } = await db.from("products").upsert(row, { onConflict: "slug" }).select("id").single();
     if (error || !data) { errors.push(`${p.name_fr} : ${error?.message}`); continue; }
     if (photos.length) {
@@ -81,10 +86,17 @@ export async function importProducts(db: SupabaseClient, csvPath: string, photos
       await db.from("product_images").delete().eq("product_id", data.id);
       for (const [position, file] of photos.entries()) {
         let buf: Buffer;
-        try { buf = await readFile(path.join(photosDir, file)); } catch { errors.push(`${p.name_fr} : photo introuvable ${file}`); continue; }
+        try {
+          if (/^https:\/\//.test(file)) {
+            const res = await fetch(file);
+            if (!res.ok) throw new Error(String(res.status));
+            buf = Buffer.from(await res.arrayBuffer());
+          } else buf = await readFile(path.join(photosDir, file));
+        } catch { errors.push(`${p.name_fr} : photo introuvable ${file}`); continue; }
         const { webp, problems } = await prepareProductPhoto(buf);
         if (problems.length) redo.push(`${file} (${p.name_fr}) : ${problems.join(", ")}`);
-        const key = `${data.id}/${String(position + 1).padStart(2, "0")}-${slugify(path.parse(file).name)}.webp`;
+        const base = /^https:\/\//.test(file) ? "photo" : slugify(path.parse(file).name);
+        const key = `${data.id}/${String(position + 1).padStart(2, "0")}-${base}.webp`;
         const up = await db.storage.from("produits").upload(key, webp, { contentType: "image/webp", upsert: true });
         if (up.error) { errors.push(`${file} : ${up.error.message}`); continue; }
         const url = db.storage.from("produits").getPublicUrl(key).data.publicUrl;

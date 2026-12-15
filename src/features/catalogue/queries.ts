@@ -22,10 +22,30 @@ function toCard(r: Row, locale: Locale): ProductCard {
 
 const COLS = "id, slug, name_fr, name_en, desc_fr, desc_en, price_fcfa, product_images(url, position)";
 
-/** Produits actifs, dans l'ordre choisi par le gérant (la RLS cache les inactifs). */
-export async function getProducts(locale: Locale): Promise<ProductCard[]> {
+export type Space = { id: string; slug: string; name: string; description: string; image: string | null };
+
+/** Espaces actifs (Minceur, Santé…), avec la photo du premier produit visible pour illustrer la carte. */
+export async function getSpaces(locale: Locale): Promise<Space[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("products").select(COLS).eq("active", true).order("position").order("name_fr");
+  const { data, error } = await supabase.from("categories")
+    .select("id, slug, name_fr, name_en, desc_fr, desc_en, products(position, active, product_images(url, position))")
+    .eq("active", true).order("position");
+  if (error) throw error;
+  type R = { id: string; slug: string; name_fr: string; name_en: string; desc_fr: string; desc_en: string;
+    products: { position: number; active: boolean; product_images: { url: string; position: number }[] }[] };
+  return (data as R[]).map((c) => {
+    const first = c.products.filter((p) => p.active && p.product_images.length).sort((a, b) => a.position - b.position)[0];
+    const img = first ? [...first.product_images].sort((a, b) => a.position - b.position)[0].url : null;
+    return { id: c.id, slug: c.slug, name: locale === "en" ? c.name_en : c.name_fr, description: locale === "en" ? c.desc_en : c.desc_fr, image: img };
+  });
+}
+
+/** Produits actifs, dans l'ordre choisi par le gérant (la RLS cache les inactifs), éventuellement d'un seul espace. */
+export async function getProducts(locale: Locale, spaceId?: string): Promise<ProductCard[]> {
+  const supabase = await createClient();
+  let q = supabase.from("products").select(COLS).eq("active", true);
+  if (spaceId) q = q.eq("category_id", spaceId);
+  const { data, error } = await q.order("position").order("name_fr");
   if (error) throw error;
   return (data as Row[]).map((r) => toCard(r, locale));
 }

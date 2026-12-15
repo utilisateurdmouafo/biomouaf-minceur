@@ -61,3 +61,6 @@ select '00000000-0000-0000-0000-0000000000d2',
        ((current_date + d)::timestamp + time '09:00') at time zone 'Africa/Douala',
        ((current_date + d)::timestamp + time '12:00') at time zone 'Africa/Douala'
 from generate_series(1, 14) d;
+
+-- Produits de démonstration rangés dans l'espace Minceur
+update products set category_id = (select id from categories where slug = 'minceur') where id::text like '00000000-0000-0000-0000-0000000000f%';

@@ -1,0 +1,44 @@
+import { expect, test } from "@playwright/test";
+import { expectNoHorizontalOverflow, login } from "./helpers";
+import { sql } from "./db";
+
+test("l'accueil montre les 5 espaces et un espace ne montre que ses produits", async ({ page }) => {
+  const [{ id: sante }] = await sql`select id from categories where slug = 'sante'`;
+  await sql`update products set category_id = ${sante} where slug = 'produit-demo-2'`;
+  await page.goto("/");
+  const spaces = page.getByTestId("space-card");
+  await expect(spaces).toHaveCount(5);
+  await expect(page.getByText("la solution pour le bien-être de la femme")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await spaces.filter({ hasText: "Biomouaf Santé" }).click();
+  await expect(page).toHaveURL(/\/boutique\?espace=sante/);
+  await expect(page.getByRole("heading", { name: "Biomouaf Santé" })).toBeVisible();
+  await expect(page.getByTestId("product-card")).toHaveCount(1);
+  await expect(page.getByTestId("product-card")).toContainText("Produit démo 2");
+  await page.getByRole("link", { name: "Tout", exact: true }).click();
+  await expect(page.getByTestId("product-card").filter({ hasText: "Produit démo 1" })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await sql`update products set category_id = (select id from categories where slug = 'minceur') where slug = 'produit-demo-2'`;
+});
+
+test("le gérant renomme un espace et range un produit dedans", async ({ page }) => {
+  await login(page, "690000005");
+  await page.goto("/pro/gerant/espaces");
+  await expectNoHorizontalOverflow(page);
+  const form = page.getByTestId("space-form").filter({ has: page.locator('input[value="Biomouaf Fitness"]') });
+  await form.locator('input[name="name_fr"]').fill("Biomouaf Fitness Pro");
+  await form.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(form.getByRole("status")).toContainText("Enregistré");
+  const [{ name_fr }] = await sql`select name_fr from categories where slug = 'fitness'`;
+  expect(name_fr).toBe("Biomouaf Fitness Pro");
+
+  await page.goto("/pro/gerant/produits/00000000-0000-0000-0000-0000000000f3");
+  const pf = page.getByTestId("product-form");
+  await pf.getByLabel("Espace").selectOption({ label: "Biomouaf Fitness Pro" });
+  await pf.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(pf.getByRole("status")).toContainText("Enregistré");
+  const [{ slug }] = await sql`select c.slug from products p join categories c on c.id = p.category_id where p.id = '00000000-0000-0000-0000-0000000000f3'`;
+  expect(slug).toBe("fitness");
+  await sql`update categories set name_fr = 'Biomouaf Fitness' where slug = 'fitness'`;
+  await sql`update products set category_id = (select id from categories where slug = 'minceur') where id = '00000000-0000-0000-0000-0000000000f3'`;
+});

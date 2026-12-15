@@ -19,9 +19,11 @@
   "home": {
     "bookAppointment": "Prendre rendez-vous",
     "requestQuote": "Demander un devis",
-    "tagline": "Produits minceur naturels et suivi avec un diététicien, partout au Cameroun.",
+    "tagline": "Biomouaf Solution, la solution pour le bien-être de la femme.",
     "products": "Nos produits",
-    "empty": "Les produits arrivent bientôt."
+    "empty": "Les produits arrivent bientôt.",
+    "allSpaces": "Tout",
+    "spaces": "Nos espaces"
   },
   "login": {
     "title": "Connexion",
@@ -162,7 +164,8 @@
       "places": "Boutiques et retraits",
       "zones": "Zones de livraison",
       "messages": "Messages",
-      "settings": "Réglages"
+      "settings": "Réglages",
+      "spaces": "Espaces"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -485,7 +488,12 @@
     "settingsTitle": "Réglages",
     "priceBilan": "Prix du bilan (FCFA)",
     "priceSuivi": "Prix du suivi (FCFA)",
-    "slotMinutes": "Durée d'un créneau (minutes)"
+    "slotMinutes": "Durée d'un créneau (minutes)",
+    "spacesTitle": "Espaces de la boutique",
+    "spacesHelp": "Les espaces regroupent les produits (Minceur, Santé…). Un espace masqué disparaît du site.",
+    "newSpace": "Nouvel espace",
+    "space": "Espace",
+    "noSpace": "Aucun"
   },
   "legal": {
     "privacyLink": "Confidentialité",

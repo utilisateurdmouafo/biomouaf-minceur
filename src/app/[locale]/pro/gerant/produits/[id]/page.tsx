@@ -13,7 +13,10 @@ export default async function ProductEdit({ params }: { params: Promise<{ locale
   await requireRole(["gerant"], "/pro/gerant/produits");
   const t = await getTranslations("admin");
   const supabase = await createClient();
-  const { data: p } = await supabase.from("products").select("*, product_images(id, url, position)").eq("id", id).maybeSingle();
+  const [{ data: p }, { data: spaces }] = await Promise.all([
+    supabase.from("products").select("*, product_images(id, url, position)").eq("id", id).maybeSingle(),
+    supabase.from("categories").select("id, name_fr").order("position"),
+  ]);
   if (!p) notFound();
   const images = [...p.product_images].sort((a: { position: number }, b: { position: number }) => a.position - b.position);
   return (
@@ -26,6 +29,12 @@ export default async function ProductEdit({ params }: { params: Promise<{ locale
           <Field label={t("nameFr")}><input name="name_fr" required defaultValue={p.name_fr} className="input" /></Field>
           <Field label={t("nameEn")}><input name="name_en" defaultValue={p.name_en} className="input" /></Field>
         </div>
+        <Field label={t("space")}>
+          <select name="category_id" defaultValue={p.category_id ?? ""} className="input">
+            <option value="">{t("noSpace")}</option>
+            {(spaces ?? []).map((s) => <option key={s.id} value={s.id}>{s.name_fr}</option>)}
+          </select>
+        </Field>
         <Field label={t("descFr")}><textarea name="desc_fr" rows={5} defaultValue={p.desc_fr} className="input min-h-28 py-2" /></Field>
         <Field label={t("descEn")}><textarea name="desc_en" rows={5} defaultValue={p.desc_en} className="input min-h-28 py-2" /></Field>
         <div className="grid grid-cols-2 gap-2">

@@ -23,19 +23,19 @@ it("importe un produit avec ses photos, signale la photo trop petite, et met à 
     .composite([{ input: Buffer.from('<svg width="500" height="500"><rect x="100" y="100" width="300" height="300" fill="#000"/></svg>') }])
     .jpeg().toFile(path.join(dir, "petite.jpg"));
   const csv = path.join(dir, "produits.csv");
-  await writeFile(csv, `slug;nom_fr;nom_en;prix_fcfa;photos;visible\n${slug};Tisane test;Test tea;9 000;grande.jpg | petite.jpg;non\n`);
+  await writeFile(csv, `slug;nom_fr;nom_en;prix_fcfa;photos;visible;espace\n${slug};Tisane test;Test tea;9 000;grande.jpg | petite.jpg;non;Santé\n`);
 
   const r = await importProducts(db, csv, dir, () => {});
   expect(r.errors).toEqual([]);
-  const [p] = await sql`select id, name_en, price_fcfa, active from products where slug = ${slug}`;
-  expect([p.name_en, p.price_fcfa, p.active]).toEqual(["Test tea", 9000, false]);
+  const [p] = await sql`select p.id, p.name_en, p.price_fcfa, p.active, c.slug as espace from products p left join categories c on c.id = p.category_id where p.slug = ${slug}`;
+  expect([p.name_en, p.price_fcfa, p.active, p.espace]).toEqual(["Test tea", 9000, false, "sante"]);
   const imgs = await sql`select url from product_images where product_id = ${p.id} order by position`;
   expect(imgs).toHaveLength(2);
   expect(await readFile(path.join(dir, "photos-a-refaire.txt"), "utf8")).toContain("petite.jpg (Tisane test) : trop_petite");
 
   await writeFile(csv, `slug;nom_fr;prix_fcfa;photos\n${slug};Tisane test;9 500;grande.jpg\n`);
   await importProducts(db, csv, dir, () => {});
-  const [again] = await sql`select id, price_fcfa from products where slug = ${slug}`;
-  expect([again.id, again.price_fcfa]).toEqual([p.id, 9500]);
+  const [again] = await sql`select p.id, p.price_fcfa, c.slug as espace from products p left join categories c on c.id = p.category_id where p.slug = ${slug}`;
+  expect([again.id, again.price_fcfa, again.espace]).toEqual([p.id, 9500, "sante"]); // sans colonne espace, l'espace reste
   expect(await sql`select 1 from product_images where product_id = ${p.id}`).toHaveLength(1);
 });
