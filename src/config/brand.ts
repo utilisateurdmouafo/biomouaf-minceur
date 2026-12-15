@@ -6,12 +6,15 @@ export const brand = {
   name: "Biomouaf Minceur",
   shortName: "Biomouaf",
   domain: "biomouafminceur.com",
-  logo: "/brand/logo.svg",
+  logo: "/brand/logo-256.webp",
+  icons: { png192: "/brand/icon-192.png", png512: "/brand/icon-512.png", apple: "/brand/apple-icon.png" },
   colors: {
-    primary: "#3f8f29", // vert feuille
-    primaryDark: "#2c6a1c",
-    accent: "#c4682a", // brun orangé
-    background: "#fbf8f1", // fond clair
+    // Accordées au logo : vert foncé, vert feuille, orange (assombris juste assez pour un texte blanc lisible)
+    primary: "#467a0c", // vert feuille
+    primaryDark: "#2f540a", // vert foncé
+    leaf: "#54900c", // vert feuille du logo, décoratif
+    accent: "#c4501a", // orange du logo
+    background: "#fbfaf5",
     text: "#1f2a1a",
   },
   contact: {

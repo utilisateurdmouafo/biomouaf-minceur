@@ -14,7 +14,7 @@ export async function Header() {
     <header className="sticky top-0 z-20 border-b border-black/5 bg-bg/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2" aria-label={brand.name}>
-          <Image src={brand.logo} alt="" width={36} height={36} priority />
+          <Image src={brand.logo} alt="" width={44} height={44} priority />
           <span className="truncate text-base font-bold text-primary">{brand.shortName}</span>
         </Link>
         <nav className="ml-auto flex items-center gap-1">

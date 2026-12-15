@@ -44,7 +44,7 @@ export function LoginForm({ next }: { next: string | null }) {
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("phone")}</span>
         <div className="flex items-center gap-2">
-          <span className="rounded-xl bg-black/5 px-3 py-2.5 text-sm">+237</span>
+          <span className="shrink-0 whitespace-nowrap rounded-xl bg-black/5 px-3 py-2.5 text-sm">+237</span>
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required className="input" placeholder={t("phonePlaceholder")} value={phone} onChange={(e) => setPhone(e.target.value)} />
         </div>
       </label>

@@ -38,7 +38,12 @@
     "sending": "Envoi…",
     "name": "Votre nom",
     "namePrompt": "Comment vous appelez-vous ?",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "google": "Continuer avec Google",
+    "googleRedirect": "Ouverture de Google…",
+    "googleIntro": "Un clic avec votre compte Google, sans mot de passe.",
+    "googleError": "La connexion avec Google n'a pas abouti. Réessayez.",
+    "orPhone": "ou avec votre numéro (tests)"
   },
   "footer": {
     "contact": "Contact",

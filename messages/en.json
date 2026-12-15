@@ -38,7 +38,12 @@
     "sending": "Sending…",
     "name": "Your name",
     "namePrompt": "What is your name?",
-    "save": "Save"
+    "save": "Save",
+    "google": "Continue with Google",
+    "googleRedirect": "Opening Google…",
+    "googleIntro": "One click with your Google account, no password.",
+    "googleError": "Google sign-in did not complete. Please try again.",
+    "orPhone": "or with your number (testing)"
   },
   "footer": {
     "contact": "Contact",

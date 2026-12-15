@@ -47,3 +47,11 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Ruling : le devis choisit la boutique qui encaisse (ses numéros Orange/MTN sont montrés au client). Coût si faux : un champ en moins dans le formulaire de réponse.
 - Tests : pgTAP 77/77, unitaires 20/20, intégration 2/2, e2e 21/21, eslint propre.
 Task 9: complete
+
+## Logo et connexion Google (demandes de Dario du 15/12)
+- Logo fourni intégré : fond blanc rendu transparent, signature en bas à gauche retirée, en-tête (webp 256), favicon.ico, icônes PWA 192/512, apple-icon.
+- Ruling : couleurs prises du logo mais assombries juste assez pour un texte blanc lisible (vert #467a0c, vert foncé #2f540a, orange #c4501a) — l'orange vif du logo (#f86c24) n'atteint que 2,9:1 de contraste. Coût si faux : changer 3 valeurs dans brand.ts.
+- Connexion Google en un clic (Supabase OAuth, retour sur /api/auth/callback). Le nom Google remplit le profil (migration 0010).
+- Ruling : le formulaire par numéro n'est affiché que si NEXT_PUBLIC_PHONE_LOGIN=1 (local et tests) ; en ligne il est caché tant qu'aucun envoi de code n'est branché. Coût si faux : une variable à poser sur Render.
+- Ruling : un client Google n'a pas de téléphone dans son profil ; il le donne à la commande (champ déjà obligatoire). Coût si faux : demander le numéro après la première connexion.
+- Tests : pgTAP 80/80, e2e 23/23, unitaires 20/20, eslint propre.

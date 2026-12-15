@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: t("title", { brand: brand.name }), template: `%s · ${brand.name}` },
     description: t("description"),
-    icons: { icon: brand.logo },
+    icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: brand.icons.png192, type: "image/png" }], apple: brand.icons.apple },
     manifest: "/manifest.webmanifest",
   };
 }
