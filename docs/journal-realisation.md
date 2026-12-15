@@ -114,3 +114,7 @@ Task 11: complete
 - Final: minor (deferred): M8 pas de rappel pour un rendez-vous du lendemain pris après 18 h.
 - Final: Ruling (déclinés par le relecteur) : désactiver le fournisseur e-mail dans Supabase en ligne (seul Google sert) — à faire par Dario ; pg_cron en ligne : migration 0013 passée avec succès en CI.
 - Tests : pgTAP 127/127, unitaires 35/35, intégration 3/3, e2e 58/58, eslint propre.
+
+## Nouveau logo « BiO MOUAF SOLUTION » (15/12, 19 h 33)
+- Remplace l'ancien partout (en-tête, favicon, icônes PWA). Fond noir de la capture retiré, cercle détouré.
+- Ruling : couleurs du logo, orange assombri pour le texte blanc (#b85500, 4,8:1) ; nom du site inchangé en attendant la réponse de Dario. Coût si faux : 3 valeurs dans brand.ts.

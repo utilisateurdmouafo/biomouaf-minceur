@@ -9,11 +9,11 @@ export const brand = {
   logo: "/brand/logo-256.webp",
   icons: { png192: "/brand/icon-192.png", png512: "/brand/icon-512.png", apple: "/brand/apple-icon.png" },
   colors: {
-    // Accordées au logo : vert foncé, vert feuille, orange (assombris juste assez pour un texte blanc lisible)
-    primary: "#467a0c", // vert feuille
-    primaryDark: "#2f540a", // vert foncé
-    leaf: "#54900c", // vert feuille du logo, décoratif
-    accent: "#c4501a", // orange du logo
+    // Accordées au logo : vert foncé, orange, vert feuille (orange assombri juste assez pour un texte blanc lisible)
+    primary: "#0a7a2a", // vert du logo
+    primaryDark: "#065a1e",
+    leaf: "#88b808", // feuille du logo, décoratif
+    accent: "#b85500", // orange du logo
     background: "#fbfaf5",
     text: "#1f2a1a",
   },
