@@ -26,3 +26,5 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 5: Ruling: actions boutique en fonctions SQL (`validate_payment`, `assign_livreur`…) plutôt qu'en mises à jour directes — la base vérifie la boutique et le statut — aucun coût. Ajout de `mark_preparing` et `mark_shipped` (agence).
 - Task 5: Ruling: un livreur peut être rattaché à une boutique (`profiles.boutique_id`) ; sans boutique, il est visible de toutes — Douala et Yaoundé ont des équipes distinctes — aucun coût.
 - Task 5: complete (tests: supabase test db 33/33 ; vitest 19/19 ; playwright 13/13)
+- Task 6: Ruling: une livraison déjà « en route » ne peut plus être réattribuée par la boutique — évite qu'un colis change de livreur en chemin — la boutique appelle le livreur si besoin.
+- Task 6: complete (tests: supabase test db 43/43 ; playwright 15/15)

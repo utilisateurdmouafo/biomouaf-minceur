@@ -1,7 +1,7 @@
 import postgres from "postgres";
 
 /** Accès direct à la base locale pour préparer les données des tests e2e. */
-export const sql = postgres(process.env.DATABASE_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres", { max: 2 });
+export const sql = postgres(process.env.DATABASE_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres", { max: 2, idle_timeout: 5 });
 
 export const SEED = {
   boutiqueYaounde: "00000000-0000-0000-0000-0000000000b1",

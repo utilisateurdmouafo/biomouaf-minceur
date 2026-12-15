@@ -190,6 +190,21 @@
       "error": "Action impossible : {message}",
       "order": "Commande n° {number}",
       "clientContact": "Client"
+    },
+    "livreur": {
+      "title": "Mes livraisons",
+      "available": "Je suis disponible",
+      "unavailable": "Je ne suis pas disponible",
+      "availableHint": "La boutique ne vous confie des livraisons que si vous êtes disponible.",
+      "none": "Aucune livraison pour l'instant.",
+      "enRoute": "Je suis en route",
+      "delivered": "Livré",
+      "call": "Appeler",
+      "whatsapp": "WhatsApp",
+      "map": "Itinéraire",
+      "done": "Livrées récemment",
+      "order": "Commande n° {number}",
+      "whatsappText": "Bonjour, je suis le livreur {brand} pour votre commande n° {number}. J'arrive bientôt."
     }
   }
 }

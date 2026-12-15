@@ -190,6 +190,21 @@
       "error": "Action failed: {message}",
       "order": "Order no. {number}",
       "clientContact": "Client"
+    },
+    "livreur": {
+      "title": "My deliveries",
+      "available": "I am available",
+      "unavailable": "I am not available",
+      "availableHint": "The shop only assigns deliveries to you when you are available.",
+      "none": "No deliveries right now.",
+      "enRoute": "I'm on my way",
+      "delivered": "Delivered",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "map": "Directions",
+      "done": "Recently delivered",
+      "order": "Order no. {number}",
+      "whatsappText": "Hello, I am the {brand} driver for your order no. {number}. I will arrive soon."
     }
   }
 }
