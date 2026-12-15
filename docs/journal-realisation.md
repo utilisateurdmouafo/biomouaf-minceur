@@ -16,3 +16,9 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 3: Ruling: `formatFcfa` utilise des espaces insécables (« 12 500 FCFA » ne se coupe jamais) — même rendu que le plan — aucun coût.
 - Task 3: Ruling: données de démo locales (supabase/seed.sql, public/demo/*) nommées « Produit démo » — le vrai catalogue vient de la tâche 11 (import) — jamais envoyées en production.
 - Task 3: complete (tests: vitest 18/18 ; playwright 7/7 à 360 px)
+- Task 4: Ruling: tables `delivery_zones`/`zone_quarters` créées dès la tâche 4 (prévues tâche 11) — le panier en a besoin pour calculer les frais ; l'écran de gestion reste en tâche 11 — aucun coût.
+- Task 4: Ruling: la zone porte la boutique qui la sert (au lieu de « Littoral → Douala, sinon Yaoundé ») et son mode (livreur ou agence) — même résultat, modifiable par le gérant comme le veut le plan — aucun coût.
+- Task 4: Ruling: statuts ajoutés `paiement_refuse` (le client renvoie un code) et `expediee` (envoi par agence) ; table `order_events` pour l'historique visible par le client — la conception veut le suivi de chaque étape et l'envoi par agence — aucun coût.
+- Task 4: Ruling: le client peut annuler tant que le paiement n'est pas validé (stock rendu) — conception : « annuler seulement avant de payer » ; ici « avant validation » car la boutique n'a encore rien préparé — si Dario veut interdire l'annulation dès la saisie du code, retirer le bouton.
+- Task 4: Ruling: test de commandes simultanées fait avec deux vraies connexions (tests/integration, `npm run test:integration`) en plus de pgTAP — pgTAP ne peut pas ouvrir deux transactions — aucun coût.
+- Task 4: complete (tests: supabase test db 21/21 ; vitest 18/18 ; intégration 1/1 ; playwright 9/9)

@@ -22,3 +22,15 @@ cross join generate_series(1, 3) as k;
 
 insert into stock (product_id, boutique_id, qty)
 select p.id, b.id, 50 from products p cross join boutiques b;
+
+-- Zones de livraison de démonstration
+insert into delivery_zones (id, city, name, fee_fcfa, boutique_id, method) values
+  ('00000000-0000-0000-0000-0000000000e1', 'Yaoundé', 'Proche', 1000, '00000000-0000-0000-0000-0000000000b1', 'livreur'),
+  ('00000000-0000-0000-0000-0000000000e2', 'Yaoundé', 'Moyenne', 1500, '00000000-0000-0000-0000-0000000000b1', 'livreur'),
+  ('00000000-0000-0000-0000-0000000000e3', 'Douala', 'Proche', 1000, '00000000-0000-0000-0000-0000000000b2', 'livreur'),
+  ('00000000-0000-0000-0000-0000000000e4', 'Bafoussam', 'Agence de voyage', 2500, '00000000-0000-0000-0000-0000000000b1', 'agence');
+insert into zone_quarters (zone_id, quarter) values
+  ('00000000-0000-0000-0000-0000000000e1', 'Odza'), ('00000000-0000-0000-0000-0000000000e1', 'Ekounou'),
+  ('00000000-0000-0000-0000-0000000000e2', 'Bastos'), ('00000000-0000-0000-0000-0000000000e2', 'Mvan'),
+  ('00000000-0000-0000-0000-0000000000e3', 'Akwa'), ('00000000-0000-0000-0000-0000000000e3', 'Bonapriso'),
+  ('00000000-0000-0000-0000-0000000000e4', 'Tout Bafoussam');
