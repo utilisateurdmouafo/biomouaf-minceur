@@ -21,7 +21,7 @@ export const brand = {
     address: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant, Yaoundé",
     phone: "+237674132043",
     email: "biomouafm@gmail.com",
-    facebook: "https://www.facebook.com/Biomouaf/",
+    facebook: "https://www.facebook.com/people/Biomouaf-Solution/61596337195611/",
   },
   country: {
     code: "CM",

@@ -18,3 +18,10 @@ describe("site réutilisable", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("liens de la marque", () => {
+  it("le lien Facebook pointe vers la page Biomouaf Solution", async () => {
+    const { brand } = await import("../../src/config/brand");
+    expect(brand.contact.facebook).toBe("https://www.facebook.com/people/Biomouaf-Solution/61596337195611/");
+  });
+});

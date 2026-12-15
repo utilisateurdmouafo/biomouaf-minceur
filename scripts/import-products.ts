@@ -14,6 +14,7 @@ if (!csv || !dir || !url || !key) {
   process.exit(1);
 }
 const db = createClient(url, key, { auth: { persistSession: false } });
-const { imported, errors, redo } = await importProducts(db, csv, dir);
-console.log(`\n${imported} produit(s) importé(s). ${redo.length} photo(s) à refaire (voir photos-a-refaire.txt).`);
-if (errors.length) { console.error("Problèmes :\n- " + errors.join("\n- ")); process.exit(2); }
+importProducts(db, csv, dir).then(({ imported, errors, redo }) => {
+  console.log(`\n${imported} produit(s) importé(s). ${redo.length} photo(s) à refaire (voir photos-a-refaire.txt).`);
+  if (errors.length) { console.error("Problèmes :\n- " + errors.join("\n- ")); process.exit(2); }
+});
