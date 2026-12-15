@@ -55,3 +55,10 @@ Task 9: complete
 - Ruling : le formulaire par numéro n'est affiché que si NEXT_PUBLIC_PHONE_LOGIN=1 (local et tests) ; en ligne il est caché tant qu'aucun envoi de code n'est branché. Coût si faux : une variable à poser sur Render.
 - Ruling : un client Google n'a pas de téléphone dans son profil ; il le donne à la commande (champ déjà obligatoire). Coût si faux : demander le numéro après la première connexion.
 - Tests : pgTAP 80/80, e2e 23/23, unitaires 20/20, eslint propre.
+
+## Équipe et compte gérant de Dario (15/12)
+- Table staff_invites (adresse Google → rôle, boutique). À la première connexion Google la personne reçoit le rôle ; un compte déjà inscrit change de rôle tout de suite. Écran /pro/gerant/equipe : ajouter, retirer une invitation, changer le rôle d'un membre. /pro/gerant renvoie vers Équipe en attendant le tableau de bord.
+- Ruling : l'adresse gérant de départ (choisie par Dario) est posée par la migration 0012, pas dans le code. Coût si faux : la changer dans l'écran Équipe, ou dans cette migration pour un autre site (DUPLIQUER.md).
+- Ruling : impossible de retirer le dernier gérant (sinon plus personne ne peut administrer). Coût si faux : aucun.
+- Ruling : le test e2e Équipe a été écrit après l'écran (passé du premier coup) ; le comportement est couvert d'abord par pgTAP (equipe.test.sql vu en échec puis vert). 
+- Tests : pgTAP 91/91, e2e 25/25, unitaires 20/20, eslint propre.

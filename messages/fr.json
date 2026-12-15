@@ -233,6 +233,36 @@
       "paymentToCheck": "Paiements de rendez-vous à vérifier",
       "paid": "Paiement reçu",
       "refused": "Refuser"
+    },
+    "team": {
+      "title": "Équipe",
+      "inviteTitle": "Ajouter une personne",
+      "inviteHelp": "Entrez son adresse Google. Elle aura ce rôle dès qu'elle se connecte avec « Continuer avec Google ».",
+      "email": "Adresse Google",
+      "role": "Rôle",
+      "boutique": "Boutique",
+      "invite": "Ajouter",
+      "invited": "Ajouté. Le rôle s'applique à sa connexion.",
+      "pendingTitle": "En attente de première connexion",
+      "pendingHelp": "Ces adresses recevront leur rôle à leur première connexion.",
+      "membersTitle": "Membres",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "remove": "Retirer",
+      "roles": {
+        "client": "Client (retirer de l'équipe)",
+        "dieteticien": "Diététicien",
+        "dieteticienne_principale": "Diététicienne principale",
+        "boutique": "Boutique",
+        "livreur": "Livreur",
+        "gerant": "Gérant (administrateur)"
+      },
+      "errors": {
+        "lastManager": "Il faut garder au moins un gérant.",
+        "needBoutique": "Choisissez la boutique.",
+        "badEmail": "Adresse invalide.",
+        "unknown": "Une erreur est survenue. Réessayez."
+      }
     }
   },
   "rdv": {

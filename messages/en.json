@@ -233,6 +233,36 @@
       "paymentToCheck": "Appointment payments to check",
       "paid": "Payment received",
       "refused": "Reject"
+    },
+    "team": {
+      "title": "Team",
+      "inviteTitle": "Add someone",
+      "inviteHelp": "Enter their Google address. They get this role as soon as they sign in with “Continue with Google”.",
+      "email": "Google address",
+      "role": "Role",
+      "boutique": "Shop",
+      "invite": "Add",
+      "invited": "Added. The role applies when they sign in.",
+      "pendingTitle": "Waiting for first sign-in",
+      "pendingHelp": "These addresses get their role on first sign-in.",
+      "membersTitle": "Members",
+      "save": "Save",
+      "saved": "Saved.",
+      "remove": "Remove",
+      "roles": {
+        "client": "Customer (remove from team)",
+        "dieteticien": "Dietitian",
+        "dieteticienne_principale": "Lead dietitian",
+        "boutique": "Shop",
+        "livreur": "Delivery rider",
+        "gerant": "Manager (admin)"
+      },
+      "errors": {
+        "lastManager": "At least one manager must remain.",
+        "needBoutique": "Choose the shop.",
+        "badEmail": "Invalid address.",
+        "unknown": "Something went wrong. Please try again."
+      }
     }
   },
   "rdv": {
