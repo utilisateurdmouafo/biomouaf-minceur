@@ -7,3 +7,9 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 1: Ruling: numéros Orange Money / MTN par boutique ajoutés dès la tâche 1 (colonnes de `boutiques`) — la tâche 4 en a besoin pour l'écran de paiement — aucun coût.
 - Task 1: Ruling: le verrou « seul le gérant change un rôle » (prévu tâche 11) est posé dès la tâche 1 par un trigger — sinon un client pourrait se donner un rôle entre-temps — aucun coût.
 - Task 1: complete (tests: supabase test db → PASS, 9/9)
+- Task 2: Ruling: clients Supabase dans `src/lib/supabase/{server,browser}.ts` au lieu d'un seul `src/lib/supabase.ts` — le client serveur ne doit pas être importé dans le navigateur — aucun coût.
+- Task 2: Ruling: détection de langue du navigateur désactivée — la conception veut le français par défaut, même sur un téléphone réglé en anglais — un visiteur anglophone clique sur « EN ».
+- Task 2: Ruling: pages rendues à la demande (force-dynamic) — l'en-tête dépend de la session ; sinon il serait figé « non connecté » — un peu moins de cache ; à revoir à la tâche 12 si Lighthouse < 85.
+- Task 2: Ruling: logo provisoire (feuille SVG) dans public/brand/logo.svg — le vrai logo n'est pas accessible d'ici — Dario fournit le fichier.
+- Task 2: Ruling: connexion locale par numéros de test (code 123456) dans supabase/config.jsonc ; en production il faut un fournisseur SMS (Twilio, etc.) à configurer sur Supabase — coût SMS à la charge de Dario.
+- Task 2: complete (tests: vitest 13/13 ; playwright socle 3/3 à 360 px)

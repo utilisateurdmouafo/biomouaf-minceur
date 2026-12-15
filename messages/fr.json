@@ -1,0 +1,8 @@
+{
+  "meta": { "title": "{brand} — produits minceur naturels et suivi diététique", "description": "Thé et produits minceur naturels, bilan et suivi de perte de poids avec un diététicien, livraison partout au Cameroun." },
+  "nav": { "shop": "Boutique", "appointment": "Rendez-vous", "quote": "Devis", "account": "Mon espace", "login": "Se connecter", "logout": "Se déconnecter", "cart": "Panier", "switchLocale": "English", "switchLocaleShort": "EN", "pro": "Espace pro", "notifications": "Notifications" },
+  "home": { "bookAppointment": "Prendre rendez-vous", "requestQuote": "Demander un devis", "tagline": "Produits minceur naturels et suivi avec un diététicien, partout au Cameroun.", "products": "Nos produits", "empty": "Les produits arrivent bientôt." },
+  "login": { "title": "Connexion", "intro": "Entrez votre numéro de téléphone. Vous recevrez un code par SMS.", "phone": "Numéro de téléphone", "phonePlaceholder": "6 XX XX XX XX", "sendCode": "Recevoir le code", "code": "Code reçu par SMS", "verify": "Valider", "changePhone": "Changer de numéro", "invalidPhone": "Numéro invalide. Exemple : 6 74 13 20 43", "invalidCode": "Code incorrect ou expiré.", "error": "Une erreur est survenue. Réessayez.", "sending": "Envoi…", "name": "Votre nom", "namePrompt": "Comment vous appelez-vous ?", "save": "Enregistrer" },
+  "footer": { "contact": "Contact", "follow": "Suivez-nous sur Facebook", "rights": "Tous droits réservés." },
+  "common": { "loading": "Chargement…", "back": "Retour", "save": "Enregistrer", "cancel": "Annuler", "close": "Fermer", "confirm": "Confirmer", "error": "Une erreur est survenue.", "required": "Champ obligatoire" }
+}

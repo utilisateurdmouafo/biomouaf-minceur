@@ -1,0 +1,8 @@
+{
+  "meta": { "title": "{brand} — natural slimming products and dietitian follow-up", "description": "Natural slimming tea and products, weight-loss assessment and follow-up with a dietitian, delivered across Cameroon." },
+  "nav": { "shop": "Shop", "appointment": "Appointment", "quote": "Quote", "account": "My account", "login": "Sign in", "logout": "Sign out", "cart": "Cart", "switchLocale": "Français", "switchLocaleShort": "FR", "pro": "Staff area", "notifications": "Notifications" },
+  "home": { "bookAppointment": "Book an appointment", "requestQuote": "Request a quote", "tagline": "Natural slimming products and dietitian follow-up, across Cameroon.", "products": "Our products", "empty": "Products are coming soon." },
+  "login": { "title": "Sign in", "intro": "Enter your phone number. You will receive a code by SMS.", "phone": "Phone number", "phonePlaceholder": "6 XX XX XX XX", "sendCode": "Get the code", "code": "Code received by SMS", "verify": "Confirm", "changePhone": "Change number", "invalidPhone": "Invalid number. Example: 6 74 13 20 43", "invalidCode": "Wrong or expired code.", "error": "Something went wrong. Please try again.", "sending": "Sending…", "name": "Your name", "namePrompt": "What is your name?", "save": "Save" },
+  "footer": { "contact": "Contact", "follow": "Follow us on Facebook", "rights": "All rights reserved." },
+  "common": { "loading": "Loading…", "back": "Back", "save": "Save", "cancel": "Cancel", "close": "Close", "confirm": "Confirm", "error": "Something went wrong.", "required": "Required" }
+}
