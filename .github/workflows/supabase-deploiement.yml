@@ -1,4 +1,4 @@
-# Applique automatiquement les migrations de la base sur le projet Supabase en ligne.
+# Applique automatiquement les migrations de la base sur le projet Supabase en ligne (à chaque push).
 # Secrets à créer une fois dans GitHub (Settings → Secrets and variables → Actions → Secrets) :
 #   SUPABASE_ACCESS_TOKEN  (supabase.com → Account → Access Tokens)
 #   SUPABASE_DB_PASSWORD   (mot de passe choisi à la création du projet)
