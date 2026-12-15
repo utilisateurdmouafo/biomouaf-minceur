@@ -163,3 +163,8 @@ Task 11: complete
 - Disponibilités et courbe de poids : champs en 2 colonnes, bouton pleine largeur. Paiements à vérifier : texte au lieu de « — ».
 - Ruling: les jours du rendez-vous et les onglets restent en défilement horizontal (coupés au bord, signalés par le fondu) — demandé par Dario pour les onglets — si faux, passer à 2 lignes.
 - Captures avant/après : /mnt/project-files/captures-design/ (tests/e2e/captures.spec.ts, CAPTURES=dossier).
+
+## Photos produits (15/12, signalé par Dario)
+- Cause : photos de téléphone > 10 Mo → Next coupe le corps à 10 Mo (middlewareClientMaxBodySize) → « Unexpected end of form » et page en erreur.
+- Correctif : réduction dans le navigateur (2000 px, JPEG 0,88, src/lib/shrinkPhoto.ts), envoi une photo à la fois avec progression, erreurs lisibles au lieu de la page cassée. Test e2e photos.spec.ts (2 photos 4032×3024 > 10 Mo).
+- Ruling: accept="image/*" pour laisser le téléphone proposer l'appareil photo ; un format illisible (HEIC sur Android) part tel quel et le serveur répond « image illisible » — si faux, ajouter une conversion HEIC.

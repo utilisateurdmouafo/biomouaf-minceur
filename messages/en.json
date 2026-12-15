@@ -441,7 +441,8 @@
       "duplicate": "This value already exists.",
       "nofile": "Choose at least one photo.",
       "badimage": "This file is not a readable image.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "upload": "Upload failed. Check the connection and try again."
     },
     "photoWarning": "Photos to redo if possible: {list}",
     "productsTitle": "Products",
@@ -504,7 +505,9 @@
     "countProducts": "{n, plural, =0 {No products} one {# product} other {# products}}",
     "noResult": "No product matches.",
     "close": "Close",
-    "moreTabs": "Scroll tabs"
+    "moreTabs": "Scroll tabs",
+    "photoProgress": "Sending photo {n} of {total}…",
+    "photosAdded": "{n, plural, one {Photo added} other {# photos added}}"
   },
   "legal": {
     "privacyLink": "Privacy",

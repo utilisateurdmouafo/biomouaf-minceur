@@ -441,7 +441,8 @@
       "duplicate": "Cette valeur existe déjà.",
       "nofile": "Choisissez au moins une photo.",
       "badimage": "Ce fichier n'est pas une image lisible.",
-      "error": "Une erreur est survenue. Réessayez."
+      "error": "Une erreur est survenue. Réessayez.",
+      "upload": "L'envoi a échoué. Vérifiez la connexion et réessayez."
     },
     "photoWarning": "Photos à refaire si possible : {list}",
     "productsTitle": "Produits",
@@ -504,7 +505,9 @@
     "countProducts": "{n, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
     "noResult": "Aucun produit ne correspond.",
     "close": "Fermer",
-    "moreTabs": "Faire défiler les onglets"
+    "moreTabs": "Faire défiler les onglets",
+    "photoProgress": "Envoi de la photo {n} sur {total}…",
+    "photosAdded": "{n, plural, one {Photo ajoutée} other {# photos ajoutées}}"
   },
   "legal": {
     "privacyLink": "Confidentialité",
