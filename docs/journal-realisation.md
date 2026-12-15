@@ -62,3 +62,12 @@ Task 9: complete
 - Ruling : impossible de retirer le dernier gérant (sinon plus personne ne peut administrer). Coût si faux : aucun.
 - Ruling : le test e2e Équipe a été écrit après l'écran (passé du premier coup) ; le comportement est couvert d'abord par pgTAP (equipe.test.sql vu en échec puis vert). 
 - Tests : pgTAP 91/91, e2e 25/25, unitaires 20/20, eslint propre.
+
+## Tâche 10 : notifications
+- Ruling : les notifications sont créées par des déclencheurs SQL (commandes, livraisons, rendez-vous, devis, messages) plutôt que par un notify() TypeScript appelé dans chaque action : aucune action ne peut oublier de notifier, et c'est atomique. notify(user, kind, payload) existe côté SQL. Coût si faux : aucun pour le site.
+- Ruling : l'envoi WhatsApp passe par /api/notifications/whatsapp (secret CRON_SECRET), qui envoie un modèle Meta approuvé à un seul paramètre texte (WHATSAPP_TEMPLATE, défaut « notification »). Sans WHATSAPP_TOKEN les lignes sont marquées « ignore ». La planification (pg_cron + pg_net toutes les 5 min) sera posée quand le compte Meta existera. Coût si faux : un appel planifié à ajouter.
+- Ruling : on ne notifie pas l'auteur de l'action (le client qui commande, le diététicien qui écrit). 
+- Ruling : messages ajoutés aux déclencheurs (non listés au plan) — un message sans notification serait manqué. 
+- Rappel la veille : pg_cron chaque jour à 17 h UTC (18 h Douala), une seule fois par rendez-vous (reminder_sent_at).
+- Tests : pgTAP 104/104, unitaires 25/25, intégration 2/2, e2e 27/27, eslint propre.
+Task 10: complete

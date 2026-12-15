@@ -400,5 +400,28 @@
       "termines": "Closed"
     },
     "orderLabel": "Order from a quote"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications ({count} unread)",
+    "none": "No notifications yet.",
+    "markRead": "Mark all as read",
+    "kinds": {
+      "commande_nouvelle": "New order no. {number} ({total}): payment to check.",
+      "commande_statut": "Order no. {number}: {status}.",
+      "livraison_attribuee": "A delivery is assigned to you: order no. {number}.",
+      "rdv_confirme": "Appointment confirmed on {startsAt}.",
+      "rdv_annule": "Appointment on {startsAt} cancelled.",
+      "rdv_rappel": "Reminder: appointment tomorrow, {startsAt}.",
+      "rdv_paiement": "Appointment on {startsAt}: payment {paymentStatus}.",
+      "rdv_lien": "The link for your video consultation on {startsAt} is ready.",
+      "devis_recu": "Your quote is ready: {amount}.",
+      "message": "New message about your follow-up.",
+      "autre": "New notification."
+    },
+    "payment": {
+      "payee": "approved",
+      "refuse": "declined"
+    }
   }
 }

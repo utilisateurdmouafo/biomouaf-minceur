@@ -6,6 +6,7 @@ import { getProfile } from "@/lib/auth";
 import { homeForRole } from "@/lib/roles";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { CartLink } from "./CartLink";
+import { NotificationBell } from "./NotificationBell";
 
 export async function Header() {
   const t = await getTranslations("nav");
@@ -20,6 +21,7 @@ export async function Header() {
         <nav className="ml-auto flex items-center gap-1">
           <LocaleSwitch label={t("switchLocaleShort")} title={t("switchLocale")} />
           <CartLink label={t("cart")} />
+          {profile && <NotificationBell />}
           {profile ? (
             <Link href={homeForRole(profile.role)} className="btn-outline min-h-9 px-3 text-xs" data-testid="account-link">
               {profile.role === "client" ? t("account") : t("pro")}

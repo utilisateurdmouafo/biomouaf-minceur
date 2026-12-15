@@ -400,5 +400,28 @@
       "termines": "Terminés"
     },
     "orderLabel": "Commande sur devis"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications ({count} non lues)",
+    "none": "Aucune notification pour l'instant.",
+    "markRead": "Tout marquer comme lu",
+    "kinds": {
+      "commande_nouvelle": "Nouvelle commande n° {number} ({total}) : paiement à vérifier.",
+      "commande_statut": "Commande n° {number} : {status}.",
+      "livraison_attribuee": "Une livraison vous est confiée : commande n° {number}.",
+      "rdv_confirme": "Rendez-vous confirmé le {startsAt}.",
+      "rdv_annule": "Rendez-vous du {startsAt} annulé.",
+      "rdv_rappel": "Rappel : rendez-vous demain, le {startsAt}.",
+      "rdv_paiement": "Rendez-vous du {startsAt} : paiement {paymentStatus}.",
+      "rdv_lien": "Le lien de votre consultation en visio du {startsAt} est disponible.",
+      "devis_recu": "Votre devis est prêt : {amount}.",
+      "message": "Nouveau message de votre suivi.",
+      "autre": "Nouvelle notification."
+    },
+    "payment": {
+      "payee": "validé",
+      "refuse": "refusé"
+    }
   }
 }
