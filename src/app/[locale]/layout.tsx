@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
+    metadataBase: new URL(`https://${brand.domain}`),
     title: { default: t("title", { brand: brand.name }), template: `%s · ${brand.name}` },
     description: t("description"),
     icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: brand.icons.png192, type: "image/png" }], apple: brand.icons.apple },

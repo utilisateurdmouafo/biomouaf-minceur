@@ -31,3 +31,24 @@ describe("publicOrigin", () => {
     expect(publicOrigin(new Headers({ host: "localhost:3000" }), "http://localhost:3000")).toBe("http://localhost:3000");
   });
 });
+
+describe("canonicalRedirect", () => {
+  const env = { SITE_URL: "https://biomouafsolution.com", PUBLIC_HOSTS: "biomouafsolution.com,www.biomouafsolution.com" };
+  const req = (host: string, path: string, extra: Record<string, string> = {}) => ({ headers: new Headers({ host, ...extra }), path });
+  it("envoie les visiteurs directs d'onrender vers le domaine public, chemin et paramètres compris", async () => {
+    const { canonicalRedirect } = await import("@/lib/redirect");
+    expect(canonicalRedirect(req("biomouaf-minceur.onrender.com", "/fr/boutique?espace=sante"), env)).toBe("https://biomouafsolution.com/fr/boutique?espace=sante");
+    expect(canonicalRedirect(req("localhost:10000", "/_next/static/a.js", { "x-forwarded-host": "biomouaf-minceur.onrender.com" }), env)).toBe("https://biomouafsolution.com/_next/static/a.js");
+  });
+  it("laisse passer le relais Cloudflare (pas de boucle), la vérification de santé et le travail en local", async () => {
+    const { canonicalRedirect } = await import("@/lib/redirect");
+    expect(canonicalRedirect(req("biomouaf-minceur.onrender.com", "/fr", { "x-public-host": "biomouafsolution.com" }), env)).toBeNull();
+    expect(canonicalRedirect(req("biomouaf-minceur.onrender.com", "/api/sante"), env)).toBeNull();
+    expect(canonicalRedirect(req("localhost:3000", "/fr"), env)).toBeNull();
+    expect(canonicalRedirect(req("biomouaf-minceur.onrender.com", "/fr"), { SITE_URL: "https://biomouaf-minceur.onrender.com", PUBLIC_HOSTS: "" })).toBeNull();
+  });
+  it("un faux en-tête de relais avec un domaine inconnu est quand même redirigé", async () => {
+    const { canonicalRedirect } = await import("@/lib/redirect");
+    expect(canonicalRedirect(req("biomouaf-minceur.onrender.com", "/fr", { "x-public-host": "pirate.example" }), env)).toBe("https://biomouafsolution.com/fr");
+  });
+});

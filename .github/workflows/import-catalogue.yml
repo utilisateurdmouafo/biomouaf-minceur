@@ -10,7 +10,7 @@ on:
         description: "Fichier à importer (dans data/catalogue)"
         default: produits.csv
         type: choice
-        options: [produits.csv, exemples.csv]
+        options: [produits.csv]
 
 concurrency: import-catalogue
 

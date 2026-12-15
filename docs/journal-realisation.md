@@ -187,3 +187,12 @@ Task 11: complete
 - Fiche produit admin : bouton « Supprimer ce produit » avec confirmation en deux temps.
 - Jamais commandé : suppression définitive (photos du stockage comprises). Déjà commandé : retiré du site et de l'admin, l'historique des commandes reste intact.
 - Ruling: archiver au lieu d'effacer quand le produit figure dans une commande — sinon les commandes passées perdraient leur ligne ; si faux, il faudrait une page « produits archivés » pour les restaurer.
+
+## Passage complet à biomouafsolution.com (15/12, liste de Dario)
+- Migration 0021 : produits d'exemple effacés (archivés s'ils avaient été commandés) ; 2 gammes minceur renommées sans « 10 kg » (noms, descriptions FR/EN, adresses gamme-minceur-ventre et gamme-minceur-bras-cuisses), produits.csv aligné ; exemples.csv retiré du choix de l'import.
+- Middleware : 301 vers SITE_URL pour tout visiteur direct de *.onrender.com (tous les chemins) ; jamais pour le relais (x-public-host autorisé), /api/sante ni le local.
+- SITE_URL = https://biomouafsolution.com ; metadataBase, sitemap.xml et robots.txt sur le domaine public.
+- Ruling: le relais est reconnu par x-public-host et non par un secret — un visiteur qui forge cet en-tête voit juste le site sur onrender, sans risque ; si faux, ajouter un secret partagé Worker/Render.
+- Ruling: nouvelles adresses pour les 2 gammes (l'ancienne contenait « 10-kg ») — les anciens liens partagés tombent en 404 ; si gênant, ajouter une redirection des anciens slugs.
+- Ruling: la 301 n'a qu'un test unitaire (l'e2e local tourne sans SITE_URL) ; vérification en ligne après déploiement.
+- Note : « Programme Minceur 4 semaines » dit « aide à perdre du poids » (sans chiffre), laissé tel quel.
