@@ -24,7 +24,7 @@ function QuoteCard({ q }: { q: ClientQuote }) {
   return (
     <li className="card space-y-2 p-3 text-sm" data-testid="my-quote">
       <p className="font-semibold">{t("request", { number: q.number })} · {t(q.kind)}</p>
-      <p className="text-xs text-ink/60">{t(`status.${q.status}`)}</p>
+      <p className="text-xs text-ink/70">{t(`status.${q.status}`)}</p>
       {q.quote && (
         <div className="space-y-1 rounded-xl bg-black/5 p-2">
           <p className="font-bold text-accent">{t("amount", { amount: formatFcfa(q.quote.amount_fcfa) })}</p>
@@ -66,6 +66,6 @@ function QuoteCard({ q }: { q: ClientQuote }) {
 
 export function ClientQuotes({ list }: { list: ClientQuote[] }) {
   const t = useTranslations("quotes");
-  if (list.length === 0) return <p className="text-sm text-ink/60">{t("none")}</p>;
+  if (list.length === 0) return <p className="text-sm text-ink/70">{t("none")}</p>;
   return <ul className="space-y-2">{list.map((q) => <QuoteCard key={q.id} q={q} />)}</ul>;
 }

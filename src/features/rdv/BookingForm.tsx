@@ -107,9 +107,9 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
       <fieldset>
         <legend className="mb-1 text-sm font-semibold">{t("slots")}</legend>
         {slots === null ? (
-          <p className="text-sm text-ink/50">…</p>
+          <p className="text-sm text-ink/70">…</p>
         ) : slots.length === 0 ? (
-          <p className="text-sm text-ink/60">{t("noSlots")}</p>
+          <p className="text-sm text-ink/70">{t("noSlots")}</p>
         ) : (
           <div className="grid grid-cols-4 gap-1.5">
             {slots.map((s) => (
@@ -160,7 +160,7 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
               <input name="paymentCode" className="input" placeholder={t("code")} aria-label={t("code")} value={code} onChange={(e) => setCode(e.target.value)} required minLength={4} />
             </div>
           )}
-          <p className="text-xs text-ink/60">{t("cancelRule")}</p>
+          <p className="text-xs text-ink/70">{t("cancelRule")}</p>
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           {loggedIn ? (
             <button className="btn-primary w-full" disabled={busy || (pay === "mobile_money" && (!number || code.trim().length < 4))}>{t("confirm")}</button>

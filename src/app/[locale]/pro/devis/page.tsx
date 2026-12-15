@@ -33,14 +33,14 @@ export default async function ProQuotes({ params, searchParams }: { params: Prom
             className={`btn min-h-9 px-2 text-xs ${k === filter ? "bg-primary text-white" : "bg-white ring-1 ring-black/10"}`}>{t(`filters.${k}`)}</Link>
         ))}
       </div>
-      {rows.length === 0 ? <p className="text-sm text-ink/60">{t("proNone")}</p> : (
+      {rows.length === 0 ? <p className="text-sm text-ink/70">{t("proNone")}</p> : (
         <ul className="space-y-2">
           {rows.map((r) => {
             const c = byId.get(r.client_id);
             return (
               <li key={r.id} className="card space-y-2 p-3 text-sm" data-testid="quote-request">
                 <p className="font-semibold">{t("request", { number: r.number })} · {t(r.kind)}</p>
-                <p className="text-xs text-ink/60">{format.dateTime(new Date(r.created_at), { dateStyle: "medium" })} · {t(`status.${r.status}`)}</p>
+                <p className="text-xs text-ink/70">{format.dateTime(new Date(r.created_at), { dateStyle: "medium" })} · {t(`status.${r.status}`)}</p>
                 <p>{t("client")} : {c?.full_name || c?.phone} {c?.phone && <a className="underline" href={`tel:${c.phone}`}>{c.phone}</a>}</p>
                 <p className="whitespace-pre-line rounded-xl bg-black/5 p-2">{r.details}</p>
                 {r.quotes && <p className="font-bold text-accent">{t("amount", { amount: formatFcfa(r.quotes.amount_fcfa) })}</p>}

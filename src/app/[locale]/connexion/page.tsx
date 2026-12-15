@@ -30,7 +30,7 @@ export default async function LoginPage({
       <GoogleButton next={safeNext} />
       {phoneLogin && (
         <>
-          <p className="pt-2 text-center text-xs text-ink/60">{t("orPhone")}</p>
+          <p className="pt-2 text-center text-xs text-ink/70">{t("orPhone")}</p>
           <LoginForm next={safeNext} />
         </>
       )}

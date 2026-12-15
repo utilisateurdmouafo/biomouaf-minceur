@@ -26,7 +26,7 @@ export default async function ShopOrders({ params, searchParams }: { params: Pro
         ))}
       </div>
       {orders.length === 0 ? (
-        <p className="text-sm text-ink/60">{t("none")}</p>
+        <p className="text-sm text-ink/70">{t("none")}</p>
       ) : (
         <ul className="space-y-2">
           {orders.map((o) => (
@@ -34,11 +34,11 @@ export default async function ShopOrders({ params, searchParams }: { params: Pro
               <Link href={`/pro/boutique/commandes/${o.id}`} className="card flex items-center justify-between gap-2 p-3 text-sm" data-testid="shop-order">
                 <span className="min-w-0">
                   <span className="block font-semibold">{t("order", { number: o.number })} · {o.contact_name}</span>
-                  <span className="block text-xs text-ink/60">
+                  <span className="block text-xs text-ink/70">
                     {to(`status.${o.status}`)} · {o.mode === "livraison" ? to("delivery") : to("pickup")}{o.city ? ` · ${o.city}` : ""}
                     {profile.role === "gerant" && o.boutiques ? ` · ${o.boutiques.name}` : ""}
                   </span>
-                  <span className="block text-xs text-ink/50">{format.dateTime(new Date(o.created_at), { dateStyle: "short", timeStyle: "short" })}</span>
+                  <span className="block text-xs text-ink/70">{format.dateTime(new Date(o.created_at), { dateStyle: "short", timeStyle: "short" })}</span>
                 </span>
                 <span className="shrink-0 font-bold text-accent">{formatFcfa(o.total_fcfa)}</span>
               </Link>

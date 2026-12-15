@@ -16,7 +16,7 @@ export default async function LivreurPage({ params }: { params: Promise<{ locale
     <div className="mx-auto max-w-xl space-y-3">
       <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
       <AvailabilityToggle available={profile.available} />
-      {active.length === 0 ? <p className="text-sm text-ink/60">{t("none")}</p> : <ul className="space-y-2">{active.map((d) => <DeliveryCard key={d.order_id} d={d} />)}</ul>}
+      {active.length === 0 ? <p className="text-sm text-ink/70">{t("none")}</p> : <ul className="space-y-2">{active.map((d) => <DeliveryCard key={d.order_id} d={d} />)}</ul>}
       {done.length > 0 && (
         <>
           <h2 className="pt-2 text-sm font-semibold text-ink/70">{t("done")}</h2>

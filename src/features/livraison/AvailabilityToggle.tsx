@@ -16,7 +16,7 @@ export function AvailabilityToggle({ available: initial }: { available: boolean 
         <input type="checkbox" role="switch" aria-label={t("available")} data-testid="available" className="size-6 accent-[var(--brand-primary)]"
           checked={available} onChange={(e) => { const v = e.target.checked; setLocal(v); start(async () => { const r = await setAvailable(v); if (!r.ok) setLocal(!v); router.refresh(); }); }} />
       </label>
-      <p className="text-xs text-ink/60">{t("availableHint")}</p>
+      <p className="text-xs text-ink/70">{t("availableHint")}</p>
     </div>
   );
 }

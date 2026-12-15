@@ -25,14 +25,14 @@ export function Thread({ clientId, me, messages }: { clientId: string; me: strin
   return (
     <div className="space-y-3">
       <div className="card max-h-[60dvh] space-y-2 overflow-y-auto p-3">
-        {messages.length === 0 && <p className="text-sm text-ink/60">{t("empty")}</p>}
+        {messages.length === 0 && <p className="text-sm text-ink/70">{t("empty")}</p>}
         {messages.map((m) => {
           const mine = m.sender_id === me;
           return (
             <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`} data-testid="message">
               <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${mine ? "bg-primary text-white" : "bg-black/5"}`}>
                 <p className="whitespace-pre-line">{m.body}</p>
-                <p className={`mt-0.5 text-[10px] ${mine ? "text-white/70" : "text-ink/50"}`}>
+                <p className={`mt-0.5 text-[10px] ${mine ? "text-white/70" : "text-ink/70"}`}>
                   {mine ? t("you") : clientId === me ? t("team") : ""} · {format.dateTime(new Date(m.created_at), { dateStyle: "short", timeStyle: "short" })}
                 </p>
               </div>

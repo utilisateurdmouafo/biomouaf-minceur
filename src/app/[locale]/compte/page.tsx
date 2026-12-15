@@ -38,7 +38,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
     <div className="mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-bold text-primary">{t("hello", { name: profile.full_name || profile.phone || "" })}</h1>
-        <form action={logout}><button className="text-xs text-ink/60 underline">{tn("logout")}</button></form>
+        <form action={logout}><button className="text-xs text-ink/70 underline">{tn("logout")}</button></form>
       </div>
 
       <section className="space-y-2">
@@ -63,14 +63,14 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
 
       <section className="space-y-2">
         <h2 className="font-semibold">{t("orders")}</h2>
-        {orders.length === 0 ? <p className="text-sm text-ink/60">{to("none")}</p> : (
+        {orders.length === 0 ? <p className="text-sm text-ink/70">{to("none")}</p> : (
           <ul className="space-y-1.5">
             {orders.map((o) => (
               <li key={o.id}>
                 <Link href={`/compte/commandes/${o.id}`} className="card flex items-center justify-between gap-2 p-3 text-sm" data-testid="my-order">
                   <span className="min-w-0">
                     <span className="block font-medium">{to("title", { number: o.number })}</span>
-                    <span className="block text-xs text-ink/60">{to(`status.${o.status}`)} · {format.dateTime(new Date(o.created_at), { dateStyle: "short" })}</span>
+                    <span className="block text-xs text-ink/70">{to(`status.${o.status}`)} · {format.dateTime(new Date(o.created_at), { dateStyle: "short" })}</span>
                   </span>
                   <span className="shrink-0 font-bold text-accent">{formatFcfa(o.total_fcfa)}</span>
                 </Link>
@@ -90,11 +90,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
 
       <section className="space-y-2">
         <h2 className="font-semibold">{t("assessments")}</h2>
-        {assessments.length === 0 ? <p className="text-sm text-ink/60">{ta("none")}</p> : (
+        {assessments.length === 0 ? <p className="text-sm text-ink/70">{ta("none")}</p> : (
           <ul className="space-y-1.5">
             {assessments.map((a) => (
               <li key={a.id} className="card space-y-1 p-3 text-sm">
-                <p className="text-xs text-ink/60">{format.dateTime(new Date(a.created_at), { dateStyle: "medium" })}</p>
+                <p className="text-xs text-ink/70">{format.dateTime(new Date(a.created_at), { dateStyle: "medium" })}</p>
                 <p className="whitespace-pre-line">{a.notes}</p>
               </li>
             ))}

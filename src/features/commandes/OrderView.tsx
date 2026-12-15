@@ -34,7 +34,7 @@ export async function OrderView({ order }: { order: OrderDetail }) {
           <div className="flex justify-between font-bold"><dt>{tc("total")}</dt><dd>{formatFcfa(order.total_fcfa)}</dd></div>
         </dl>
         {order.payment_operator && order.payment_code && (
-          <p className="text-xs text-ink/60">{t("paidWith", { operator: tc(order.payment_operator), code: order.payment_code })}</p>
+          <p className="text-xs text-ink/70">{t("paidWith", { operator: tc(order.payment_operator), code: order.payment_code })}</p>
         )}
       </section>
 
@@ -56,7 +56,7 @@ export async function OrderView({ order }: { order: OrderDetail }) {
             <li key={i}>
               <p className="font-medium">{t(`status.${e.status}`)}</p>
               {e.note && <p className="text-ink/70">{e.note}</p>}
-              <p className="text-xs text-ink/50">{format.dateTime(new Date(e.created_at), { dateStyle: "medium", timeStyle: "short" })}</p>
+              <p className="text-xs text-ink/70">{format.dateTime(new Date(e.created_at), { dateStyle: "medium", timeStyle: "short" })}</p>
             </li>
           ))}
         </ol>

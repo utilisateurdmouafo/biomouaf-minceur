@@ -19,7 +19,7 @@ export function QuoteRequestForm({ loggedIn }: { loggedIn: boolean }) {
         {(["programme", "gros"] as const).map((k) => (
           <label key={k} className={`card flex cursor-pointer items-start gap-2 p-3 ${kind === k ? "ring-2 ring-primary" : ""}`}>
             <input type="radio" name="kind" checked={kind === k} onChange={() => setKind(k)} className="mt-1 accent-[var(--brand-primary)]" />
-            <span className="min-w-0"><span className="block text-sm font-semibold">{t(k)}</span><span className="block text-xs text-ink/60">{t(`${k}Hint`)}</span></span>
+            <span className="min-w-0"><span className="block text-sm font-semibold">{t(k)}</span><span className="block text-xs text-ink/70">{t(`${k}Hint`)}</span></span>
           </label>
         ))}
       </fieldset>

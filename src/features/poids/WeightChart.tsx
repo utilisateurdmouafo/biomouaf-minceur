@@ -7,7 +7,7 @@ import type { WeightPoint } from "./queries";
 export default function WeightChart({ points }: { points: WeightPoint[] }) {
   const t = useTranslations("weight");
   const format = useFormatter();
-  if (points.length === 0) return <p className="text-sm text-ink/60">{t("empty")}</p>;
+  if (points.length === 0) return <p className="text-sm text-ink/70">{t("empty")}</p>;
   const data = points.map((p) => ({ ...p, label: format.dateTime(new Date(`${p.date}T12:00:00Z`), { day: "numeric", month: "short" }) }));
   const first = points[0].kg;
   const last = points[points.length - 1].kg;

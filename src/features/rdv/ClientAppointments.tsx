@@ -17,7 +17,7 @@ export function ClientAppointments({ list }: { list: ClientAppointment[] }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const today = localDay(0);
-  if (list.length === 0) return <p className="text-sm text-ink/60">{t("none")}</p>;
+  if (list.length === 0) return <p className="text-sm text-ink/70">{t("none")}</p>;
   return (
     <ul className="space-y-2">
       {list.map((a) => {
@@ -27,7 +27,7 @@ export function ClientAppointments({ list }: { list: ClientAppointment[] }) {
           <li key={a.id} className={`card space-y-1 p-3 text-sm ${a.status === "annule" ? "opacity-60" : ""}`} data-testid="my-appointment">
             <p className="font-semibold">{format.dateTime(new Date(a.starts_at), { dateStyle: "full", timeStyle: "short", timeZone: brand.timezone })}</p>
             <p>{t(a.type)} · {a.mode === "visio" ? t("visio") : `${t("inShop")} · ${a.boutique}`}</p>
-            <p className="text-xs text-ink/60">{a.status === "annule" ? t("cancelled") : t(`paymentStatus.${a.payment_status}`)}</p>
+            <p className="text-xs text-ink/70">{a.status === "annule" ? t("cancelled") : t(`paymentStatus.${a.payment_status}`)}</p>
             {a.status === "confirme" && a.mode === "visio" && (
               a.visio_link?.startsWith("http") ? <a className="btn-primary w-full" href={a.visio_link} target="_blank" rel="noopener">{t("join")}</a>
                 : <p className="text-xs">{a.visio_link || t("linkSoon")}</p>

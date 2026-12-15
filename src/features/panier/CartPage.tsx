@@ -94,7 +94,7 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   return (
     <div className="mx-auto max-w-xl space-y-4">
       <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
-      <ol className="flex gap-2 text-xs text-ink/60">
+      <ol className="flex gap-2 text-xs text-ink/70">
         {(["cart", "delivery", "payment"] as Step[]).map((s, i) => (
           <li key={s} className={s === step ? "font-bold text-primary" : ""}>{t(`step${i + 1}` as "step1")}</li>
         ))}
@@ -113,7 +113,7 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
                     <button type="button" className="btn min-h-8 w-8 border border-black/15 px-0" aria-label={t("decrease")} onClick={() => cart.setQty(i.productId, i.qty - 1)}>−</button>
                     <span className="w-7 text-center text-sm" data-testid="qty">{i.qty}</span>
                     <button type="button" className="btn min-h-8 w-8 border border-black/15 px-0" aria-label={t("increase")} onClick={() => cart.setQty(i.productId, i.qty + 1)}>+</button>
-                    <button type="button" className="ml-auto text-xs text-ink/60 underline" onClick={() => cart.remove(i.productId)}>{t("remove")}</button>
+                    <button type="button" className="ml-auto text-xs text-ink/70 underline" onClick={() => cart.remove(i.productId)}>{t("remove")}</button>
                   </div>
                 </div>
               </li>
@@ -136,7 +136,7 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
                 <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="mt-1 accent-[var(--brand-primary)]" />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold">{m === "livraison" ? t("delivery") : t("pickup")}</span>
-                  <span className="block text-xs text-ink/60">{m === "livraison" ? t("deliveryHint") : t("pickupHint")}</span>
+                  <span className="block text-xs text-ink/70">{m === "livraison" ? t("deliveryHint") : t("pickupHint")}</span>
                 </span>
               </label>
             ))}

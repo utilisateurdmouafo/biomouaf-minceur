@@ -20,7 +20,7 @@ export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   return (
     <article className="mx-auto max-w-2xl space-y-4">
       <h1 className="text-2xl font-bold text-primary">{t(`${kind}.title`)}</h1>
-      <p className="text-xs text-ink/60">{t("updated")}</p>
+      <p className="text-xs text-ink/70">{t("updated")}</p>
       <p>{fill(t.raw(`${kind}.intro`) as string)}</p>
       {sections.map((s) => (
         <section key={s.title} className="space-y-1">

@@ -26,9 +26,9 @@ export default async function ProductsAdmin({ params }: { params: Promise<{ loca
         </div>
         <input type="hidden" name="name_en" value="" /><input type="hidden" name="desc_fr" value="" /><input type="hidden" name="desc_en" value="" />
         <input type="hidden" name="position" value={products.length} /><input type="hidden" name="active" value="false" />
-        <p className="text-xs text-ink/60">{t("newProductHelp")}</p>
+        <p className="text-xs text-ink/70">{t("newProductHelp")}</p>
       </AdminForm>
-      {products.length === 0 ? <p className="text-sm text-ink/60">{t("noProducts")}</p> : (
+      {products.length === 0 ? <p className="text-sm text-ink/70">{t("noProducts")}</p> : (
         <ul className="space-y-2">
           {products.map((p) => {
             const img = [...p.product_images].sort((a, b) => a.position - b.position)[0];
@@ -42,7 +42,7 @@ export default async function ProductsAdmin({ params }: { params: Promise<{ loca
                     <p className="truncate font-semibold">{p.name_fr}</p>
                     <p className="text-sm text-ink/70">{formatFcfa(p.price_fcfa)}</p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${p.active ? "bg-primary/10 text-primary" : "bg-black/5 text-ink/60"}`}>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${p.active ? "bg-primary/10 text-primary" : "bg-black/5 text-ink/70"}`}>
                     {p.active ? t("active") : t("hidden")}
                   </span>
                 </Link>

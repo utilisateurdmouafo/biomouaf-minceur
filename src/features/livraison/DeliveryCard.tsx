@@ -18,7 +18,7 @@ export function DeliveryCard({ d }: { d: LivreurDelivery }) {
     <li className="card space-y-2 p-3 text-sm" data-testid="delivery" data-status={d.status}>
       <p className="font-semibold">{t("order", { number: o.number })} · {o.contact_name}</p>
       <p>{where}</p>
-      <p className="text-xs text-ink/60">{o.order_items.map((i) => `${i.qty} × ${i.name}`).join(" · ")}</p>
+      <p className="text-xs text-ink/70">{o.order_items.map((i) => `${i.qty} × ${i.name}`).join(" · ")}</p>
       {o.contact_phone && (
         <div className="grid grid-cols-3 gap-1.5">
           <a className="btn-outline min-h-10 px-2 text-xs" href={`tel:${o.contact_phone}`}>{t("call")}</a>

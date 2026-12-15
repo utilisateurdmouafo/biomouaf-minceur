@@ -27,7 +27,7 @@ export default async function ProLayout({ children }: { children: React.ReactNod
           <Link key={l.href} href={l.href} className="btn shrink-0 min-h-9 bg-white px-3 text-xs ring-1 ring-black/10">{t(l.key as "orders")}</Link>
         ))}
         <form action={logout} className="ml-auto shrink-0">
-          <button className="btn min-h-9 px-3 text-xs text-ink/60 underline">{tn("logout")}</button>
+          <button className="btn min-h-9 px-3 text-xs text-ink/70 underline">{tn("logout")}</button>
         </form>
       </nav>
       {children}

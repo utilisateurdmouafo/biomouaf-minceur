@@ -18,7 +18,7 @@ export default async function Availability({ params }: { params: Promise<{ local
     <div className="mx-auto max-w-xl space-y-3">
       <h1 className="text-xl font-bold text-primary">{t("availability")}</h1>
       <AvailabilityForm />
-      {(data ?? []).length === 0 ? <p className="text-sm text-ink/60">{t("noAvailability")}</p> : (
+      {(data ?? []).length === 0 ? <p className="text-sm text-ink/70">{t("noAvailability")}</p> : (
         <ul className="space-y-1.5">
           {data!.map((a) => (
             <li key={a.id} className="card flex items-center justify-between gap-2 p-2.5 text-sm" data-testid="availability">

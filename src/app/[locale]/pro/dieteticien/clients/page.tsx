@@ -15,14 +15,14 @@ export default async function DietClients({ params }: { params: Promise<{ locale
   return (
     <div className="mx-auto max-w-xl space-y-3">
       <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
-      {clients.length === 0 ? <p className="text-sm text-ink/60">{t("none")}</p> : (
+      {clients.length === 0 ? <p className="text-sm text-ink/70">{t("none")}</p> : (
         <ul className="space-y-1.5">
           {clients.map((c) => (
             <li key={c.id}>
               <Link href={`/pro/dieteticien/clients/${c.id}`} className="card flex items-center justify-between gap-2 p-3 text-sm" data-testid="client">
                 <span className="min-w-0">
                   <span className="block font-medium">{c.full_name || c.phone}</span>
-                  {c.last_appointment && <span className="block text-xs text-ink/60">{t("last", { date: format.dateTime(new Date(c.last_appointment), { dateStyle: "medium" }) })}</span>}
+                  {c.last_appointment && <span className="block text-xs text-ink/70">{t("last", { date: format.dateTime(new Date(c.last_appointment), { dateStyle: "medium" }) })}</span>}
                 </span>
                 {c.unread > 0 && <span className="shrink-0 rounded-full bg-accent px-2 text-xs text-white">{t("unread", { count: c.unread })}</span>}
               </Link>

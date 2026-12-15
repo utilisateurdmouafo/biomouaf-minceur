@@ -89,3 +89,10 @@ Task 10: complete
 - Ruling : le contenu ne peut pas être repris automatiquement de la page Facebook (inaccessible depuis l'environnement de travail) ; Dario fournit le tableau et les photos, ou saisit les produits dans l'écran Produits. Coût si faux : aucun, le script est prêt.
 - Tests : unitaires 31/31, intégration 3/3.
 Task 11: complete
+
+## Tâche 12 (partie 1) : finitions
+- Visite de toutes les pages (publiques + chaque rôle) en FR et EN, à 360 px et 1280 px : pas de débordement, pas d'erreur JS, pas de clé de traduction affichée (tests/e2e/tour.spec.ts, projet desktop-1280).
+- Lighthouse mobile (local) : accueil, boutique, fiche produit → performance 97, accessibilité 96 à 100, bonnes pratiques 100, SEO 100. Contraste du texte secondaire relevé (opacité 60/50 % → 70 %).
+- DUPLIQUER.md écrit.
+- Ruling : domaine biomouafminceur.com et passage de Render au plan payant non faits : ils dépendent d'un achat par Dario. Coût si faux : aucun, à faire à la mise en ligne définitive.
+- Tests : e2e 58/58 (34 mobile + 24 visite ordinateur/mobile), unitaires 31/31.

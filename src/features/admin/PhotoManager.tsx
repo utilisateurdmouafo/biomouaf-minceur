@@ -11,7 +11,7 @@ export function PhotoManager({ productId, images }: { productId: string; images:
   return (
     <section className="space-y-3">
       <h2 className="font-semibold">{t("photos")}</h2>
-      {images.length === 0 ? <p className="text-sm text-ink/60">{t("noPhotos")}</p> : (
+      {images.length === 0 ? <p className="text-sm text-ink/70">{t("noPhotos")}</p> : (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {images.map((img, i) => (
             <li key={img.id} className="card space-y-2 p-2" data-testid="photo">
@@ -31,7 +31,7 @@ export function PhotoManager({ productId, images }: { productId: string; images:
       <AdminForm action={uploadPhotos} submit={t("addPhotos")} resetOnSuccess>
         <input type="hidden" name="product_id" value={productId} />
         <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required className="block w-full text-sm" />
-        <p className="text-xs text-ink/60">{t("photoHelp")}</p>
+        <p className="text-xs text-ink/70">{t("photoHelp")}</p>
       </AdminForm>
     </section>
   );

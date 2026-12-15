@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: Params) {
         <p className="text-xl font-bold text-accent" data-testid="price">{formatFcfa(product.priceFcfa)}</p>
         <AddToCartButton product={product} className="w-full sm:w-auto" />
         <div className="whitespace-pre-line text-sm leading-relaxed text-ink/90">{product.description}</div>
-        <p className="text-xs text-ink/60">{t("disclaimer")}</p>
+        <p className="text-xs text-ink/70">{t("disclaimer")}</p>
       </div>
     </article>
   );

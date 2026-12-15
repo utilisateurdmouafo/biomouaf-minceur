@@ -70,7 +70,7 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
       {isLivreur && (s === "payee" || s === "preparation" || s === "attribuee") && (
         <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); run(() => A.assignLivreur(order.id, livreur)); }}>
           {livreurs.length === 0 ? (
-            <p className="text-sm text-ink/60">{t("noLivreur")}</p>
+            <p className="text-sm text-ink/70">{t("noLivreur")}</p>
           ) : (
             <>
               <select name="livreur" className="input" value={livreur} onChange={(e) => setLivreur(e.target.value)} required>

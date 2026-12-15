@@ -35,11 +35,11 @@ export default async function DietClient({ params }: { params: Promise<{ locale:
       <section className="space-y-2">
         <h2 className="font-semibold">{ta("title")}</h2>
         {canWrite && <AssessmentForm clientId={id} />}
-        {assessments.length === 0 ? <p className="text-sm text-ink/60">{ta("none")}</p> : (
+        {assessments.length === 0 ? <p className="text-sm text-ink/70">{ta("none")}</p> : (
           <ul className="space-y-1.5">
             {assessments.map((a) => (
               <li key={a.id} className="card space-y-1 p-3 text-sm" data-testid="assessment">
-                <p className="text-xs text-ink/60">{format.dateTime(new Date(a.created_at), { dateStyle: "medium" })}</p>
+                <p className="text-xs text-ink/70">{format.dateTime(new Date(a.created_at), { dateStyle: "medium" })}</p>
                 <p className="whitespace-pre-line">{a.notes}</p>
               </li>
             ))}
