@@ -133,3 +133,9 @@ Task 11: complete
 - Render : vérification de santé sur / (page avec base, lente au réveil) remplacée par /api/sante ; photos servies telles quelles (images.unoptimized, l'AVIF saturait le serveur 512 Mo : 502 observés) ; buildFilter pour ne pas redéployer sur docs/tests/données.
 - Ruling: images non optimisées par Next — les photos sont déjà en WebP 1200 px — coût : un peu plus de données sur mobile ; à revoir avec des vignettes à l'import.
 - Ruling: hook pre-push local (.githooks) : lint, tests, pgTAP, build avant chaque envoi.
+
+## Fluidité inspirée de shop.tecdaut.be (15/12)
+- Observé : navigation sans rechargement, cartes qui se soulèvent au survol (0,15 s), confirmation « toast » à l'ajout au panier, transitions 0,2 s.
+- Fait : changement d'espace instantané dans /boutique (filtre côté navigateur + adresse mise à jour), toast « Ajouté au panier », cartes qui se soulèvent, appui tactile, fondu d'apparition des pages, animations coupées si l'appareil demande moins de mouvement. e2e fluidite 2/2 (le test « instantané » vu en échec).
+- Ruling: pas de réveil permanent du serveur Render gratuit — les 750 h gratuites par mois sont partagées avec les autres services de Dario — coût : premier chargement lent après 15 min sans visite, jusqu'au passage en offre payante.
+- Produits exemples : slug « exemple-… », badge « Exemple » dans l'admin, import via data/catalogue/exemples.csv (photos Unsplash, sources dans SOURCES-exemples.md).

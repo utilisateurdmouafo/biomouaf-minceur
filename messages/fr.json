@@ -66,7 +66,8 @@
     "addToCart": "Ajouter au panier",
     "added": "Ajouté ✓",
     "backToShop": "← Tous les produits",
-    "disclaimer": "Les résultats varient d'une personne à l'autre et dépendent aussi de l'alimentation et de l'activité physique."
+    "disclaimer": "Les résultats varient d'une personne à l'autre et dépendent aussi de l'alimentation et de l'activité physique.",
+    "addedToast": "Ajouté au panier"
   },
   "cart": {
     "title": "Mon panier",

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { cart } from "@/features/panier/cart-store";
+import { toast } from "@/lib/toast";
 import type { ProductCard } from "./queries";
 
 export function AddToCartButton({ product, className = "" }: { product: ProductCard; className?: string }) {
@@ -10,10 +11,11 @@ export function AddToCartButton({ product, className = "" }: { product: ProductC
   return (
     <button
       type="button"
-      className={`btn-primary ${className}`}
+      className={`btn-primary press ${className}`}
       onClick={() => {
         cart.add({ productId: product.id, slug: product.slug, name: product.name, priceFcfa: product.priceFcfa, image: product.images[0] ?? null });
         setAdded(true);
+        toast(t("addedToast"));
         setTimeout(() => setAdded(false), 1200);
       }}
     >

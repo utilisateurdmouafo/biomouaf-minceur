@@ -66,7 +66,8 @@
     "addToCart": "Add to cart",
     "added": "Added ✓",
     "backToShop": "← All products",
-    "disclaimer": "Results vary from person to person and also depend on diet and physical activity."
+    "disclaimer": "Results vary from person to person and also depend on diet and physical activity.",
+    "addedToast": "Added to cart"
   },
   "cart": {
     "title": "My cart",

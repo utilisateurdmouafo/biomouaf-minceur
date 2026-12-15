@@ -50,3 +50,18 @@ video {
 @utility card {
   @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5;
 }
+
+/* Douceur : apparitions et retours tactiles discrets, coupés si l'appareil demande moins d'animations */
+@utility card-lift {
+  @apply transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(10,122,42,0.14)];
+}
+@utility press {
+  @apply transition-transform duration-100 active:scale-[0.97];
+}
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes toast-pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@utility fade-in { animation: fade-in 0.22s ease-out both; }
+@utility toast-pop { animation: toast-pop 0.2s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
