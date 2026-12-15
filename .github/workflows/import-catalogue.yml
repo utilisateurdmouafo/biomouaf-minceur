@@ -1,12 +1,9 @@
 # Met en ligne le catalogue de data/catalogue/produits.csv (produits, prix, descriptions, espaces et photos).
-# Se lance quand ce fichier change, ou à la main (onglet Actions). Crée ou met à jour chaque produit par son slug :
-# une modification faite ensuite dans l'admin est écrasée si le même produit est réimporté.
+# Se lance seulement à la main (onglet Actions → Importer le catalogue → Run workflow), pour ne jamais
+# écraser par surprise les changements faits dans l'admin : chaque produit du fichier est recréé ou mis à jour par son slug.
 # Utilise le secret SUPABASE_ACCESS_TOKEN et les variables SUPABASE_PROJECT_REF et SUPABASE_URL déjà configurés.
 name: Importer le catalogue
 on:
-  push:
-    branches: [realisation, main]
-    paths: ["data/catalogue/produits.csv", ".github/workflows/import-catalogue.yml"]
   workflow_dispatch:
 
 concurrency: import-catalogue
