@@ -1,0 +1,8 @@
+#!/bin/sh
+# Vérifie avant chaque envoi vers GitHub que tout passe, pour ne pas déclencher de mise en ligne en échec.
+set -e
+echo "Vérifications avant envoi : lint, tests, base, build…"
+npm run lint --silent
+npm test --silent
+if docker ps >/dev/null 2>&1 && npx supabase status >/dev/null 2>&1; then npx supabase test db; else echo "Base locale arrêtée : tests de la base sautés"; fi
+npm run build --silent >/dev/null
