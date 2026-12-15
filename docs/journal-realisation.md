@@ -154,3 +154,12 @@ Task 11: complete
 - Ruling: pas de blocage de l'adresse onrender — le relais en a besoin — à revoir avec un secret partagé si on veut forcer le domaine.
 - Installé 15/12 depuis le Chrome de Dario : Worker biomouaf-relais (code de cloudflare/worker.js avec valeurs par défaut, sans variables), domaines biomouafsolution.com et www. Supabase : redirections https://biomouafsolution.com/api/auth/callback et https://biomouafsolution.com/** (la première seule ne suffisait pas à cause de ?next=). Testé : connexion Google, enregistrement admin, 8 pages en 360 px.
 - Pages légales : domaine affiché = biomouafsolution.com.
+
+## Design pages pro et client (15/12, demande de Dario, méthode web-review)
+- Onglets pro (ProNav) : soulignement de l'onglet actif, fondu + flèche quand ça défile, onglet actif ramené en vue, déconnexion en fin de barre.
+- Produits (ProductsManager) : bouton « + Ajouter un produit » qui ouvre un panneau (dialog), recherche sans accents, filtre par espace, pastille Visible/Caché, prix, stock (somme des boutiques), espace, nom sur 2 lignes max.
+- Cartes : marges intérieures partout (AdminForm, details, équipe, notifications) + contrôle automatique expectCardsPadded dans la visite des pages (cartes photo marquées data-flush).
+- En-tête : logo seul sous 420 px, rien ne passe à la ligne. Champs min-h-10, libellés text-sm.
+- Disponibilités et courbe de poids : champs en 2 colonnes, bouton pleine largeur. Paiements à vérifier : texte au lieu de « — ».
+- Ruling: les jours du rendez-vous et les onglets restent en défilement horizontal (coupés au bord, signalés par le fondu) — demandé par Dario pour les onglets — si faux, passer à 2 lignes.
+- Captures avant/après : /mnt/project-files/captures-design/ (tests/e2e/captures.spec.ts, CAPTURES=dossier).

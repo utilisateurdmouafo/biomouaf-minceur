@@ -68,7 +68,7 @@ export default async function PlacesAdmin({ params }: { params: Promise<{ locale
         {bs.map((b) => (
           <AdminForm key={b.id} action={saveBoutique} testId="shop-form"><h2 className="font-semibold">{b.name}</h2><BoutiqueFields b={b} /></AdminForm>
         ))}
-        <details className="card">
+        <details className="card p-4">
           <summary className="cursor-pointer font-semibold text-primary">{t("newShop")}</summary>
           <AdminForm action={saveBoutique} className="mt-3 space-y-3" resetOnSuccess><BoutiqueFields /></AdminForm>
         </details>
@@ -78,7 +78,7 @@ export default async function PlacesAdmin({ params }: { params: Promise<{ locale
         {(pickups ?? []).map((p) => (
           <AdminForm key={p.id} action={savePickup} testId="pickup-form"><PickupFields p={p as P} boutiques={bs} /></AdminForm>
         ))}
-        <details className="card">
+        <details className="card p-4">
           <summary className="cursor-pointer font-semibold text-primary">{t("newPickup")}</summary>
           <AdminForm action={savePickup} className="mt-3 space-y-3" resetOnSuccess><PickupFields boutiques={bs} /></AdminForm>
         </details>

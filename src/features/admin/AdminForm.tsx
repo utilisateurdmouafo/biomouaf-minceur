@@ -6,7 +6,7 @@ import type { FormState } from "./actions";
 import { toast } from "@/lib/toast";
 
 /** Formulaire d'administration : envoie, affiche « Enregistré » ou l'erreur, et peut ouvrir la fiche créée. */
-export function AdminForm({ action, children, submit, openAfterCreate, className = "card space-y-3", testId, resetOnSuccess }: {
+export function AdminForm({ action, children, submit, openAfterCreate, className = "card space-y-3 p-4", testId, resetOnSuccess }: {
   action: (s: FormState, f: FormData) => Promise<FormState>;
   children: React.ReactNode;
   submit?: string;
@@ -39,8 +39,8 @@ export function AdminForm({ action, children, submit, openAfterCreate, className
 
 export function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block space-y-1">
-      <span className="text-xs font-medium">{label}</span>
+    <label className="block min-w-0 space-y-1">
+      <span className="block text-sm font-medium text-ink/80">{label}</span>
       {children}
     </label>
   );

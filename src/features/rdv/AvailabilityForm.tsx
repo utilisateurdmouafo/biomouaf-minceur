@@ -17,7 +17,7 @@ export function AvailabilityForm() {
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   return (
-    <form className="card grid grid-cols-3 gap-2 p-3" onSubmit={(e) => {
+    <form className="card grid grid-cols-2 gap-2 p-4" onSubmit={(e) => {
       e.preventDefault();
       start(async () => {
         const r = await addAvailability(`${date}T${from}:00${OFFSET}`, `${date}T${to}:00${OFFSET}`);
@@ -25,14 +25,14 @@ export function AvailabilityForm() {
         router.refresh();
       });
     }}>
-      <label className="col-span-3 space-y-1 text-sm"><span>{t("date")}</span>
+      <label className="col-span-2 space-y-1 text-sm font-medium text-ink/80"><span>{t("date")}</span>
         <input type="date" name="date" className="input" value={date} min={localDay(0)} onChange={(e) => setDate(e.target.value)} required /></label>
-      <label className="space-y-1 text-sm"><span>{t("from")}</span>
-        <input type="time" name="from" step={1800} className="input px-1" value={from} onChange={(e) => setFrom(e.target.value)} required /></label>
-      <label className="space-y-1 text-sm"><span>{t("to")}</span>
-        <input type="time" name="to" step={1800} className="input px-1" value={to} onChange={(e) => setTo(e.target.value)} required /></label>
-      <button className="btn-primary self-end" disabled={pending}>{t("add")}</button>
-      {error && <p role="alert" className="col-span-3 text-sm text-red-700">{error}</p>}
+      <label className="min-w-0 space-y-1 text-sm font-medium text-ink/80"><span>{t("from")}</span>
+        <input type="time" name="from" step={1800} className="input px-2" value={from} onChange={(e) => setFrom(e.target.value)} required /></label>
+      <label className="min-w-0 space-y-1 text-sm font-medium text-ink/80"><span>{t("to")}</span>
+        <input type="time" name="to" step={1800} className="input px-2" value={to} onChange={(e) => setTo(e.target.value)} required /></label>
+      <button className="btn-primary col-span-2" disabled={pending}>{t("add")}</button>
+      {error && <p role="alert" className="col-span-2 text-sm text-red-700">{error}</p>}
     </form>
   );
 }

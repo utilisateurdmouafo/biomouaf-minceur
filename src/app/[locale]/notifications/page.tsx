@@ -38,7 +38,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
             const { text, href } = notificationText(r, t as never, locale, profile.role);
             return (
               <li key={r.id} data-testid="notification">
-                <Link href={href} className={`card block space-y-1 ${r.read_at ? "" : "ring-2 ring-accent/40"}`}>
+                <Link href={href} className={`card block space-y-1 p-4 ${r.read_at ? "" : "ring-2 ring-accent/40"}`}>
                   <p className="text-sm break-words">{text}</p>
                   <p className="text-xs text-ink/70">{when.format(new Date(r.created_at))}</p>
                 </Link>

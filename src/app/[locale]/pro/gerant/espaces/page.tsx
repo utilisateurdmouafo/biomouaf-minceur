@@ -44,7 +44,7 @@ export default async function SpacesAdmin({ params }: { params: Promise<{ locale
       {spaces.map((s) => (
         <AdminForm key={s.id} action={saveSpace} testId="space-form"><SpaceFields s={s} position={s.position} /></AdminForm>
       ))}
-      <details className="card">
+      <details className="card p-4">
         <summary className="cursor-pointer font-semibold text-primary">{t("newSpace")}</summary>
         <AdminForm action={saveSpace} className="mt-3 space-y-3" resetOnSuccess><SpaceFields position={spaces.length + 1} /></AdminForm>
       </details>

@@ -20,7 +20,7 @@ export function WeightSection({ clientId, points }: { clientId: string; points: 
   return (
     <div className="space-y-3">
       <WeightChart points={points} />
-      <form className="grid grid-cols-[1fr_1fr_auto] items-end gap-2" onSubmit={(e) => {
+      <form className="grid grid-cols-2 items-end gap-2" onSubmit={(e) => {
         e.preventDefault();
         const value = Number(kg.replace(",", "."));
         if (!(value >= 20 && value <= 300)) return setError(t("invalid"));
@@ -32,12 +32,12 @@ export function WeightSection({ clientId, points }: { clientId: string; points: 
           router.refresh();
         });
       }}>
-        <label className="space-y-1 text-sm"><span>{t("kg")}</span>
+        <label className="min-w-0 space-y-1 text-sm font-medium text-ink/80"><span className="whitespace-nowrap">{t("kg")}</span>
           <input name="kg" inputMode="decimal" className="input" value={kg} onChange={(e) => setKg(e.target.value)} required placeholder="75,5" /></label>
-        <label className="space-y-1 text-sm"><span>{t("date")}</span>
-          <input name="date" type="date" className="input px-1" value={date} max={localDay(0)} onChange={(e) => setDate(e.target.value)} required /></label>
-        <button className="btn-primary" disabled={pending}>{t("save")}</button>
-        {error && <p role="alert" className="col-span-3 text-sm text-red-700">{error}</p>}
+        <label className="min-w-0 space-y-1 text-sm font-medium text-ink/80"><span>{t("date")}</span>
+          <input name="date" type="date" className="input px-2" value={date} max={localDay(0)} onChange={(e) => setDate(e.target.value)} required /></label>
+        <button className="btn-primary col-span-2" disabled={pending}>{t("save")}</button>
+        {error && <p role="alert" className="col-span-2 text-sm text-red-700">{error}</p>}
       </form>
     </div>
   );

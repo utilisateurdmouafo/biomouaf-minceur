@@ -237,7 +237,8 @@
       "whatsappText": "Bonjour, voici le lien pour votre rendez-vous {brand} du {date} : {link}",
       "paymentToCheck": "Paiements de rendez-vous à vérifier",
       "paid": "Paiement reçu",
-      "refused": "Refuser"
+      "refused": "Refuser",
+      "nothingToCheck": "Aucun paiement à vérifier."
     },
     "team": {
       "title": "Équipe",
@@ -495,7 +496,15 @@
     "newSpace": "Nouvel espace",
     "space": "Espace",
     "noSpace": "Aucun",
-    "example": "Exemple"
+    "example": "Exemple",
+    "addProduct": "Ajouter un produit",
+    "search": "Rechercher un produit",
+    "allSpaces": "Tous les espaces",
+    "stockShort": "Stock : {n}",
+    "countProducts": "{n, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
+    "noResult": "Aucun produit ne correspond.",
+    "close": "Fermer",
+    "moreTabs": "Faire défiler les onglets"
   },
   "legal": {
     "privacyLink": "Confidentialité",

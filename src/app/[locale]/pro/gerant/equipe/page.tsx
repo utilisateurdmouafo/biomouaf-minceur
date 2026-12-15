@@ -21,7 +21,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
       <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
       <InviteForm boutiques={boutiques ?? []} />
       {pending.length > 0 && (
-        <section className="card">
+        <section className="card space-y-2 p-4">
           <h2 className="font-semibold">{t("pendingTitle")}</h2>
           <p className="text-xs text-ink/70">{t("pendingHelp")}</p>
           <ul className="divide-y divide-black/5">

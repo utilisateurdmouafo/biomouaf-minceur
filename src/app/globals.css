@@ -45,7 +45,7 @@ video {
   @apply btn border border-primary text-primary hover:bg-primary/10;
 }
 @utility input {
-  @apply min-h-11 w-full rounded-xl border border-black/15 bg-white px-3 text-base outline-none transition-[border-color,box-shadow] duration-150 focus:border-primary focus:ring-2 focus:ring-primary/30;
+  @apply min-h-10 w-full rounded-xl border border-black/15 bg-white px-3 text-base outline-none transition-[border-color,box-shadow] duration-150 focus:border-primary focus:ring-2 focus:ring-primary/30;
 }
 @utility card {
   @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-[box-shadow,transform] duration-150 ease-out;
@@ -58,6 +58,8 @@ video {
 @utility press {
   @apply transition-transform duration-100 active:scale-[0.97];
 }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@utility sheet { &[open] { animation: sheet-up 0.22s ease-out both; } }
 @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes toast-pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
 @utility fade-in { animation: fade-in 0.22s ease-out both; }

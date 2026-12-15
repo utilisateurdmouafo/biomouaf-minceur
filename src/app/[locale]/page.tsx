@@ -28,7 +28,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <ul data-scroll-x className="-mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0">
             {spaces.map((s) => (
               <li key={s.id} className="w-36 shrink-0 snap-start sm:w-auto">
-                <Link href={{ pathname: "/boutique", query: { espace: s.slug } }} className="card card-lift press block overflow-hidden p-1.5" data-testid="space-card">
+                <Link href={{ pathname: "/boutique", query: { espace: s.slug } }} className="card card-lift press block overflow-hidden p-1.5" data-flush data-testid="space-card">
                   <div className="relative aspect-square overflow-hidden rounded-lg bg-leaf/15">
                     {s.image
                       ? <Image src={s.image} alt="" fill sizes="(max-width: 640px) 144px, 20vw" className="object-cover" />

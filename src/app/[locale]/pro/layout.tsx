@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { requireRole } from "@/lib/auth";
 import type { Role } from "@/lib/roles";
 import { logout } from "@/features/auth/actions";
+import { ProNav } from "@/components/ProNav";
 
 const NAV: Record<Exclude<Role, "client">, { href: string; key: string }[]> = {
   boutique: [{ href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/rendez-vous", key: "agenda" }, { href: "/pro/boutique/stock", key: "stock" }],
@@ -19,16 +19,16 @@ export default async function ProLayout({ children }: { children: React.ReactNod
   const profile = await requireRole(["boutique", "livreur", "dieteticien", "dieteticienne_principale", "gerant"], "/pro");
   const t = await getTranslations("pro.nav");
   const tn = await getTranslations("nav");
-  const links = NAV[profile.role as Exclude<Role, "client">];
+  const ta = await getTranslations("admin");
+  const links = NAV[profile.role as Exclude<Role, "client">].map((l) => ({ href: l.href, label: t(l.key as "orders") }));
   return (
     <div className="space-y-4">
-      <nav className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-1" data-scroll-x>
-        {links.map((l) => (
-          <Link key={l.href} href={l.href} className="btn shrink-0 min-h-9 bg-white px-3 text-xs ring-1 ring-black/10">{t(l.key as "orders")}</Link>
-        ))}
-        <form action={logout} className="ml-auto shrink-0">
-          <button className="btn min-h-9 px-3 text-xs text-ink/70 underline">{tn("logout")}</button>
-        </form>
+      <nav aria-label={tn("pro")}>
+        <ProNav links={links} moreLabel={ta("moreTabs")}>
+          <form action={logout} className="ml-auto shrink-0 pr-10 sm:pr-0">
+            <button className="whitespace-nowrap px-3 py-2.5 text-sm text-ink/60 underline">{tn("logout")}</button>
+          </form>
+        </ProNav>
       </nav>
       {children}
     </div>

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoHorizontalOverflow, login } from "./helpers";
+import { expectCardsPadded, expectNoHorizontalOverflow, login } from "./helpers";
 
 /** Chaque page s'affiche sans débordement, sans erreur et sans clé de traduction manquante. */
 async function visit(page: Page, path: string) {
@@ -8,6 +8,7 @@ async function visit(page: Page, path: string) {
   const res = await page.goto(path);
   expect(res?.status(), path).toBeLessThan(400);
   await expectNoHorizontalOverflow(page);
+  await expectCardsPadded(page);
   const text = await page.locator("body").innerText();
   expect(text, `${path} : clé de traduction affichée`).not.toMatch(/\b(admin|pro|legal|notifications|orders|login|nav|home)\.[a-zA-Z]+\.?[a-zA-Z]*\b/);
   expect(errors, path).toEqual([]);
@@ -19,7 +20,7 @@ const BY_ROLE: Record<string, string[]> = {
   "690000003": ["/pro/boutique", "/pro/boutique/stock", "/pro/boutique/rendez-vous"],
   "690000004": ["/pro/livreur"],
   "690000001": ["/pro/dieteticien", "/pro/dieteticien/disponibilites", "/pro/dieteticien/clients", "/pro/devis"],
-  "690000005": ["/pro/gerant/produits", "/pro/gerant/equipe", "/pro/gerant/lieux", "/pro/gerant/zones", "/pro/gerant/reglages"],
+  "690000005": ["/pro/gerant/produits", "/pro/gerant/espaces", "/pro/gerant/equipe", "/pro/gerant/lieux", "/pro/gerant/zones", "/pro/gerant/reglages"],
 };
 
 for (const locale of ["", "/en"]) {

@@ -36,3 +36,13 @@ export async function login(page: Page, phone: string) {
   await page.getByRole("button", { name: /valider|confirm/i }).click();
   await page.waitForURL((url) => !url.pathname.includes("connexion"));
 }
+
+/** Aucune carte n'a son texte collé au bord : marge intérieure d'au moins 8 px (sauf cartes photo marquées data-flush). */
+export async function expectCardsPadded(page: Page) {
+  const bad = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>(".card:not([data-flush])")]
+      .filter((el) => el.offsetParent !== null || el.closest("dialog[open]"))
+      .filter((el) => { const s = getComputedStyle(el); return Math.min(parseFloat(s.paddingLeft), parseFloat(s.paddingTop)) < 8; })
+      .map((el) => `${el.tagName}.${el.className}`.slice(0, 80)));
+  expect(bad, "cartes sans marge intérieure").toEqual([]);
+}

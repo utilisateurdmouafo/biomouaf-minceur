@@ -8,7 +8,11 @@ test("le gérant crée un produit, ajoute une photo, le rend visible : il appara
   await login(page, "690000005");
   await page.goto("/pro/gerant/produits");
   await expectNoHorizontalOverflow(page);
+  await expect(page.getByTestId("new-product")).toBeHidden(); // le formulaire est rangé dans un panneau
+  await page.getByTestId("add-product").click();
   const create = page.getByTestId("new-product");
+  await expect(create).toBeVisible();
+  await expectNoHorizontalOverflow(page);
   await create.locator('input[name="name_fr"]').fill(name);
   await create.locator('input[name="price_fcfa"]').fill("7500");
   await create.getByRole("button", { name: "Créer" }).click();

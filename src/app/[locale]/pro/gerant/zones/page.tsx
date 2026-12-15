@@ -58,7 +58,7 @@ export default async function ZonesAdmin({ params }: { params: Promise<{ locale:
       {(zones ?? []).map((z) => (
         <AdminForm key={z.id} action={saveZone} testId="zone-form"><h2 className="font-semibold">{z.city} · {z.name}</h2><ZoneFields z={z as Z} boutiques={bs} /></AdminForm>
       ))}
-      <details className="card">
+      <details className="card p-4">
         <summary className="cursor-pointer font-semibold text-primary">{t("newZone")}</summary>
         <AdminForm action={saveZone} className="mt-3 space-y-3" resetOnSuccess><ZoneFields boutiques={bs} /></AdminForm>
       </details>

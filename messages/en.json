@@ -237,7 +237,8 @@
       "whatsappText": "Hello, here is the link for your {brand} appointment on {date}: {link}",
       "paymentToCheck": "Appointment payments to check",
       "paid": "Payment received",
-      "refused": "Reject"
+      "refused": "Reject",
+      "nothingToCheck": "No payment to check."
     },
     "team": {
       "title": "Team",
@@ -495,7 +496,15 @@
     "newSpace": "New space",
     "space": "Space",
     "noSpace": "None",
-    "example": "Example"
+    "example": "Example",
+    "addProduct": "Add a product",
+    "search": "Search a product",
+    "allSpaces": "All spaces",
+    "stockShort": "Stock: {n}",
+    "countProducts": "{n, plural, =0 {No products} one {# product} other {# products}}",
+    "noResult": "No product matches.",
+    "close": "Close",
+    "moreTabs": "Scroll tabs"
   },
   "legal": {
     "privacyLink": "Privacy",

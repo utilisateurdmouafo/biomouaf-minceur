@@ -42,7 +42,7 @@ export function InviteForm({ boutiques }: { boutiques: Boutique[] }) {
   const [pending, start] = useTransition();
   return (
     <form
-      className="card space-y-3"
+      className="card space-y-3 p-4"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
@@ -76,7 +76,7 @@ export function MemberRow({ member, boutiques }: {
   const [pending, start] = useTransition();
   const changed = role !== member.role || (boutiqueId || null) !== member.boutique_id;
   return (
-    <li className="card space-y-2" data-testid="member">
+    <li className="card space-y-2 p-4" data-testid="member">
       <div className="min-w-0">
         <p className="font-semibold break-words">{member.full_name || member.email || member.phone}</p>
         <p className="text-xs text-ink/70 break-all">{[member.email, member.phone].filter(Boolean).join(" · ")}</p>

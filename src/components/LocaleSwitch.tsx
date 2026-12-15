@@ -15,7 +15,7 @@ export function LocaleSwitch({ label, title }: { label: string; title: string })
       type="button"
       title={title}
       data-testid="locale-switch"
-      className="btn min-h-9 px-3 text-xs text-ink/80 hover:bg-black/5"
+      className="btn min-h-9 whitespace-nowrap px-2.5 text-xs text-ink/80 hover:bg-black/5"
       onClick={() => router.replace(`${pathname}${search.size ? `?${search}` : ""}`, { locale: next })}
     >
       {label}

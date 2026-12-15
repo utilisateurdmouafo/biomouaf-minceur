@@ -12,7 +12,7 @@ export default async function ShopAppointments({ params }: { params: Promise<{ l
   return (
     <div className="mx-auto max-w-xl space-y-3">
       <h1 className="text-xl font-bold text-primary">{t("paymentToCheck")}</h1>
-      {toCheck.length === 0 ? <p className="text-sm text-ink/70">—</p> : (
+      {toCheck.length === 0 ? <p className="text-sm text-ink/70">{t("nothingToCheck")}</p> : (
         <ul className="space-y-2">{toCheck.map((a) => <StaffAppointment key={a.id} a={a} showBoutique={profile.role === "gerant"} canEdit={false} canValidate />)}</ul>
       )}
       <h2 className="pt-2 text-lg font-bold text-primary">{t("upcoming")}</h2>
