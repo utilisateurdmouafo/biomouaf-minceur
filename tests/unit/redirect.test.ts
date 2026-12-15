@@ -13,8 +13,8 @@ describe("safeNext", () => {
 
 describe("publicOrigin", () => {
   it("utilise l'hôte transmis par le proxy, pas l'adresse interne", () => {
-    const h = new Headers({ host: "localhost:10000", "x-forwarded-host": "biomouaf-solution.onrender.com", "x-forwarded-proto": "https" });
-    expect(publicOrigin(h, "https://localhost:10000")).toBe("https://biomouaf-solution.onrender.com");
+    const h = new Headers({ host: "localhost:10000", "x-forwarded-host": "biomouaf-minceur.onrender.com", "x-forwarded-proto": "https" });
+    expect(publicOrigin(h, "https://localhost:10000")).toBe("https://biomouaf-minceur.onrender.com");
   });
   it("en local, garde http://localhost:3000", () => {
     expect(publicOrigin(new Headers({ host: "localhost:3000" }), "http://localhost:3000")).toBe("http://localhost:3000");
