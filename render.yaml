@@ -10,8 +10,20 @@ services:
     branch: realisation
     buildCommand: npm ci && npm run build
     startCommand: npm run start
-    healthCheckPath: /
+    # Adresse légère (sans base) : une page lente au réveil faisait échouer la vérification de santé
+    healthCheckPath: /api/sante
     autoDeploy: true
+    # Pas de nouveau déploiement quand seuls les tests, la doc, les données d'import ou la base changent
+    buildFilter:
+      ignoredPaths:
+        - docs/**
+        - data/**
+        - tests/**
+        - supabase/**
+        - scripts/**
+        - .github/**
+        - .githooks/**
+        - "**/*.md"
     envVars:
       - key: NODE_VERSION
         value: "22"

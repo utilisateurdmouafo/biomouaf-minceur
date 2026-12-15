@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   // photos produits envoyées par le gérant (préparées ensuite en WebP 1200 px)
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Les photos sont déjà préparées en WebP 1200 px : le serveur gratuit (512 Mo) n'a pas à les recalculer.
+    unoptimized: true,
     remotePatterns: supabaseHost
       ? [{ protocol: supabaseHost.protocol.replace(":", "") as "http" | "https", hostname: supabaseHost.hostname, port: supabaseHost.port, pathname: "/storage/v1/object/public/**" }]
       : [],

@@ -127,3 +127,9 @@ Task 11: complete
 - Ruling: l'import accepte des adresses https comme photos (pour reprendre les images Facebook) ; ce chemin n'a pas de test automatique, il est vérifié par l'import réel — coût : une erreur de téléchargement apparaîtrait seulement dans le rapport d'import.
 - Ruling: le test d'intégration de l'import a été étendu avec le code, sans le voir échouer d'abord (le test unitaire, lui, a échoué avant).
 - Tests : unitaires 36/36, intégration 3/3, pgTAP 134/134, e2e 60/60.
+
+## Échecs de mise en ligne (15/12)
+- GitHub « Importer le catalogue » : en ligne, Supabase ne donne plus de droits automatiques sur les nouvelles tables (service_role refusé sur categories). Migration 0018 : droits explicites sur toutes les tables + le local ne donne plus de droits par défaut (pgTAP droits 4/4, vu en échec). Import désormais à la main seulement.
+- Render : vérification de santé sur / (page avec base, lente au réveil) remplacée par /api/sante ; photos servies telles quelles (images.unoptimized, l'AVIF saturait le serveur 512 Mo : 502 observés) ; buildFilter pour ne pas redéployer sur docs/tests/données.
+- Ruling: images non optimisées par Next — les photos sont déjà en WebP 1200 px — coût : un peu plus de données sur mobile ; à revoir avec des vignettes à l'import.
+- Ruling: hook pre-push local (.githooks) : lint, tests, pgTAP, build avant chaque envoi.

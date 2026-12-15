@@ -29,3 +29,15 @@ test("le même numéro écrit autrement retrouve le même compte", async ({ page
   await expect(page.getByTestId("account-link")).toBeVisible();
 });
 
+
+test("Render vérifie la santé du site par une adresse légère, sans base de données", async ({ request }) => {
+  const r = await request.get("/api/sante");
+  expect(r.status()).toBe(200);
+  expect(await r.json()).toEqual({ ok: true });
+});
+
+test("les photos sont servies telles quelles (déjà en WebP 1200 px), sans recalcul par le serveur", async ({ page }) => {
+  await page.goto("/");
+  const src = await page.getByTestId("product-card").first().locator("img").first().getAttribute("src");
+  expect(src).not.toContain("/_next/image");
+});
