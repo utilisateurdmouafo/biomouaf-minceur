@@ -40,3 +40,10 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 8: Ruling: le gérant voit les courbes mais n'écrit ni pesée ni message (données de santé) — à ouvrir si Dario le souhaite.
 - Task 8: Bug trouvé : un `useEffect` renvoyant le résultat de `scrollIntoView` (une promesse dans Chrome récent) plantait la page ; corrigé.
 - Task 8: complete (tests: supabase test db 67/67 ; vitest 20/20 ; playwright 20/20)
+
+## Tâche 9 : devis (programme personnalisé, achat en gros)
+- Ruling : une commande issue d'un devis accepté a le mode 'devis' et part directement en « paiement à vérifier » : le client paie le montant du devis sans repasser par le panier. Coût si faux : ajouter un passage par le panier plus tard.
+- Ruling : les demandes « programme » vont à la diététicienne principale, les demandes « gros » au gérant. Coût si faux : changer handles_quote_kind().
+- Ruling : le devis choisit la boutique qui encaisse (ses numéros Orange/MTN sont montrés au client). Coût si faux : un champ en moins dans le formulaire de réponse.
+- Tests : pgTAP 77/77, unitaires 20/20, intégration 2/2, e2e 21/21, eslint propre.
+Task 9: complete

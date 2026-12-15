@@ -8,24 +8,28 @@ import { getMyOrders } from "@/features/commandes/queries";
 import { getAssessments, getWeights } from "@/features/poids/queries";
 import { WeightSection } from "@/features/poids/WeightSection";
 import { ClientAppointments, type ClientAppointment } from "@/features/rdv/ClientAppointments";
+import { ClientQuotes } from "@/features/devis/ClientQuotes";
+import { getQuoteRequests, toClientQuote } from "@/features/devis/queries";
 
 export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const profile = await requireRole(["client"], "/compte");
   const supabase = await createClient();
-  const [orders, weights, assessments, { data: appts }, { count: unread }] = await Promise.all([
+  const [orders, weights, assessments, { data: appts }, { count: unread }, quoteRows] = await Promise.all([
     getMyOrders(),
     getWeights(profile.id),
     getAssessments(profile.id),
     supabase.from("appointments").select("id, type, mode, starts_at, status, visio_link, visio_channel, payment_status, boutiques(name)")
       .eq("client_id", profile.id).order("starts_at", { ascending: false }).limit(20),
     supabase.from("messages").select("id", { count: "exact", head: true }).eq("client_id", profile.id).neq("sender_id", profile.id).is("read_at", null),
+    getQuoteRequests({ clientId: profile.id }),
   ]);
   const t = await getTranslations("account");
   const to = await getTranslations("orders");
   const tn = await getTranslations("nav");
   const ta = await getTranslations("assess");
+  const tq = await getTranslations("quotes");
   const format = await getFormatter();
   const appointments = ((appts ?? []) as unknown as (Omit<ClientAppointment, "boutique"> & { boutiques: { name: string } | null })[])
     .map((a) => ({ ...a, boutique: a.boutiques?.name ?? "" }));
@@ -74,6 +78,14 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-semibold">{t("quotes")}</h2>
+          <Link href="/devis" className="btn-outline min-h-9 px-3 text-xs">{tq("title")}</Link>
+        </div>
+        <ClientQuotes list={quoteRows.map(toClientQuote)} />
       </section>
 
       <section className="space-y-2">

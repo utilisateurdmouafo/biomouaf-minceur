@@ -322,5 +322,48 @@
     "none": "No clients followed yet.",
     "unread": "{count} unread",
     "last": "Last appointment: {date}"
+  },
+  "quotes": {
+    "title": "Request a quote",
+    "intro": "Personalised slimming programme or bulk order for resellers: describe what you need and we will reply in your account.",
+    "kind": "Request type",
+    "programme": "Personalised programme",
+    "programmeHint": "Prepared by our head dietitian",
+    "gros": "Bulk order",
+    "grosHint": "For resellers",
+    "details": "Describe what you need",
+    "detailsPlaceholder": "E.g. goal, duration, products and quantities, delivery city…",
+    "send": "Send request",
+    "login": "Sign in to send",
+    "sent": "Request sent. You will receive the quote in your account.",
+    "mine": "My quotes",
+    "none": "No quote requests.",
+    "request": "Request no. {number}",
+    "status": {
+      "nouvelle": "Awaiting reply",
+      "devis_envoye": "Quote received",
+      "acceptee": "Accepted",
+      "refusee": "Declined"
+    },
+    "amount": "Amount: {amount}",
+    "accept": "Accept and pay",
+    "refuse": "Decline",
+    "payInstructions": "Send {amount} to {number} ({operator}), then enter the transaction code.",
+    "code": "Transaction code",
+    "seeOrder": "See the order",
+    "proTitle": "Quote requests",
+    "proNone": "No requests.",
+    "client": "Client",
+    "respond": "Reply",
+    "amountLabel": "Amount (FCFA)",
+    "content": "Quote details",
+    "boutique": "Shop receiving payment",
+    "sendQuote": "Send quote",
+    "filters": {
+      "a_traiter": "To handle",
+      "envoyes": "Sent",
+      "termines": "Closed"
+    },
+    "orderLabel": "Order from a quote"
   }
 }

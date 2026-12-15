@@ -6,7 +6,7 @@ export type OrderStatus =
   | "expediee" | "en_route" | "livree" | "retiree" | "annulee";
 
 export type OrderDetail = {
-  id: string; number: number; status: OrderStatus; mode: "livraison" | "retrait"; created_at: string;
+  id: string; number: number; status: OrderStatus; mode: "livraison" | "retrait" | "devis"; created_at: string;
   city: string | null; quarter: string | null; address: string | null; contact_name: string; contact_phone: string | null;
   subtotal_fcfa: number; delivery_fee_fcfa: number; total_fcfa: number; payment_operator: "orange" | "mtn" | null; payment_code: string | null;
   payment_rejection_reason: string | null; agency_name: string | null; shipment_number: string | null; delivery_method: "livreur" | "agence" | null;

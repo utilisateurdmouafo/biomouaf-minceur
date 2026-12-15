@@ -6,6 +6,7 @@ import type { OrderDetail } from "./queries";
 export async function OrderView({ order }: { order: OrderDetail }) {
   const t = await getTranslations("orders");
   const tc = await getTranslations("cart");
+  const tq = await getTranslations("quotes");
   const format = await getFormatter();
   return (
     <div className="space-y-4">
@@ -38,8 +39,8 @@ export async function OrderView({ order }: { order: OrderDetail }) {
       </section>
 
       <section className="card space-y-1 p-3 text-sm">
-        <h2 className="font-semibold">{order.mode === "livraison" ? t("delivery") : t("pickup")}</h2>
-        {order.mode === "livraison" ? (
+        <h2 className="font-semibold">{order.mode === "livraison" ? t("delivery") : order.mode === "devis" ? tq("orderLabel") : t("pickup")}</h2>
+        {order.mode === "devis" ? null : order.mode === "livraison" ? (
           <p>{[order.address, order.quarter, order.city].filter(Boolean).join(", ")}</p>
         ) : (
           <p>{order.pickup_points?.name}{order.pickup_points?.address ? ` — ${order.pickup_points.address}` : ""}</p>

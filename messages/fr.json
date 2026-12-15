@@ -322,5 +322,48 @@
     "none": "Aucun client suivi pour l'instant.",
     "unread": "{count} non lus",
     "last": "Dernier rendez-vous : {date}"
+  },
+  "quotes": {
+    "title": "Demander un devis",
+    "intro": "Programme minceur personnalisé ou commande en gros pour revendeurs : décrivez votre besoin, nous vous répondons dans votre espace.",
+    "kind": "Type de demande",
+    "programme": "Programme personnalisé",
+    "programmeHint": "Préparé par notre diététicienne principale",
+    "gros": "Commande en gros",
+    "grosHint": "Pour les revendeurs",
+    "details": "Décrivez votre besoin",
+    "detailsPlaceholder": "Ex. : objectif, durée, produits et quantités, ville de livraison…",
+    "send": "Envoyer la demande",
+    "login": "Se connecter pour envoyer",
+    "sent": "Demande envoyée. Vous recevrez le devis dans votre espace.",
+    "mine": "Mes devis",
+    "none": "Aucune demande de devis.",
+    "request": "Demande n° {number}",
+    "status": {
+      "nouvelle": "En attente de réponse",
+      "devis_envoye": "Devis reçu",
+      "acceptee": "Acceptée",
+      "refusee": "Refusée"
+    },
+    "amount": "Montant : {amount}",
+    "accept": "Accepter et payer",
+    "refuse": "Refuser",
+    "payInstructions": "Envoyez {amount} au numéro {number} ({operator}), puis saisissez le code de la transaction.",
+    "code": "Code de la transaction",
+    "seeOrder": "Voir la commande",
+    "proTitle": "Demandes de devis",
+    "proNone": "Aucune demande.",
+    "client": "Client",
+    "respond": "Répondre",
+    "amountLabel": "Montant (FCFA)",
+    "content": "Contenu du devis",
+    "boutique": "Boutique qui encaisse",
+    "sendQuote": "Envoyer le devis",
+    "filters": {
+      "a_traiter": "À traiter",
+      "envoyes": "Envoyés",
+      "termines": "Terminés"
+    },
+    "orderLabel": "Commande sur devis"
   }
 }
