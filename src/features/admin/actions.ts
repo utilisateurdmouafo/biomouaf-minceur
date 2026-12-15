@@ -36,6 +36,7 @@ const productSchema = z.object({
   name_fr: req(120), name_en: text(120), desc_fr: text(4000), desc_en: text(4000),
   price_fcfa: int(0), position: int(0), active: bool, category_id: optGuid.optional(),
   is_new: bool,
+  is_top: bool,
   promo_percent: z.preprocess((v) => (v === undefined || v === "" ? 0 : v), z.coerce.number().int().min(0).max(90)),
 });
 
@@ -199,6 +200,18 @@ export async function saveZone(_: FormState, form: FormData): Promise<FormState>
 }
 
 // Réglages ---------------------------------------------------------------------
+export async function saveShowcase(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
+  const i = z.object({
+    announcement_fr: text(160), announcement_en: text(160),
+    featured_product_id: z.preprocess((v) => (v === "" ? null : v), z.guid().nullable()),
+  }).safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("settings").update(i.data).eq("id", true);
+  return done(error);
+}
+
 export async function saveSettings(_: FormState, form: FormData): Promise<FormState> {
   await assertGerant();
   const i = z.object({ price_bilan_fcfa: int(0), price_suivi_fcfa: int(0), slot_minutes: z.coerce.number().int().min(10).max(180) }).safeParse(Object.fromEntries(form));

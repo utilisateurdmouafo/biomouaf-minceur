@@ -9,7 +9,7 @@ export function promoPrice(price: number, percent: number) {
 }
 
 /** Cases « Nouveau » et « Promo » + pourcentage, avec l'aperçu du prix réduit. */
-export function PromoFields({ isNew = false, promoPercent = 0 }: { isNew?: boolean; promoPercent?: number }) {
+export function PromoFields({ isNew = false, isTop = false, promoPercent = 0 }: { isNew?: boolean; isTop?: boolean; promoPercent?: number }) {
   const t = useTranslations("admin");
   const box = useRef<HTMLDivElement>(null);
   const [promo, setPromo] = useState(promoPercent > 0);
@@ -34,9 +34,13 @@ export function PromoFields({ isNew = false, promoPercent = 0 }: { isNew?: boole
           <input type="checkbox" name="is_new" defaultChecked={isNew} className="size-5 accent-[var(--color-primary)]" /> {t("markNew")}
         </label>
         <label className="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" name="is_top" defaultChecked={isTop} className="size-5 accent-[var(--color-primary)]" data-testid="top-toggle" /> {t("markTop")}
+        </label>
+        <label className="flex items-center gap-2 text-sm font-medium">
           <input type="checkbox" checked={promo} onChange={(e) => setPromo(e.target.checked)} className="size-5 accent-[var(--color-accent)]" data-testid="promo-toggle" /> {t("markPromo")}
         </label>
       </div>
+      <p className="text-xs text-ink/60">{t("badgesHint")}</p>
       {promo ? (
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-sm">

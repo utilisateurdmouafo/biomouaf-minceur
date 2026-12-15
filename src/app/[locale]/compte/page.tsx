@@ -61,7 +61,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         </Link>
       </section>
 
-      <section className="space-y-2">
+      <section id="commandes" className="scroll-mt-20 space-y-2">
         <h2 className="font-semibold">{t("orders")}</h2>
         {orders.length === 0 ? <p className="text-sm text-ink/70">{to("none")}</p> : (
           <ul className="space-y-1.5">

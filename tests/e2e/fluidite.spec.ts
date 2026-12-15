@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { sql } from "./db";
-import { login } from "./helpers";
+import { login, openMenu } from "./helpers";
 
 test("changer d'espace dans la boutique est instantané : aucune page rechargée", async ({ page }) => {
   const [{ id }] = await sql`select id from categories where slug = 'sante'`;
@@ -9,11 +9,11 @@ test("changer d'espace dans la boutique est instantané : aucune page rechargée
   await expect(page.getByTestId("product-card")).toHaveCount(4);
   const documents: string[] = [];
   page.on("request", (r) => { if (r.url().includes("/boutique") && (r.resourceType() === "document" || r.headers()["rsc"])) documents.push(r.url()); }); // les préchargements des autres pages sont voulus
-  await page.getByRole("link", { name: "Biomouaf Santé" }).click();
+  await page.getByTestId("shop-filter").filter({ hasText: "Biomouaf Santé" }).click();
   await expect(page.getByTestId("product-card")).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Biomouaf Santé");
-  await expect(page).toHaveURL(/espace=sante/);
-  await page.getByRole("link", { name: "Tout", exact: true }).click();
+  await expect(page.locator("[data-testid=shop-filter][aria-current=page]")).toHaveText("Biomouaf Santé");
+  await expect(page).toHaveURL(/filtre=sante/);
+  await page.getByRole("link", { name: "Tous", exact: true }).click();
   await expect(page.getByTestId("product-card")).toHaveCount(4);
   expect(documents).toEqual([]);
   await sql`update products set category_id = (select id from categories where slug = 'minceur') where slug = 'produit-demo-2'`;
@@ -32,7 +32,8 @@ test("chaque page apparaît en douceur, partout sur le site, pas seulement à l'
   expect(await fadeOf()).toBe("fade-in");
   const marker = await page.getByTestId("page-fade").evaluate((el) => { (el as HTMLElement).dataset.old = "1"; return true; });
   expect(marker).toBe(true);
-  await page.locator('a[href$="/rendez-vous"]').first().click();
+  const menu = await openMenu(page);
+  await menu.getByRole("link", { name: "Prendre rendez-vous" }).click();
   await expect(page).toHaveURL(/rendez-vous/);
   // Nouvelle page = nouveau bloc animé (l'ancien a été remplacé)
   await expect(page.locator('[data-testid="page-fade"][data-old="1"]')).toHaveCount(0);

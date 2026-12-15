@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AdminForm, Field } from "@/features/admin/AdminForm";
-import { saveSettings } from "@/features/admin/actions";
+import { saveSettings, saveShowcase } from "@/features/admin/actions";
 
 export default async function SettingsAdmin({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -10,7 +10,10 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
   await requireRole(["gerant"], "/pro/gerant/reglages");
   const t = await getTranslations("admin");
   const supabase = await createClient();
-  const { data: s } = await supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes").single();
+  const [{ data: s }, { data: products }] = await Promise.all([
+    supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes, announcement_fr, announcement_en, featured_product_id").single(),
+    supabase.from("products").select("id, name_fr, promo_percent").eq("active", true).order("position"),
+  ]);
   return (
     <div className="space-y-3">
       <h1 className="text-xl font-bold text-primary">{t("settingsTitle")}</h1>
@@ -20,6 +23,17 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
           <Field label={t("priceSuivi")}><input name="price_suivi_fcfa" type="number" min={0} step={500} required inputMode="numeric" defaultValue={s?.price_suivi_fcfa} className="input" /></Field>
           <Field label={t("slotMinutes")}><input name="slot_minutes" type="number" min={10} max={180} step={5} required inputMode="numeric" defaultValue={s?.slot_minutes} className="input" /></Field>
         </div>
+      </AdminForm>
+      <h2 className="pt-2 font-semibold text-primary">{t("showcaseTitle")}</h2>
+      <AdminForm action={saveShowcase} testId="showcase-form">
+        <Field label={t("announcementFr")}><input name="announcement_fr" maxLength={160} defaultValue={s?.announcement_fr ?? ""} className="input" data-testid="announcement-fr" /></Field>
+        <Field label={t("announcementEn")}><input name="announcement_en" maxLength={160} defaultValue={s?.announcement_en ?? ""} className="input" /></Field>
+        <Field label={t("featured")}>
+          <select name="featured_product_id" defaultValue={s?.featured_product_id ?? ""} className="input" data-testid="featured-product">
+            <option value="">{t("featuredAuto")}</option>
+            {(products ?? []).map((p) => <option key={p.id} value={p.id}>{p.name_fr}{p.promo_percent > 0 ? ` (-${p.promo_percent} %)` : ""}</option>)}
+          </select>
+        </Field>
       </AdminForm>
     </div>
   );

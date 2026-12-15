@@ -1,23 +1,22 @@
 import { formatFcfa } from "@/lib/money";
+import type { Badge } from "./queries";
 
-/** Prix payé, avec l'ancien prix barré quand le produit est en promo. */
+/** Prix payé en gras, avec l'ancien prix barré en gris quand le produit est en promo. */
 export function PriceTag({ price, base, className = "", large = false }: { price: number; base: number; className?: string; large?: boolean }) {
   const promo = base > price;
   return (
     <p className={`flex flex-wrap items-baseline gap-x-1.5 ${className}`} data-testid="price">
-      <span className={`font-bold text-accent ${large ? "text-xl" : "text-sm"}`}>{formatFcfa(price)}</span>
-      {promo && <s className={`text-ink/50 ${large ? "text-sm" : "text-xs"}`} data-testid="old-price">{formatFcfa(base)}</s>}
+      <span className={`font-bold text-primary ${large ? "text-xl" : "text-[15px]"}`}>{formatFcfa(price)}</span>
+      {promo && <s className={`text-ink/45 ${large ? "text-sm" : "text-xs"}`} data-testid="old-price">{formatFcfa(base)}</s>}
     </p>
   );
 }
 
-/** Pastilles « Nouveau » et « -20 % » posées sur la photo. */
-export function ProductBadges({ isNew, promoPercent, newLabel }: { isNew: boolean; promoPercent: number; newLabel: string }) {
-  if (!isNew && !promoPercent) return null;
-  return (
-    <div className="pointer-events-none absolute left-1.5 top-1.5 z-10 flex flex-col items-start gap-1">
-      {promoPercent > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-white shadow-sm" data-testid="badge-promo">-{promoPercent} %</span>}
-      {isNew && <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white shadow-sm" data-testid="badge-new">{newLabel}</span>}
-    </div>
-  );
+/** Une seule pastille sur la photo : « -20 % », sinon « Nouveau », sinon « Top vente ». */
+export function ProductBadge({ badge, promoPercent, labels }: { badge: Badge | null; promoPercent: number; labels: { new: string; top: string } }) {
+  if (!badge) return null;
+  const pill = "pointer-events-none absolute left-2 top-2 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none shadow-sm";
+  if (badge === "promo") return <span className={`${pill} bg-gold text-gold-ink`} data-testid="badge-promo">-{promoPercent} %</span>;
+  if (badge === "new") return <span className={`${pill} bg-leaf text-white`} data-testid="badge-new">{labels.new}</span>;
+  return <span className={`${pill} bg-primary text-white`} data-testid="badge-top">{labels.top}</span>;
 }

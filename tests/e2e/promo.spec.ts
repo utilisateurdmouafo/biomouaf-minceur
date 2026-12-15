@@ -22,7 +22,7 @@ test("le gérant met un produit en Promo -25 % et Nouveau : badges, prix barré,
   await page.goto("/boutique");
   const card = page.getByTestId("product-card").filter({ hasText: "Produit démo 2" });
   await expect(card.getByTestId("badge-promo")).toHaveText("-25 %");
-  await expect(card.getByTestId("badge-new")).toHaveText("Nouveau");
+  await expect(card.getByTestId("badge-new")).toHaveCount(0); // un seul badge : la promo passe avant « Nouveau »
   await expect(card.getByTestId("price")).toContainText("6 000");
   await expect(card.getByTestId("old-price")).toContainText("8 000");
   await expectNoHorizontalOverflow(page);

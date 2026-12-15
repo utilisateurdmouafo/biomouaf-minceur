@@ -196,3 +196,13 @@ Task 11: complete
 - Ruling: nouvelles adresses pour les 2 gammes (l'ancienne contenait « 10-kg ») — les anciens liens partagés tombent en 404 ; si gênant, ajouter une redirection des anciens slugs.
 - Ruling: la 301 n'a qu'un test unitaire (l'e2e local tourne sans SITE_URL) ; vérification en ligne après déploiement.
 - Note : « Programme Minceur 4 semaines » dit « aide à perdre du poids » (sans chiffre), laissé tel quel.
+
+## Vitrine : barre, menu, accueil, promos (16/12, 3 demandes de Dario fusionnées)
+- Migration 0022 : products.is_top, settings.announcement_fr/en et featured_product_id, fonction best_sellers (commandes payées seulement, sans exposer les commandes).
+- Badge unique par carte : Promo > Nouveau (30 jours ou forcé) > Top vente (4 plus vendus ou forcé).
+- Barre collante 60 px (logo, onglets en pastille sur grand écran, panier, cloche, menu), menu latéral droit 80 % (focus piégé, Échap, fond, glissement), bandeau d'annonce, bannière « En promo », 3 cartes de confiance, section boutique avec pastilles (Tous, Promos n, Nouveautés, espaces) et « Trier par », filtre dans l'adresse (?filtre=, ?tri=).
+- Ruling: specs contradictoires (bannière image + « Voir les produits » vs carte « En promo » + « Découvrir ») — la plus récente gagne ; sans promo ni produit choisi, bannière de secours avec « Voir les produits ».
+- Ruling: « Mes commandes » mène à /compte#commandes (pas de page dédiée).
+- Ruling: le menu « 3 barres » existe aussi sur ordinateur, pour la langue et l'espace pro retirés de la barre.
+- Simulation locale pour vérifier le rendu : tests/demo/simulation.sql (jamais en production).
+- Dario ne veut plus de captures : il vérifie lui-même en ligne.

@@ -11,11 +11,11 @@ test("l'accueil montre les 5 espaces et un espace ne montre que ses produits", a
   await expect(page.getByText("la solution pour le bien-être de la femme")).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await spaces.filter({ hasText: "Biomouaf Santé" }).click();
-  await expect(page).toHaveURL(/\/boutique\?espace=sante/);
-  await expect(page.getByRole("heading", { name: "Biomouaf Santé" })).toBeVisible();
+  await expect(page).toHaveURL(/\/boutique\?filtre=sante/);
+  await expect(page.locator('[data-testid=shop-filter][aria-current=page]')).toHaveText("Biomouaf Santé");
   await expect(page.getByTestId("product-card")).toHaveCount(1);
   await expect(page.getByTestId("product-card")).toContainText("Produit démo 2");
-  await page.getByRole("link", { name: "Tout", exact: true }).click();
+  await page.getByRole("link", { name: "Tous", exact: true }).click();
   await expect(page.getByTestId("product-card").filter({ hasText: "Produit démo 1" })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await sql`update products set category_id = (select id from categories where slug = 'minceur') where slug = 'produit-demo-2'`;

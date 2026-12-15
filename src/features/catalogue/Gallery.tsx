@@ -19,7 +19,7 @@ export function Gallery({ images, alt, sizes, priority = false }: { images: stri
 
   // Embla bloque lui-même le clic qui suit un glissement : glisser n'ouvre pas la fiche.
 
-  if (images.length === 0) return <div className="aspect-square w-full rounded-xl bg-black/5" />;
+  if (images.length === 0) return <div><div className="aspect-square w-full rounded-xl bg-black/5" /><div className="mt-1.5 h-1.5" /></div>;
 
   return (
     <div className="relative" data-testid="gallery" data-selected={selected}>
@@ -32,13 +32,12 @@ export function Gallery({ images, alt, sizes, priority = false }: { images: stri
           ))}
         </div>
       </div>
-      {images.length > 1 && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex justify-center gap-1" aria-hidden>
-          {images.map((src, i) => (
-            <span key={src} className={`h-1.5 rounded-full transition-all ${i === selected ? "w-4 bg-primary" : "w-1.5 bg-black/25"}`} />
-          ))}
-        </div>
-      )}
+      {/* Points sous la photo (la ligne existe toujours, pour que les cartes restent alignées) */}
+      <div className="pointer-events-none mt-1.5 flex h-1.5 justify-center gap-1" aria-hidden data-testid="gallery-dots">
+        {images.length > 1 && images.map((src, i) => (
+          <span key={src} className={`h-1.5 rounded-full transition-all duration-200 ${i === selected ? "w-4 bg-primary" : "w-1.5 bg-black/20"}`} />
+        ))}
+      </div>
     </div>
   );
 }

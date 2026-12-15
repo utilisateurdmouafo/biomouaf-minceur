@@ -9,7 +9,7 @@ export async function expectNoHorizontalOverflow(page: Page) {
       const r = el.getBoundingClientRect();
       if (r.width > 0 && (r.right > w + 1 || r.left < -1)) {
         const style = getComputedStyle(el);
-        if (style.position !== "fixed" && !el.closest("[data-scroll-x]")) offenders.push(`${el.tagName}.${(el as HTMLElement).className}`.slice(0, 80));
+        if (style.position !== "fixed" && !el.closest("[data-scroll-x], [inert]")) offenders.push(`${el.tagName}.${(el as HTMLElement).className}`.slice(0, 80));
       }
     });
     return { scroll: document.documentElement.scrollWidth - w, offenders: offenders.slice(0, 5) };
@@ -45,4 +45,19 @@ export async function expectCardsPadded(page: Page) {
       .filter((el) => { const s = getComputedStyle(el); return Math.min(parseFloat(s.paddingLeft), parseFloat(s.paddingTop)) < 8; })
       .map((el) => `${el.tagName}.${el.className}`.slice(0, 80)));
   expect(bad, "cartes sans marge intérieure").toEqual([]);
+}
+
+/** Ouvre le menu latéral (bouton « 3 barres ») et attend qu'il soit visible. */
+export async function openMenu(page: Page) {
+  await page.getByTestId("menu-button").click();
+  await expect(page.getByTestId("site-menu")).toHaveAttribute("data-open", "true");
+  return page.getByTestId("site-menu");
+}
+
+/** Connecté : le menu propose « Mon espace » (client) ou « Espace pro » (équipe) à la place de « Se connecter ». */
+export async function expectSignedIn(page: Page) {
+  const menu = await openMenu(page);
+  await expect(menu.getByTestId("menu-account").or(menu.getByTestId("menu-pro"))).toBeVisible();
+  await expect(menu.getByTestId("menu-login")).toHaveCount(0);
+  await menu.getByTestId("menu-close").click();
 }

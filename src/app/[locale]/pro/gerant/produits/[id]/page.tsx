@@ -43,7 +43,7 @@ export default async function ProductEdit({ params }: { params: Promise<{ locale
           <Field label={t("price")}><input name="price_fcfa" type="number" min={0} step={50} required inputMode="numeric" defaultValue={p.price_fcfa} className="input" /></Field>
           <Field label={t("position")}><input name="position" type="number" min={0} inputMode="numeric" defaultValue={p.position} className="input" /></Field>
         </div>
-        <PromoFields isNew={p.is_new} promoPercent={p.promo_percent} />
+        <PromoFields isNew={p.is_new} isTop={p.is_top} promoPercent={p.promo_percent} />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="active" defaultChecked={p.active} className="size-5 accent-[var(--color-primary)]" /> {t("visible")}
         </label>

@@ -4,6 +4,7 @@ import { expectNoHorizontalOverflow } from "./helpers";
 const plain = (s: string | null) => (s ?? "").replace(/ | /g, " ");
 
 async function swipeLeft(page: Page, gallery: Locator) {
+  await gallery.scrollIntoViewIfNeeded();
   const box = (await gallery.boundingBox())!;
   const y = box.y + box.height / 2;
   await page.mouse.move(box.x + box.width * 0.85, y);

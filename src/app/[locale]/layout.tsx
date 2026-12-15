@@ -8,7 +8,12 @@ import { routing } from "@/i18n/routing";
 import { brand } from "@/config/brand";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Fraunces } from "next/font/google";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
 import "../globals.css";
+
+// Titres en serif (noms de produits, titres de sections)
+const titles = Fraunces({ subsets: ["latin"], variable: "--font-titles", display: "swap", weight: ["500", "600", "700"] });
 
 // Pages rendues à la demande : l'en-tête dépend de la session.
 export const dynamic = "force-dynamic";
@@ -55,9 +60,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} style={brandVars}>
+    <html lang={locale} style={brandVars} className={titles.variable}>
       <body className="flex min-h-dvh flex-col antialiased">
         <NextIntlClientProvider>
+          <AnnouncementBar locale={locale} />
           <Header />
           <main className="mx-auto w-full max-w-5xl flex-1 px-3 py-4 sm:px-6"><PageFade>{children}</PageFade></main>
           <Footer />

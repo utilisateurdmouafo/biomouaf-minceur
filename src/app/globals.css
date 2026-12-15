@@ -7,6 +7,10 @@
   --color-accent: var(--brand-accent);
   --color-bg: var(--brand-background);
   --color-ink: var(--brand-text);
+  --font-serif: var(--font-titles), Georgia, "Times New Roman", serif;
+  --color-gold: #e8b54a;
+  --color-gold-ink: #3d2a00;
+  --color-leaf: #5e9a12;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -66,4 +70,12 @@ video {
 @utility toast-pop { animation: toast-pop 0.2s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Menu latéral : panneau qui glisse depuis la droite, fond assombri */
+@utility drawer-panel {
+  @apply fixed inset-y-0 right-0 z-50 flex w-[80%] max-w-sm flex-col rounded-l-2xl bg-white shadow-2xl transition-transform duration-[220ms] ease-out motion-reduce:transition-none;
+}
+@utility chip {
+  @apply inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors duration-200;
 }
