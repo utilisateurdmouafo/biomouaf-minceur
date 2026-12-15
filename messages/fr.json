@@ -23,7 +23,8 @@
     "products": "Nos produits",
     "empty": "Les produits arrivent bientôt.",
     "allSpaces": "Tout",
-    "spaces": "Nos espaces"
+    "spaces": "Nos espaces",
+    "badgeNew": "Nouveau"
   },
   "login": {
     "title": "Connexion",
@@ -508,7 +509,10 @@
     "moreTabs": "Faire défiler les onglets",
     "photoProgress": "Envoi de la photo {n} sur {total}…",
     "photosAdded": "{n, plural, one {Photo ajoutée} other {# photos ajoutées}}",
-    "photosChosen": "{n, plural, one {# photo choisie} other {# photos choisies}} : elles seront ajoutées après la création. La première sera la photo principale."
+    "photosChosen": "{n, plural, one {# photo choisie} other {# photos choisies}} : elles seront ajoutées après la création. La première sera la photo principale.",
+    "markNew": "Nouveau",
+    "markPromo": "Promo",
+    "promoPercent": "Réduction"
   },
   "legal": {
     "privacyLink": "Confidentialité",

@@ -9,8 +9,9 @@ import { toast } from "@/lib/toast";
 import { Field } from "./AdminForm";
 import { saveProduct } from "./actions";
 import { sendPhotos } from "./sendPhotos";
+import { PromoFields } from "./PromoFields";
 
-export type AdminProduct = { id: string; name: string; price: number; active: boolean; example: boolean; img: string | null; spaceId: string | null; spaceName: string | null; stock: number };
+export type AdminProduct = { id: string; name: string; price: number; salePrice: number; promoPercent: number; isNew: boolean; active: boolean; example: boolean; img: string | null; spaceId: string | null; spaceName: string | null; stock: number };
 
 /** Liste des produits du gérant : recherche, filtre par espace, pastille visible/caché, stock, et ajout dans un panneau. */
 export function ProductsManager({ products, spaces }: { products: AdminProduct[]; spaces: { id: string; name: string }[] }) {
@@ -64,7 +65,11 @@ export function ProductsManager({ products, spaces }: { products: AdminProduct[]
                       {p.active ? t("active") : t("hidden")}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-accent">{formatFcfa(p.price)}</p>
+                  <p className="flex flex-wrap items-baseline gap-x-1.5 text-sm">
+                    <span className="font-semibold text-accent">{formatFcfa(p.salePrice)}</span>
+                    {p.promoPercent > 0 && <><s className="text-xs text-ink/50">{formatFcfa(p.price)}</s><span className="rounded-full bg-accent px-1.5 text-[11px] font-bold text-white">-{p.promoPercent} %</span></>}
+                    {p.isNew && <span className="rounded-full bg-primary px-1.5 text-[11px] font-bold text-white">{t("markNew")}</span>}
+                  </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink/60">
                     <span className={p.stock === 0 ? "font-medium text-red-700" : undefined}>{t("stockShort", { n: p.stock })}</span>
                     <span aria-hidden>·</span>
@@ -134,6 +139,7 @@ function NewProductForm({ spaces, defaultSpace, position }: { spaces: { id: stri
           </select>
         </Field>
       </div>
+      <PromoFields />
       <Field label={t("photos")}>
         <input type="file" name="photos" accept="image/*" multiple onChange={(e) => setCount(e.target.files?.length ?? 0)}
           className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-primary/10 file:px-4 file:py-2 file:font-semibold file:text-primary" />

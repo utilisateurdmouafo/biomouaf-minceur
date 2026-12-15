@@ -29,7 +29,8 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const subtotal = items.reduce((s, i) => s + i.priceFcfa * i.qty, 0);
+  const priceOf = (i: { productId: string; priceFcfa: number }) => data.prices[i.productId] ?? i.priceFcfa;
+  const subtotal = items.reduce((s, i) => s + priceOf(i) * i.qty, 0);
   const deliveryCities = useMemo(() => [...new Set(data.zones.map((z) => z.city))], [data.zones]);
   const pickupCities = useMemo(() => [...new Set(data.pickups.map((p) => p.city))], [data.pickups]);
   const [zoneId, quarter] = quarterKey ? quarterKey.split("|") : ["", ""];
@@ -108,7 +109,7 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
                 {i.image && <Image src={i.image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-lg object-cover" />}
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-sm font-medium">{i.name}</p>
-                  <p className="text-sm font-bold text-accent">{formatFcfa(i.priceFcfa * i.qty)}</p>
+                  <p className="text-sm font-bold text-accent">{formatFcfa(priceOf(i) * i.qty)}</p>
                   <div className="mt-1 flex items-center gap-1">
                     <button type="button" className="btn min-h-8 w-8 border border-black/15 px-0" aria-label={t("decrease")} onClick={() => cart.setQty(i.productId, i.qty - 1)}>−</button>
                     <span className="w-7 text-center text-sm" data-testid="qty">{i.qty}</span>

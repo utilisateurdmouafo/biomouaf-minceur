@@ -2,11 +2,12 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import type { Locale } from "@/config/brand";
 
-export type ProductCard = { id: string; slug: string; name: string; priceFcfa: number; images: string[]; spaceId: string | null };
+/** priceFcfa = prix payé (réduit si promo) ; basePriceFcfa = prix normal, barré quand il y a une promo. */
+export type ProductCard = { id: string; slug: string; name: string; priceFcfa: number; basePriceFcfa: number; promoPercent: number; isNew: boolean; images: string[]; spaceId: string | null };
 export type ProductDetail = ProductCard & { description: string };
 
 type Row = {
-  id: string; slug: string; name_fr: string; name_en: string; desc_fr: string; desc_en: string; price_fcfa: number; category_id: string | null;
+  id: string; slug: string; name_fr: string; name_en: string; desc_fr: string; desc_en: string; price_fcfa: number; sale_price_fcfa: number; promo_percent: number; is_new: boolean; category_id: string | null;
   product_images: { url: string; position: number }[];
 };
 
@@ -15,13 +16,16 @@ function toCard(r: Row, locale: Locale): ProductCard {
     id: r.id,
     slug: r.slug,
     name: locale === "en" ? r.name_en : r.name_fr,
-    priceFcfa: r.price_fcfa,
+    priceFcfa: r.sale_price_fcfa,
+    basePriceFcfa: r.price_fcfa,
+    promoPercent: r.promo_percent,
+    isNew: r.is_new,
     images: [...r.product_images].sort((a, b) => a.position - b.position).map((i) => i.url),
     spaceId: r.category_id,
   };
 }
 
-const COLS = "id, slug, name_fr, name_en, desc_fr, desc_en, price_fcfa, category_id, product_images(url, position)";
+const COLS = "id, slug, name_fr, name_en, desc_fr, desc_en, price_fcfa, sale_price_fcfa, promo_percent, is_new, category_id, product_images(url, position)";
 
 export type Space = { id: string; slug: string; name: string; description: string; image: string | null };
 

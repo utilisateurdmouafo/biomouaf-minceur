@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/config/brand";
-import { formatFcfa } from "@/lib/money";
+import { PriceTag, ProductBadges } from "@/features/catalogue/PriceTag";
 import { getProduct } from "@/features/catalogue/queries";
 import { Gallery } from "@/features/catalogue/Gallery";
 import { AddToCartButton } from "@/features/catalogue/AddToCartButton";
@@ -21,13 +21,17 @@ export default async function ProductPage({ params }: Params) {
   const product = await getProduct(slug, locale);
   if (!product) notFound();
   const t = await getTranslations("shop");
+  const th = await getTranslations("home");
   return (
     <article className="grid gap-4 md:grid-cols-2">
-      <Gallery images={product.images} alt={product.name} sizes="(max-width: 768px) 100vw, 50vw" priority />
+      <div className="relative">
+        <ProductBadges isNew={product.isNew} promoPercent={product.promoPercent} newLabel={th("badgeNew")} />
+        <Gallery images={product.images} alt={product.name} sizes="(max-width: 768px) 100vw, 50vw" priority />
+      </div>
       <div className="space-y-3">
         <Link href="/" className="text-sm text-primary underline">{t("backToShop")}</Link>
         <h1 className="text-2xl font-bold">{product.name}</h1>
-        <p className="text-xl font-bold text-accent" data-testid="price">{formatFcfa(product.priceFcfa)}</p>
+        <PriceTag price={product.priceFcfa} base={product.basePriceFcfa} large />
         <AddToCartButton product={product} className="w-full sm:w-auto" />
         <div className="whitespace-pre-line text-sm leading-relaxed text-ink/90">{product.description}</div>
         <p className="text-xs text-ink/70">{t("disclaimer")}</p>

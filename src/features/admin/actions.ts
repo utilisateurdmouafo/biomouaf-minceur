@@ -35,6 +35,8 @@ const productSchema = z.object({
   id: optGuid,
   name_fr: req(120), name_en: text(120), desc_fr: text(4000), desc_en: text(4000),
   price_fcfa: int(0), position: int(0), active: bool, category_id: optGuid.optional(),
+  is_new: bool,
+  promo_percent: z.preprocess((v) => (v === undefined || v === "" ? 0 : v), z.coerce.number().int().min(0).max(90)),
 });
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
