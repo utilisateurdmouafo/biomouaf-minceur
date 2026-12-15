@@ -70,7 +70,8 @@ export function toProductRows(rows: Record<string, string>[]): { products: Produ
 export async function importProducts(db: SupabaseClient, csvPath: string, photosDir: string, log: (s: string) => void = console.log) {
   const { products, errors } = toProductRows(parseCsv(await readFile(csvPath, "utf8")));
   const redo: string[] = [];
-  const { data: cats } = await db.from("categories").select("id, slug");
+  const { data: cats, error: catErr } = await db.from("categories").select("id, slug");
+  if (catErr) throw new Error(`lecture des espaces impossible : ${catErr.message}`);
   const spaceId = new Map((cats ?? []).map((c) => [c.slug as string, c.id as string]));
   for (const p of products) {
     const { photos, espace, ...fields } = p;

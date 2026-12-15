@@ -39,7 +39,8 @@ jobs:
           exit 1
       - name: Récupérer la clé de service
         run: |
-          KEY=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | jq -r '[.[] | select(.name == "service_role" or .type == "secret") | .api_key | select(. != null and (contains("·") | not))][0]')
+          OUT=$(supabase projects api-keys --remote="$PROJECT_REF" --reveal --output-format json)
+          KEY=$(echo "$OUT" | jq -r '[.. | strings | select(startswith("sb_secret_") and (contains("·") | not))][0] // empty')
           if [ -z "$KEY" ] || [ "$KEY" = "null" ]; then echo "Clé de service introuvable"; exit 1; fi
           echo "::add-mask::$KEY"
           echo "SUPABASE_SECRET_KEY=$KEY" >> "$GITHUB_ENV"
