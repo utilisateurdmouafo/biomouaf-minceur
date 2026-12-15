@@ -3,7 +3,7 @@
  * Pour dupliquer le site pour une autre entreprise, voir DUPLIQUER.md.
  */
 export const brand = {
-  name: "Biomouaf Minceur",
+  name: "Biomouaf Solution",
   shortName: "Biomouaf",
   domain: "biomouafminceur.com",
   logo: "/brand/logo-256.webp",

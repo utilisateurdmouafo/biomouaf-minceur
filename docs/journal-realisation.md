@@ -118,3 +118,4 @@ Task 11: complete
 ## Nouveau logo « BiO MOUAF SOLUTION » (15/12, 19 h 33)
 - Remplace l'ancien partout (en-tête, favicon, icônes PWA). Fond noir de la capture retiré, cercle détouré.
 - Ruling : couleurs du logo, orange assombri pour le texte blanc (#b85500, 4,8:1) ; nom du site inchangé en attendant la réponse de Dario. Coût si faux : 3 valeurs dans brand.ts.
+- Nom du site : « Biomouaf Solution » partout (brand.ts). Domaine prévu biomouafminceur.com inchangé (adresse technique, à décider avec Dario).
