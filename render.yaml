@@ -27,5 +27,7 @@ services:
         sync: false
       - key: WHATSAPP_TEMPLATE
         value: notification
+      - key: SITE_URL
+        value: https://biomouaf-minceur.onrender.com
       - key: CRON_SECRET
         generateValue: true
