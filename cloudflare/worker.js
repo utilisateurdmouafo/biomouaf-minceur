@@ -3,8 +3,8 @@
 // Réglages (variables du Worker) : ORIGIN = adresse Render, PUBLIC_HOST = domaine public sans www.
 const worker = {
   async fetch(request, env) {
-    const origin = new URL(env.ORIGIN);
-    const publicHost = env.PUBLIC_HOST;
+    const origin = new URL(env?.ORIGIN ?? "https://biomouaf-minceur.onrender.com");
+    const publicHost = env?.PUBLIC_HOST ?? "biomouafsolution.com";
     const url = new URL(request.url);
 
     // www.domaine → domaine, pour une seule adresse partout (cookies de connexion compris)

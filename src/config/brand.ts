@@ -5,7 +5,7 @@
 export const brand = {
   name: "Biomouaf Solution",
   shortName: "Biomouaf",
-  domain: "biomouafminceur.com",
+  domain: "biomouafsolution.com",
   logo: "/brand/logo-256.webp",
   icons: { png192: "/brand/icon-192.png", png512: "/brand/icon-512.png", apple: "/brand/apple-icon.png" },
   colors: {

@@ -152,3 +152,5 @@ Task 11: complete
 - Le site reconnaît le domaine via l'en-tête x-public-host, seulement s'il est dans PUBLIC_HOSTS (render.yaml). Formulaires (server actions) autorisés depuis ces domaines.
 - Ruling: SITE_URL reste onrender pendant la transition, le domaine public passe avant s'il est autorisé — les deux adresses marchent tant que le DNS se propage — si faux, la connexion Google depuis onrender renverrait sur onrender (comportement actuel).
 - Ruling: pas de blocage de l'adresse onrender — le relais en a besoin — à revoir avec un secret partagé si on veut forcer le domaine.
+- Installé 15/12 depuis le Chrome de Dario : Worker biomouaf-relais (code de cloudflare/worker.js avec valeurs par défaut, sans variables), domaines biomouafsolution.com et www. Supabase : redirections https://biomouafsolution.com/api/auth/callback et https://biomouafsolution.com/** (la première seule ne suffisait pas à cause de ?next=). Testé : connexion Google, enregistrement admin, 8 pages en 360 px.
+- Pages légales : domaine affiché = biomouafsolution.com.
