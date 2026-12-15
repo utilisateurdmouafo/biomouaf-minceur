@@ -36,6 +36,7 @@
     "postgres": "^4.3.0",
     "supabase": "^3.6.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

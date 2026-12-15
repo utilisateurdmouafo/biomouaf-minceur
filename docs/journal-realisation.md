@@ -83,3 +83,9 @@ Task 10: complete
 - Ruling : un nouveau produit est créé caché ; le gérant le rend visible après les photos. Coût si faux : une case à cocher.
 - Ruling : limite d'envoi des actions serveur portée à 12 Mo pour les photos du téléphone.
 - Tests : pgTAP 113/113, unitaires 28/28, e2e 34/34, eslint propre.
+
+## Tâche 11 (partie 2) : import du catalogue
+- scripts/import-products.ts (npx tsx) : CSV (; ou ,) + dossier de photos → produits créés ou mis à jour par slug, photos remplacées et préparées en 1200 × 1200 WebP, photos-a-refaire.txt. Modèle : docs/modele-produits.csv.
+- Ruling : le contenu ne peut pas être repris automatiquement de la page Facebook (inaccessible depuis l'environnement de travail) ; Dario fournit le tableau et les photos, ou saisit les produits dans l'écran Produits. Coût si faux : aucun, le script est prêt.
+- Tests : unitaires 31/31, intégration 3/3.
+Task 11: complete
