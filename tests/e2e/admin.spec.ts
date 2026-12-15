@@ -64,3 +64,13 @@ test("le gérant ajoute une zone de livraison avec ses quartiers, et change le p
   expect((await sql`select price_bilan_fcfa from settings`)[0].price_bilan_fcfa).toBe(6000);
   await sql`update settings set price_bilan_fcfa = ${before}`;
 });
+
+test("un produit exemple est signalé dans la liste du gérant", async ({ page }) => {
+  await sql`insert into products (slug, name_fr, name_en, price_fcfa, active) values ('exemple-test-e2e', 'Produit exemple e2e', 'Example', 1000, false) on conflict (slug) do nothing`;
+  await login(page, "690000005");
+  await page.goto("/pro/gerant/produits");
+  const row = page.getByTestId("admin-product").filter({ hasText: "Produit exemple e2e" });
+  await expect(row.getByText("Exemple", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("admin-product").filter({ hasText: "Produit démo 1" }).getByText("Exemple", { exact: true })).toHaveCount(0);
+  await sql`delete from products where slug = 'exemple-test-e2e'`;
+});

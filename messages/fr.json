@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{brand} — produits minceur naturels et suivi diététique",
-    "description": "Thé et produits minceur naturels, bilan et suivi de perte de poids avec un diététicien, livraison partout au Cameroun."
+    "title": "{brand} — la solution pour le bien-être de la femme",
+    "description": "Minceur, compléments santé, soins beauté, fitness et perruques : produits livrés partout au Cameroun et suivi avec une diététicienne."
   },
   "nav": {
     "shop": "Boutique",
@@ -493,7 +493,8 @@
     "spacesHelp": "Les espaces regroupent les produits (Minceur, Santé…). Un espace masqué disparaît du site.",
     "newSpace": "Nouvel espace",
     "space": "Espace",
-    "noSpace": "Aucun"
+    "noSpace": "Aucun",
+    "example": "Exemple"
   },
   "legal": {
     "privacyLink": "Confidentialité",

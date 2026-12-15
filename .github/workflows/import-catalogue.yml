@@ -5,6 +5,12 @@
 name: Importer le catalogue
 on:
   workflow_dispatch:
+    inputs:
+      fichier:
+        description: "Fichier à importer (dans data/catalogue)"
+        default: produits.csv
+        type: choice
+        options: [produits.csv, exemples.csv]
 
 concurrency: import-catalogue
 
@@ -42,7 +48,7 @@ jobs:
           echo "::add-mask::$KEY"
           echo "SUPABASE_SECRET_KEY=$KEY" >> "$GITHUB_ENV"
       - name: Importer
-        run: npx tsx scripts/import-products.ts data/catalogue/produits.csv data/catalogue/photos
+        run: npx tsx scripts/import-products.ts "data/catalogue/${{ inputs.fichier }}" data/catalogue/photos
       - name: Photos à refaire
         if: always()
         run: cat data/catalogue/photos/photos-a-refaire.txt 2>/dev/null || true

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{brand} — natural slimming products and dietitian follow-up",
-    "description": "Natural slimming tea and products, weight-loss assessment and follow-up with a dietitian, delivered across Cameroon."
+    "title": "{brand} — the wellness solution for women",
+    "description": "Slimming, health supplements, beauty care, fitness and wigs: products delivered across Cameroon and follow-up with a dietitian."
   },
   "nav": {
     "shop": "Shop",
@@ -493,7 +493,8 @@
     "spacesHelp": "Spaces group products (Slimming, Health…). A hidden space disappears from the site.",
     "newSpace": "New space",
     "space": "Space",
-    "noSpace": "None"
+    "noSpace": "None",
+    "example": "Example"
   },
   "legal": {
     "privacyLink": "Privacy",

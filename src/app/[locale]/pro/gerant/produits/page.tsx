@@ -13,7 +13,7 @@ export default async function ProductsAdmin({ params }: { params: Promise<{ loca
   await requireRole(["gerant"], "/pro/gerant/produits");
   const t = await getTranslations("admin");
   const supabase = await createClient();
-  const { data } = await supabase.from("products").select("id, name_fr, price_fcfa, active, position, product_images(url, position)").order("position").order("name_fr");
+  const { data } = await supabase.from("products").select("id, slug, name_fr, price_fcfa, active, position, product_images(url, position)").order("position").order("name_fr");
   const products = data ?? [];
   return (
     <div className="space-y-4">
@@ -41,6 +41,7 @@ export default async function ProductsAdmin({ params }: { params: Promise<{ loca
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{p.name_fr}</p>
                     <p className="text-sm text-ink/70">{formatFcfa(p.price_fcfa)}</p>
+                    {p.slug.startsWith("exemple-") && <span className="mt-0.5 inline-block rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">{t("example")}</span>}
                   </div>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${p.active ? "bg-primary/10 text-primary" : "bg-black/5 text-ink/70"}`}>
                     {p.active ? t("active") : t("hidden")}
