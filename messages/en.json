@@ -27,11 +27,11 @@
   },
   "login": {
     "title": "Sign in",
-    "intro": "Enter your phone number. You will receive a code by SMS.",
-    "phone": "Phone number",
+    "intro": "Enter your WhatsApp number. You will get a sign-in code on WhatsApp.",
+    "phone": "WhatsApp number",
     "phonePlaceholder": "6 XX XX XX XX",
-    "sendCode": "Get the code",
-    "code": "Code received by SMS",
+    "sendCode": "Get the code on WhatsApp",
+    "code": "Code received on WhatsApp",
     "verify": "Confirm",
     "changePhone": "Change number",
     "invalidPhone": "Invalid number. Example: 6 74 13 20 43",
@@ -45,7 +45,7 @@
     "googleRedirect": "Opening Google…",
     "googleIntro": "One click with your Google account, no password.",
     "googleError": "Google sign-in did not complete. Please try again.",
-    "orPhone": "or with your number (testing)"
+    "orPhone": "or with your WhatsApp number"
   },
   "footer": {
     "contact": "Contact",

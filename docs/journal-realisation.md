@@ -168,3 +168,9 @@ Task 11: complete
 - Cause : photos de téléphone > 10 Mo → Next coupe le corps à 10 Mo (middlewareClientMaxBodySize) → « Unexpected end of form » et page en erreur.
 - Correctif : réduction dans le navigateur (2000 px, JPEG 0,88, src/lib/shrinkPhoto.ts), envoi une photo à la fois avec progression, erreurs lisibles au lieu de la page cassée. Test e2e photos.spec.ts (2 photos 4032×3024 > 10 Mo).
 - Ruling: accept="image/*" pour laisser le téléphone proposer l'appareil photo ; un format illisible (HEIC sur Android) part tel quel et le serveur répond « image illisible » — si faux, ajouter une conversion HEIC.
+
+## Connexion par numéro via WhatsApp (15/12, demande de Dario)
+- /api/auth/whatsapp-code : « Send SMS hook » HTTP de Supabase (gratuit sur le plan Free), signature Standard Webhooks (SEND_SMS_HOOK_SECRET), envoi du modèle Meta « Authentification » code_connexion (code dans le texte + bouton Copier). Erreurs renvoyées à Supabase au format {error:{http_code,message}}.
+- Textes de connexion : « numéro WhatsApp », « code reçu sur WhatsApp ». NEXT_PUBLIC_PHONE_LOGIN reste "0" en ligne tant que Meta n'est pas prêt.
+- Prix Meta vérifié 15/12 : Cameroun, authentification 0,004 $ par code (~2,5 FCFA), carte au rate card du 1/10/2026 (source whautomate.com, rate card Meta).
+- Ruling: le hook pointe sur https://biomouafsolution.com/api/auth/whatsapp-code — le site est forcément réveillé quand quelqu'un demande un code depuis la page de connexion — si faux (Supabase timeout 5 s), passer en Edge Function Supabase.

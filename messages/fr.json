@@ -27,11 +27,11 @@
   },
   "login": {
     "title": "Connexion",
-    "intro": "Entrez votre numéro de téléphone. Vous recevrez un code par SMS.",
-    "phone": "Numéro de téléphone",
+    "intro": "Entrez votre numéro WhatsApp. Vous recevrez un code de connexion sur WhatsApp.",
+    "phone": "Numéro WhatsApp",
     "phonePlaceholder": "6 XX XX XX XX",
-    "sendCode": "Recevoir le code",
-    "code": "Code reçu par SMS",
+    "sendCode": "Recevoir le code sur WhatsApp",
+    "code": "Code reçu sur WhatsApp",
     "verify": "Valider",
     "changePhone": "Changer de numéro",
     "invalidPhone": "Numéro invalide. Exemple : 6 74 13 20 43",
@@ -45,7 +45,7 @@
     "googleRedirect": "Ouverture de Google…",
     "googleIntro": "Un clic avec votre compte Google, sans mot de passe.",
     "googleError": "La connexion avec Google n'a pas abouti. Réessayez.",
-    "orPhone": "ou avec votre numéro (tests)"
+    "orPhone": "ou avec votre numéro WhatsApp"
   },
   "footer": {
     "contact": "Contact",
