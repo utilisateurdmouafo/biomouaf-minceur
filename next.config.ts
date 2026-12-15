@@ -4,6 +4,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
 
 const nextConfig: NextConfig = {
+  // photos produits envoyées par le gérant (préparées ensuite en WebP 1200 px)
+  experimental: { serverActions: { bodySizeLimit: "12mb" } },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabaseHost

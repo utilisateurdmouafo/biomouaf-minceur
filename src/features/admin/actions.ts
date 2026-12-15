@@ -1,0 +1,155 @@
+"use server";
+import { z } from "zod";
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import { prepareProductPhoto } from "@/lib/photo";
+
+export type FormState = { ok: boolean; message?: string; id?: string } | null;
+
+const bool = z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean());
+const int = (min = 0) => z.coerce.number().int().min(min);
+const text = (max: number) => z.string().trim().max(max);
+const req = (max: number) => z.string().trim().min(1).max(max);
+const optGuid = z.preprocess((v) => (v === "" || v == null ? null : v), z.guid().nullable());
+
+function slugify(s: string) {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "produit";
+}
+
+function done(error: { message: string; code?: string } | null, id?: string): FormState {
+  revalidatePath("/", "layout");
+  if (!error) return { ok: true, id };
+  return { ok: false, message: error.code === "23505" ? "duplicate" : "error" };
+}
+
+// Produits ------------------------------------------------------------------
+const productSchema = z.object({
+  id: optGuid,
+  name_fr: req(120), name_en: text(120), desc_fr: text(4000), desc_en: text(4000),
+  price_fcfa: int(0), position: int(0), active: bool,
+});
+
+export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
+  const i = productSchema.safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const { id, ...row } = i.data;
+  const values = { ...row, name_en: row.name_en || row.name_fr, desc_en: row.desc_en || row.desc_fr };
+  const supabase = await createClient();
+  if (id) {
+    const { error } = await supabase.from("products").update(values).eq("id", id);
+    return done(error, id);
+  }
+  let slug = slugify(row.name_fr);
+  const { data: same } = await supabase.from("products").select("slug").like("slug", `${slug}%`);
+  if (same?.some((s) => s.slug === slug)) slug = `${slug}-${(same?.length ?? 0) + 1}`;
+  const { data, error } = await supabase.from("products").insert({ ...values, slug }).select("id").single();
+  return done(error, data?.id);
+}
+
+export async function uploadPhotos(_: FormState, form: FormData): Promise<FormState> {
+  const productId = z.guid().parse(form.get("product_id"));
+  const files = form.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
+  if (files.length === 0) return { ok: false, message: "nofile" };
+  const supabase = await createClient();
+  const { data: last } = await supabase.from("product_images").select("position").eq("product_id", productId).order("position", { ascending: false }).limit(1);
+  let position = (last?.[0]?.position ?? -1) + 1;
+  const warnings: string[] = [];
+  for (const file of files) {
+    let prepared;
+    try {
+      prepared = await prepareProductPhoto(Buffer.from(await file.arrayBuffer()));
+    } catch {
+      return { ok: false, message: "badimage" };
+    }
+    if (prepared.problems.length) warnings.push(`${file.name} : ${prepared.problems.join(", ")}`);
+    const path = `${productId}/${crypto.randomUUID()}.webp`;
+    const { error: upErr } = await supabase.storage.from("produits").upload(path, prepared.webp, { contentType: "image/webp" });
+    if (upErr) return { ok: false, message: "error" };
+    const url = supabase.storage.from("produits").getPublicUrl(path).data.publicUrl;
+    const { error } = await supabase.from("product_images").insert({ product_id: productId, url, position: position++ });
+    if (error) return { ok: false, message: "error" };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, message: warnings.length ? `warn:${warnings.join(" · ")}` : undefined };
+}
+
+export async function deletePhoto(imageId: string) {
+  const supabase = await createClient();
+  const { data } = await supabase.from("product_images").select("url").eq("id", z.guid().parse(imageId)).single();
+  await supabase.from("product_images").delete().eq("id", imageId);
+  const marker = "/object/public/produits/";
+  if (data?.url.includes(marker)) await supabase.storage.from("produits").remove([data.url.split(marker)[1]]);
+  revalidatePath("/", "layout");
+}
+
+/** Déplace une photo d'un cran (la première est la photo principale). */
+export async function movePhoto(imageId: string, dir: -1 | 1) {
+  const supabase = await createClient();
+  const { data: img } = await supabase.from("product_images").select("product_id").eq("id", z.guid().parse(imageId)).single();
+  if (!img) return;
+  const { data: list } = await supabase.from("product_images").select("id").eq("product_id", img.product_id).order("position").order("id");
+  const ids = (list ?? []).map((r) => r.id);
+  const at = ids.indexOf(imageId), to = at + dir;
+  if (at < 0 || to < 0 || to >= ids.length) return;
+  [ids[at], ids[to]] = [ids[to], ids[at]];
+  await Promise.all(ids.map((id, position) => supabase.from("product_images").update({ position }).eq("id", id)));
+  revalidatePath("/", "layout");
+}
+
+// Boutiques et points de retrait ---------------------------------------------
+const phone = z.string().trim().max(20).transform((v) => v.replace(/\s/g, "")).refine((v) => v === "" || /^\+?\d{8,15}$/.test(v)).transform((v) => (v === "" ? null : v.startsWith("+") ? v : `+237${v}`));
+
+export async function saveBoutique(_: FormState, form: FormData): Promise<FormState> {
+  const i = z.object({ id: optGuid, name: req(120), city: req(80), address: text(300), phone: phone, orange_money_number: phone, mtn_money_number: phone })
+    .safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const { id, ...row } = i.data;
+  const values = { ...row, phone: row.phone ?? "" };
+  const supabase = await createClient();
+  const { error } = id ? await supabase.from("boutiques").update(values).eq("id", id) : await supabase.from("boutiques").insert(values);
+  return done(error);
+}
+
+export async function savePickup(_: FormState, form: FormData): Promise<FormState> {
+  const i = z.object({ id: optGuid, city: req(80), name: req(120), address: text(300), boutique_id: optGuid, active: bool }).safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const { id, ...row } = i.data;
+  const supabase = await createClient();
+  const { error } = id ? await supabase.from("pickup_points").update(row).eq("id", id) : await supabase.from("pickup_points").insert(row);
+  return done(error);
+}
+
+// Zones de livraison ----------------------------------------------------------
+export async function saveZone(_: FormState, form: FormData): Promise<FormState> {
+  const i = z.object({
+    id: optGuid, city: req(80), name: req(120), fee_fcfa: int(0), boutique_id: z.guid(), method: z.enum(["livreur", "agence"]), active: bool, quarters: text(5000),
+  }).safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const { id, quarters, ...row } = i.data;
+  const supabase = await createClient();
+  let zoneId = id;
+  if (id) {
+    const { error } = await supabase.from("delivery_zones").update(row).eq("id", id);
+    if (error) return done(error);
+  } else {
+    const { data, error } = await supabase.from("delivery_zones").insert(row).select("id").single();
+    if (error) return done(error);
+    zoneId = data.id;
+  }
+  const list = [...new Set(quarters.split(/[,\n]/).map((q) => q.trim()).filter(Boolean))];
+  await supabase.from("zone_quarters").delete().eq("zone_id", zoneId!);
+  if (list.length) {
+    const { error } = await supabase.from("zone_quarters").insert(list.map((quarter) => ({ zone_id: zoneId!, quarter })));
+    if (error) return done(error);
+  }
+  return done(null);
+}
+
+// Réglages ---------------------------------------------------------------------
+export async function saveSettings(_: FormState, form: FormData): Promise<FormState> {
+  const i = z.object({ price_bilan_fcfa: int(0), price_suivi_fcfa: int(0), slot_minutes: z.coerce.number().int().min(10).max(180) }).safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("settings").update(i.data).eq("id", true);
+  return done(error);
+}

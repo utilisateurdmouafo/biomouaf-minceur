@@ -6,6 +6,8 @@ test("le gérant ajoute un gérant par adresse Google, puis retire l'invitation"
   const email = `gerant.${Date.now()}@example.com`;
   await login(page, "690000005");
   await page.goto("/pro/gerant");
+  await expect(page).toHaveURL(/\/pro\/gerant\/produits/);
+  await page.getByRole("link", { name: "Équipe" }).click();
   await expect(page).toHaveURL(/\/pro\/gerant\/equipe/);
   await expect(page.getByRole("heading", { name: "Équipe" })).toBeVisible();
   await page.locator('input[name="email"]').fill(email);

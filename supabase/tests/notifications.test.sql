@@ -1,5 +1,5 @@
 begin;
-select plan(13);
+select plan(14);
 
 insert into boutiques (id, name, city) values ('00000000-0000-0000-0000-00000000a0b1', 'BN', 'Yaoundé');
 insert into auth.users (id, phone) values
@@ -32,10 +32,11 @@ select is((select count(*)::int from notifications where user_id = '00000000-000
 insert into appointments (id, client_id, dieteticien_id, boutique_id, type, mode, starts_at, payment_choice, payment_status)
 values ('00000000-0000-0000-0000-00000000a002', '00000000-0000-0000-0000-00000000a0c1', '00000000-0000-0000-0000-00000000a0d1', '00000000-0000-0000-0000-00000000a0b1',
         'bilan', 'boutique', (((now() at time zone 'Africa/Douala')::date + 1) + time '10:00') at time zone 'Africa/Douala', 'sur_place', 'sur_place');
-select is((select count(*)::int from notifications where kind = 'rdv_confirme'), 2, 'un rendez-vous notifie le client et le diététicien');
+select is((select count(*)::int from notifications where kind = 'rdv_confirme' and payload->>'appointment_id' = '00000000-0000-0000-0000-00000000a002'), 2, 'un rendez-vous notifie le client et le diététicien');
 
-select is(queue_appointment_reminders(), 2, 'la veille, un rappel part au client et au diététicien');
-select is(queue_appointment_reminders(), 0, 'le rappel ne part qu''une fois');
+select ok(queue_appointment_reminders() >= 2, 'la tâche du soir envoie des rappels');
+select is((select count(*)::int from notifications where kind = 'rdv_rappel' and payload->>'appointment_id' = '00000000-0000-0000-0000-00000000a002'), 2, 'la veille, un rappel part au client et au diététicien');
+select is(queue_appointment_reminders(), 0, 'relancée, la tâche n''envoie plus rien');
 
 insert into quote_requests (id, client_id, kind, details) values ('00000000-0000-0000-0000-00000000a003', '00000000-0000-0000-0000-00000000a0c1', 'gros', 'Cinquante boîtes');
 insert into quotes (request_id, amount_fcfa, boutique_id) values ('00000000-0000-0000-0000-00000000a003', 100000, '00000000-0000-0000-0000-00000000a0b1');

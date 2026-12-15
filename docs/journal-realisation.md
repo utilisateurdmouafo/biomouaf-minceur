@@ -71,3 +71,15 @@ Task 9: complete
 - Rappel la veille : pg_cron chaque jour à 17 h UTC (18 h Douala), une seule fois par rendez-vous (reminder_sent_at).
 - Tests : pgTAP 104/104, unitaires 25/25, intégration 2/2, e2e 27/27, eslint propre.
 Task 10: complete
+
+## Pages légales (demande Google pour publier l'écran de connexion)
+- /confidentialite et /conditions, FR/EN, textes dans messages/*.json, coordonnées tirées de brand.ts. Liens dans le pied de page.
+- Ruling : textes rédigés d'après le fonctionnement réel du site, droit camerounais ; à relire par Dario (pas un avis juridique).
+
+## Tâche 11 (partie 1) : administration du gérant
+- Écrans /pro/gerant/produits (+ fiche), /lieux (boutiques avec numéros Orange/MTN, points de retrait), /zones (zones + quartiers séparés par des virgules), /reglages (prix bilan/suivi, durée de créneau). /pro/gerant ouvre Produits.
+- Photos : bucket Storage public « produits », écriture gérant ; chaque photo est préparée côté serveur (sharp) en carré 1200 × 1200 WebP sur fond blanc ; sources < 800 px ou floues signalées au gérant.
+- Ruling : pas de détourage automatique (fond remplacé seulement autour de la photo, « contain » sur blanc) — un détourage fiable demande un service payant. Coût si faux : photos à fond non uni tant que Dario ne fournit pas de photos sur fond clair.
+- Ruling : un nouveau produit est créé caché ; le gérant le rend visible après les photos. Coût si faux : une case à cocher.
+- Ruling : limite d'envoi des actions serveur portée à 12 Mo pour les photos du téléphone.
+- Tests : pgTAP 113/113, unitaires 28/28, e2e 34/34, eslint propre.

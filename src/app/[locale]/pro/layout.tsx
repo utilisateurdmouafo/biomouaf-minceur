@@ -11,7 +11,7 @@ const NAV: Record<Exclude<Role, "client">, { href: string; key: string }[]> = {
   dieteticienne_principale: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/devis", key: "quotes" }],
   gerant: [
     { href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/rendez-vous", key: "agenda" }, { href: "/pro/gerant/produits", key: "products" }, { href: "/pro/gerant/equipe", key: "team" },
-    { href: "/pro/gerant/lieux", key: "places" }, { href: "/pro/gerant/zones", key: "zones" }, { href: "/pro/devis", key: "quotes" },
+    { href: "/pro/gerant/lieux", key: "places" }, { href: "/pro/gerant/zones", key: "zones" }, { href: "/pro/gerant/reglages", key: "settings" }, { href: "/pro/devis", key: "quotes" },
   ],
 };
 
