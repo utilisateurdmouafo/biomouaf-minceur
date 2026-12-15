@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/Toaster";
+import { PageFade } from "@/components/PageFade";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -57,7 +58,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-dvh flex-col antialiased">
         <NextIntlClientProvider>
           <Header />
-          <main className="fade-in mx-auto w-full max-w-5xl flex-1 px-3 py-4 sm:px-6">{children}</main>
+          <main className="mx-auto w-full max-w-5xl flex-1 px-3 py-4 sm:px-6"><PageFade>{children}</PageFade></main>
           <Footer />
           <Toaster />
         </NextIntlClientProvider>

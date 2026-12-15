@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { sql } from "./db";
+import { login } from "./helpers";
 
 test("changer d'espace dans la boutique est instantané : aucune page rechargée", async ({ page }) => {
   const [{ id }] = await sql`select id from categories where slug = 'sante'`;
@@ -23,4 +24,31 @@ test("ajouter au panier affiche une petite confirmation et met à jour le panier
   await page.getByTestId("product-card").first().getByRole("button", { name: "Ajouter au panier" }).click();
   await expect(page.getByTestId("toast")).toContainText("Ajouté au panier");
   await expect(page.getByTestId("toast")).toBeHidden({ timeout: 4000 });
+});
+
+test("chaque page apparaît en douceur, partout sur le site, pas seulement à l'accueil", async ({ page }) => {
+  await page.goto("/");
+  const fadeOf = () => page.getByTestId("page-fade").evaluate((el) => getComputedStyle(el).animationName);
+  expect(await fadeOf()).toBe("fade-in");
+  const marker = await page.getByTestId("page-fade").evaluate((el) => { (el as HTMLElement).dataset.old = "1"; return true; });
+  expect(marker).toBe(true);
+  await page.locator('a[href$="/rendez-vous"]').first().click();
+  await expect(page).toHaveURL(/rendez-vous/);
+  // Nouvelle page = nouveau bloc animé (l'ancien a été remplacé)
+  await expect(page.locator('[data-testid="page-fade"][data-old="1"]')).toHaveCount(0);
+  expect(await fadeOf()).toBe("fade-in");
+});
+
+test("les boutons s'enfoncent légèrement au toucher sur toutes les pages", async ({ page }) => {
+  await page.goto("/devis");
+  const transition = await page.locator(".btn-primary").first().evaluate((el) => getComputedStyle(el).transitionProperty);
+  expect(transition).toContain("transform");
+});
+
+test("l'admin confirme chaque enregistrement par une petite bulle", async ({ page }) => {
+  await login(page, "690000005");
+  await page.goto("/pro/gerant/espaces");
+  const form = page.getByTestId("space-form").first();
+  await form.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByTestId("toast")).toContainText("Enregistré");
 });

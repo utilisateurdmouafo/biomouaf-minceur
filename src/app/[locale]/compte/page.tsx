@@ -55,7 +55,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       </section>
 
       <section className="space-y-2">
-        <Link href="/compte/messages" className="card flex items-center justify-between gap-2 p-3 text-sm font-semibold" data-testid="messages-link">
+        <Link href="/compte/messages" className="card card-lift press flex items-center justify-between gap-2 p-3 text-sm font-semibold" data-testid="messages-link">
           <span>{t("messages")}</span>
           {!!unread && <span className="rounded-full bg-accent px-2 text-xs text-white">{unread}</span>}
         </Link>
@@ -67,7 +67,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           <ul className="space-y-1.5">
             {orders.map((o) => (
               <li key={o.id}>
-                <Link href={`/compte/commandes/${o.id}`} className="card flex items-center justify-between gap-2 p-3 text-sm" data-testid="my-order">
+                <Link href={`/compte/commandes/${o.id}`} className="card card-lift press flex items-center justify-between gap-2 p-3 text-sm" data-testid="my-order">
                   <span className="min-w-0">
                     <span className="block font-medium">{to("title", { number: o.number })}</span>
                     <span className="block text-xs text-ink/70">{to(`status.${o.status}`)} · {format.dateTime(new Date(o.created_at), { dateStyle: "short" })}</span>

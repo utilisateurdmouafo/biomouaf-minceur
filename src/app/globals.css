@@ -33,7 +33,7 @@ video {
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[color,background-color,box-shadow,opacity,transform] duration-150 ease-out active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100;
 }
 @utility btn-primary {
   @apply btn bg-primary text-white hover:bg-primary-dark;
@@ -45,10 +45,10 @@ video {
   @apply btn border border-primary text-primary hover:bg-primary/10;
 }
 @utility input {
-  @apply min-h-11 w-full rounded-xl border border-black/15 bg-white px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30;
+  @apply min-h-11 w-full rounded-xl border border-black/15 bg-white px-3 text-base outline-none transition-[border-color,box-shadow] duration-150 focus:border-primary focus:ring-2 focus:ring-primary/30;
 }
 @utility card {
-  @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5;
+  @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-[box-shadow,transform] duration-150 ease-out;
 }
 
 /* Douceur : apparitions et retours tactiles discrets, coupés si l'appareil demande moins d'animations */

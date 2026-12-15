@@ -139,3 +139,10 @@ Task 11: complete
 - Fait : changement d'espace instantané dans /boutique (filtre côté navigateur + adresse mise à jour), toast « Ajouté au panier », cartes qui se soulèvent, appui tactile, fondu d'apparition des pages, animations coupées si l'appareil demande moins de mouvement. e2e fluidite 2/2 (le test « instantané » vu en échec).
 - Ruling: pas de réveil permanent du serveur Render gratuit — les 750 h gratuites par mois sont partagées avec les autres services de Dario — coût : premier chargement lent après 15 min sans visite, jusqu'au passage en offre payante.
 - Produits exemples : slug « exemple-… », badge « Exemple » dans l'admin, import via data/catalogue/exemples.csv (photos Unsplash, sources dans SOURCES-exemples.md).
+
+## Fluidité sur tout le site (15/12, demande de Dario)
+- Chaque page apparaît en douceur à chaque navigation (PageFade, clé = chemin), plus seulement au premier chargement.
+- Tous les boutons s'enfoncent légèrement au toucher (dans l'utilitaire btn), champs et cartes avec transitions douces, cartes-liens du compte et de l'espace pro avec card-lift.
+- L'admin confirme chaque enregistrement par la bulle « Enregistré ».
+- Ruling: changer seulement ?espace= ne recrée pas la page (clé = chemin sans requête) — garde le filtre instantané de la boutique — si faux, la boutique clignoterait à chaque espace.
+- Tests e2e 68/68 en mobile 360 px et ordinateur 1280 px.

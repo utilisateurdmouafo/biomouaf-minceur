@@ -31,7 +31,7 @@ export default async function ShopOrders({ params, searchParams }: { params: Pro
         <ul className="space-y-2">
           {orders.map((o) => (
             <li key={o.id}>
-              <Link href={`/pro/boutique/commandes/${o.id}`} className="card flex items-center justify-between gap-2 p-3 text-sm" data-testid="shop-order">
+              <Link href={`/pro/boutique/commandes/${o.id}`} className="card card-lift press flex items-center justify-between gap-2 p-3 text-sm" data-testid="shop-order">
                 <span className="min-w-0">
                   <span className="block font-semibold">{t("order", { number: o.number })} · {o.contact_name}</span>
                   <span className="block text-xs text-ink/70">

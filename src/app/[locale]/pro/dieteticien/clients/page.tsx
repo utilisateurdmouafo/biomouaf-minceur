@@ -19,7 +19,7 @@ export default async function DietClients({ params }: { params: Promise<{ locale
         <ul className="space-y-1.5">
           {clients.map((c) => (
             <li key={c.id}>
-              <Link href={`/pro/dieteticien/clients/${c.id}`} className="card flex items-center justify-between gap-2 p-3 text-sm" data-testid="client">
+              <Link href={`/pro/dieteticien/clients/${c.id}`} className="card card-lift press flex items-center justify-between gap-2 p-3 text-sm" data-testid="client">
                 <span className="min-w-0">
                   <span className="block font-medium">{c.full_name || c.phone}</span>
                   {c.last_appointment && <span className="block text-xs text-ink/70">{t("last", { date: format.dateTime(new Date(c.last_appointment), { dateStyle: "medium" }) })}</span>}

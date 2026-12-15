@@ -34,7 +34,7 @@ export default async function ProductsAdmin({ params }: { params: Promise<{ loca
             const img = [...p.product_images].sort((a, b) => a.position - b.position)[0];
             return (
               <li key={p.id}>
-                <Link href={`/pro/gerant/produits/${p.id}`} className="card flex items-center gap-3 p-2" data-testid="admin-product">
+                <Link href={`/pro/gerant/produits/${p.id}`} className="card card-lift press flex items-center gap-3 p-2" data-testid="admin-product">
                   <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-black/5">
                     {img && <Image src={img.url} alt="" fill sizes="56px" className="object-cover" />}
                   </div>

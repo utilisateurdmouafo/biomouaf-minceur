@@ -62,7 +62,7 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
   }
 
   const Choice = <T extends string>({ name, value, current, set, label }: { name: string; value: T; current: T; set: (v: T) => void; label: string }) => (
-    <label className={`card flex cursor-pointer items-center gap-2 p-2.5 text-sm ${current === value ? "ring-2 ring-primary" : ""}`}>
+    <label className={`card press flex cursor-pointer items-center gap-2 p-2.5 text-sm ${current === value ? "ring-2 ring-primary" : ""}`}>
       <input type="radio" name={name} value={value} checked={current === value} onChange={() => set(value)} className="accent-[var(--brand-primary)]" />
       <span className="min-w-0">{label}</span>
     </label>

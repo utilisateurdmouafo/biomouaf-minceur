@@ -3,6 +3,7 @@ import { useActionState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import type { FormState } from "./actions";
+import { toast } from "@/lib/toast";
 
 /** Formulaire d'administration : envoie, affiche « Enregistré » ou l'erreur, et peut ouvrir la fiche créée. */
 export function AdminForm({ action, children, submit, openAfterCreate, className = "card space-y-3", testId, resetOnSuccess }: {
@@ -18,8 +19,9 @@ export function AdminForm({ action, children, submit, openAfterCreate, className
   const router = useRouter();
   const [state, formAction, pending] = useActionState(action, null);
   useEffect(() => {
+    if (state?.ok) toast(t("saved"));
     if (state?.ok && state.id && openAfterCreate) router.push(`${openAfterCreate}/${state.id}`);
-  }, [state, openAfterCreate, router]);
+  }, [state, openAfterCreate, router, t]);
   const warn = state?.message?.startsWith("warn:") ? state.message.slice(5) : null;
   return (
     <form action={formAction} className={className} data-testid={testId} key={resetOnSuccess && state?.ok ? String(Math.random()) : undefined}>
