@@ -181,3 +181,9 @@ Task 11: complete
 - Admin : cases Nouveau / Promo + % avec aperçu, à la création et dans la fiche ; liste avec prix barré et pastilles.
 - Boutique : pastilles « -X % » et « Nouveau » sur la photo, prix barré ; le panier affiche le prix actuel même s'il a été rempli avant la promo.
 - Ruling: arrondi aux 50 FCFA (monnaie sans petites pièces) — si faux, changer la colonne générée.
+
+## Supprimer un produit (15/12, demande de Dario)
+- Migration 0020 : products.archived (un produit archivé est forcément masqué).
+- Fiche produit admin : bouton « Supprimer ce produit » avec confirmation en deux temps.
+- Jamais commandé : suppression définitive (photos du stockage comprises). Déjà commandé : retiré du site et de l'admin, l'historique des commandes reste intact.
+- Ruling: archiver au lieu d'effacer quand le produit figure dans une commande — sinon les commandes passées perdraient leur ligne ; si faux, il faudrait une page « produits archivés » pour les restaurer.

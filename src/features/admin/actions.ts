@@ -85,6 +85,27 @@ export async function uploadPhotos(_: FormState, form: FormData): Promise<FormSt
   return { ok: true, message: warnings.length ? `warn:${warnings.join(" · ")}` : undefined };
 }
 
+/** Supprime un produit et ses photos. S'il a déjà été commandé, il est archivé (caché partout, historique gardé). */
+export async function deleteProduct(productId: string): Promise<{ ok: boolean; mode?: "deleted" | "archived" }> {
+  await assertGerant();
+  const id = z.guid().parse(productId);
+  const supabase = await createClient();
+  const { data: imgs } = await supabase.from("product_images").select("url").eq("product_id", id);
+  const { error } = await supabase.from("products").delete().eq("id", id);
+  if (error?.code === "23503") {
+    // déjà commandé : on garde la ligne pour l'historique, mais on la retire partout
+    const { error: e2 } = await supabase.from("products").update({ archived: true, active: false }).eq("id", id);
+    revalidatePath("/", "layout");
+    return e2 ? { ok: false } : { ok: true, mode: "archived" };
+  }
+  if (error) return { ok: false };
+  const marker = "/object/public/produits/";
+  const paths = (imgs ?? []).map((i) => i.url).filter((u) => u.includes(marker)).map((u) => u.split(marker)[1]);
+  if (paths.length) await supabase.storage.from("produits").remove(paths);
+  revalidatePath("/", "layout");
+  return { ok: true, mode: "deleted" };
+}
+
 export async function deletePhoto(imageId: string) {
   await assertGerant();
   const supabase = await createClient();

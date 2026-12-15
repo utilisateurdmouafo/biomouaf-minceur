@@ -512,7 +512,13 @@
     "photosChosen": "{n, plural, one {# photo choisie} other {# photos choisies}} : elles seront ajoutées après la création. La première sera la photo principale.",
     "markNew": "Nouveau",
     "markPromo": "Promo",
-    "promoPercent": "Réduction"
+    "promoPercent": "Réduction",
+    "deleteProduct": "Supprimer ce produit",
+    "deleteConfirm": "Supprimer « {name} » ? Ses photos seront effacées. C'est définitif.",
+    "deleteYes": "Oui, supprimer",
+    "cancel": "Annuler",
+    "deleted": "Produit supprimé",
+    "archived": "Produit retiré du site (déjà commandé : l'historique des commandes est gardé)"
   },
   "legal": {
     "privacyLink": "Confidentialité",

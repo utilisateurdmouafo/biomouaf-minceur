@@ -5,6 +5,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AdminForm, Field } from "@/features/admin/AdminForm";
 import { PromoFields } from "@/features/admin/PromoFields";
+import { DeleteProduct } from "@/features/admin/DeleteProduct";
 import { PhotoManager } from "@/features/admin/PhotoManager";
 import { saveProduct } from "@/features/admin/actions";
 
@@ -15,7 +16,7 @@ export default async function ProductEdit({ params }: { params: Promise<{ locale
   const t = await getTranslations("admin");
   const supabase = await createClient();
   const [{ data: p }, { data: spaces }] = await Promise.all([
-    supabase.from("products").select("*, product_images(id, url, position)").eq("id", id).maybeSingle(),
+    supabase.from("products").select("*, product_images(id, url, position)").eq("id", id).eq("archived", false).maybeSingle(),
     supabase.from("categories").select("id, name_fr").order("position"),
   ]);
   if (!p) notFound();
@@ -48,6 +49,7 @@ export default async function ProductEdit({ params }: { params: Promise<{ locale
         </label>
       </AdminForm>
       <PhotoManager productId={p.id} images={images.map((i: { id: string; url: string }) => ({ id: i.id, url: i.url }))} />
+      <DeleteProduct productId={p.id} name={p.name_fr} />
     </div>
   );
 }

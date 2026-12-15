@@ -10,7 +10,7 @@ export default async function ProductsAdmin({ params }: { params: Promise<{ loca
   const supabase = await createClient();
   const en = locale === "en";
   const [{ data }, { data: cats }] = await Promise.all([
-    supabase.from("products").select("id, slug, name_fr, price_fcfa, sale_price_fcfa, promo_percent, is_new, active, position, category_id, product_images(url, position), stock(qty)").order("position").order("name_fr"),
+    supabase.from("products").select("id, slug, name_fr, price_fcfa, sale_price_fcfa, promo_percent, is_new, active, position, category_id, product_images(url, position), stock(qty)").eq("archived", false).order("position").order("name_fr"),
     supabase.from("categories").select("id, name_fr, name_en").order("position"),
   ]);
   const spaces = (cats ?? []).map((c) => ({ id: c.id, name: (en && c.name_en) || c.name_fr }));

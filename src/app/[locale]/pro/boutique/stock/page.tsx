@@ -11,7 +11,7 @@ export default async function StockPage({ params, searchParams }: { params: Prom
   const { data: boutiques } = await supabase.from("boutiques").select("id, name").order("name");
   const boutiqueId = profile.role === "boutique" ? profile.boutique_id! : ((await searchParams).boutique ?? boutiques?.[0]?.id ?? "");
   const [{ data: products }, { data: stock }] = await Promise.all([
-    supabase.from("products").select("id, name_fr, name_en").order("position"),
+    supabase.from("products").select("id, name_fr, name_en").eq("archived", false).order("position"),
     supabase.from("stock").select("product_id, qty").eq("boutique_id", boutiqueId),
   ]);
   const qty = new Map((stock ?? []).map((s) => [s.product_id, s.qty]));
