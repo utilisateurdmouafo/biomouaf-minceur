@@ -275,5 +275,52 @@
     },
     "join": "Rejoindre l'appel",
     "linkSoon": "Le lien ou l'appel vous sera envoyé avant le rendez-vous."
+  },
+  "account": {
+    "hello": "Bonjour {name}",
+    "appointments": "Mes rendez-vous",
+    "orders": "Mes commandes",
+    "weight": "Ma courbe de poids",
+    "assessments": "Mes bilans",
+    "messages": "Messages avec mon diététicien",
+    "quotes": "Mes devis",
+    "seeAll": "Voir",
+    "book": "Prendre rendez-vous",
+    "name": "Votre nom",
+    "saveName": "Enregistrer"
+  },
+  "weight": {
+    "title": "Courbe de poids",
+    "add": "Ajouter une pesée",
+    "kg": "Poids (kg)",
+    "date": "Date",
+    "save": "Ajouter",
+    "empty": "Aucune pesée pour l'instant.",
+    "start": "Départ : {kg} kg",
+    "now": "Aujourd'hui : {kg} kg",
+    "diff": "Évolution : {diff} kg",
+    "invalid": "Le poids doit être entre 20 et 300 kg.",
+    "byDiet": "saisi par le diététicien"
+  },
+  "assess": {
+    "title": "Bilans",
+    "none": "Aucun bilan pour l'instant.",
+    "new": "Nouveau bilan",
+    "notes": "Notes du bilan",
+    "save": "Enregistrer le bilan"
+  },
+  "chat": {
+    "title": "Messages",
+    "placeholder": "Votre message…",
+    "send": "Envoyer",
+    "empty": "Écrivez votre premier message à votre diététicien.",
+    "you": "Vous",
+    "team": "Diététicien"
+  },
+  "clients": {
+    "title": "Mes clients",
+    "none": "Aucun client suivi pour l'instant.",
+    "unread": "{count} non lus",
+    "last": "Dernier rendez-vous : {date}"
   }
 }

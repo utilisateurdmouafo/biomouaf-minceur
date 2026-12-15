@@ -275,5 +275,52 @@
     },
     "join": "Join the call",
     "linkSoon": "The link or call will be sent to you before the appointment."
+  },
+  "account": {
+    "hello": "Hello {name}",
+    "appointments": "My appointments",
+    "orders": "My orders",
+    "weight": "My weight curve",
+    "assessments": "My assessments",
+    "messages": "Messages with my dietitian",
+    "quotes": "My quotes",
+    "seeAll": "See",
+    "book": "Book an appointment",
+    "name": "Your name",
+    "saveName": "Save"
+  },
+  "weight": {
+    "title": "Weight curve",
+    "add": "Add a weigh-in",
+    "kg": "Weight (kg)",
+    "date": "Date",
+    "save": "Add",
+    "empty": "No weigh-ins yet.",
+    "start": "Start: {kg} kg",
+    "now": "Today: {kg} kg",
+    "diff": "Change: {diff} kg",
+    "invalid": "Weight must be between 20 and 300 kg.",
+    "byDiet": "entered by the dietitian"
+  },
+  "assess": {
+    "title": "Assessments",
+    "none": "No assessments yet.",
+    "new": "New assessment",
+    "notes": "Assessment notes",
+    "save": "Save assessment"
+  },
+  "chat": {
+    "title": "Messages",
+    "placeholder": "Your message…",
+    "send": "Send",
+    "empty": "Write your first message to your dietitian.",
+    "you": "You",
+    "team": "Dietitian"
+  },
+  "clients": {
+    "title": "My clients",
+    "none": "No clients followed yet.",
+    "unread": "{count} unread",
+    "last": "Last appointment: {date}"
   }
 }

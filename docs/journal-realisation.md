@@ -35,3 +35,8 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 7: Ruling: seules les boutiques qui ont un diététicien sont proposées à la réservation — sinon aucun créneau — aucun coût.
 - Task 7: Ruling: fuseau Africa/Douala fixé (+01:00, pas d'heure d'été) dans `settings` et `brand.timezone` — aucun coût.
 - Task 7: complete (tests: supabase test db 56/56 ; intégration 2/2 ; vitest 20/20 ; playwright 18/18)
+- Task 8: Ruling: une seule conversation par client avec l'équipe diététique (son diététicien de boutique et la principale) au lieu d'un fil par diététicien — plus simple pour le client — aucun coût.
+- Task 8: Ruling: « ses clients » = clients ayant au moins un rendez-vous avec ce diététicien ou dans sa boutique (fonction `is_my_client`) — aucun coût.
+- Task 8: Ruling: le gérant voit les courbes mais n'écrit ni pesée ni message (données de santé) — à ouvrir si Dario le souhaite.
+- Task 8: Bug trouvé : un `useEffect` renvoyant le résultat de `scrollIntoView` (une promesse dans Chrome récent) plantait la page ; corrigé.
+- Task 8: complete (tests: supabase test db 67/67 ; vitest 20/20 ; playwright 20/20)
