@@ -507,7 +507,8 @@
     "close": "Close",
     "moreTabs": "Scroll tabs",
     "photoProgress": "Sending photo {n} of {total}…",
-    "photosAdded": "{n, plural, one {Photo added} other {# photos added}}"
+    "photosAdded": "{n, plural, one {Photo added} other {# photos added}}",
+    "photosChosen": "{n, plural, one {# photo chosen} other {# photos chosen}}: they are added after the product is created. The first is the main photo."
   },
   "legal": {
     "privacyLink": "Privacy",

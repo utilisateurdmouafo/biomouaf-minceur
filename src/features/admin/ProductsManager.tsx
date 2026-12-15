@@ -4,8 +4,11 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { formatFcfa } from "@/lib/money";
-import { AdminForm, Field } from "./AdminForm";
+import { useRouter } from "@/i18n/navigation";
+import { toast } from "@/lib/toast";
+import { Field } from "./AdminForm";
 import { saveProduct } from "./actions";
+import { sendPhotos } from "./sendPhotos";
 
 export type AdminProduct = { id: string; name: string; price: number; active: boolean; example: boolean; img: string | null; spaceId: string | null; spaceName: string | null; stock: number };
 
@@ -83,23 +86,64 @@ export function ProductsManager({ products, spaces }: { products: AdminProduct[]
             <h2 id="new-product-title" className="text-lg font-bold">{t("newProduct")}</h2>
             <button type="button" onClick={() => dialog.current?.close()} aria-label={t("close")} className="grid size-9 place-items-center rounded-full text-xl text-ink/60 hover:bg-black/5">×</button>
           </div>
-          <AdminForm action={saveProduct} submit={t("create")} openAfterCreate="/pro/gerant/produits" testId="new-product" className="space-y-3">
-            <Field label={t("nameFr")}><input name="name_fr" required className="input" /></Field>
-            <div className="grid grid-cols-2 gap-2">
-              <Field label={t("price")}><input name="price_fcfa" type="number" min={0} step={50} required inputMode="numeric" className="input" /></Field>
-              <Field label={t("space")}>
-                <select name="category_id" className="input" defaultValue={space && space !== "none" ? space : ""}>
-                  <option value="">{t("noSpace")}</option>
-                  {spaces.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </select>
-              </Field>
-            </div>
-            <input type="hidden" name="name_en" value="" /><input type="hidden" name="desc_fr" value="" /><input type="hidden" name="desc_en" value="" />
-            <input type="hidden" name="position" value={products.length} /><input type="hidden" name="active" value="false" />
-            <p className="text-xs text-ink/60">{t("newProductHelp")}</p>
-          </AdminForm>
+          <NewProductForm spaces={spaces} defaultSpace={space && space !== "none" ? space : ""} position={products.length} />
         </div>
       </dialog>
     </div>
+  );
+}
+
+/** Création d'un produit avec ses photos : le produit est créé, puis les photos (réduites) partent une par une. */
+function NewProductForm({ spaces, defaultSpace, position }: { spaces: { id: string; name: string }[]; defaultSpace: string; position: number }) {
+  const t = useTranslations("admin");
+  const router = useRouter();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [count, setCount] = useState(0);
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const files = [...((form.elements.namedItem("photos") as HTMLInputElement).files ?? [])];
+    const fd = new FormData(form);
+    fd.delete("photos");
+    setError(null);
+    setBusy(t("saving"));
+    let r: { ok: boolean; message?: string; id?: string };
+    try { r = (await saveProduct(null, fd)) ?? { ok: false }; } catch { r = { ok: false, message: "upload" }; }
+    if (!r.ok || !r.id) { setBusy(null); return setError(t(`errors.${r.message ?? "error"}` as "errors.error")); }
+    let note = t("saved");
+    if (files.length) {
+      const sent = await sendPhotos(r.id, files, (n, total) => setBusy(t("photoProgress", { n, total })));
+      if (sent.added) note = t("photosAdded", { n: sent.added });
+      if (sent.failed) note = `${t("saved")} ${sent.failed.name} : ${t(`errors.${sent.failed.message}` as "errors.error")}`;
+    }
+    toast(note);
+    router.push(`/pro/gerant/produits/${r.id}`);
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-3" data-testid="new-product">
+      <Field label={t("nameFr")}><input name="name_fr" required className="input" /></Field>
+      <div className="grid grid-cols-2 gap-2">
+        <Field label={t("price")}><input name="price_fcfa" type="number" min={0} step={50} required inputMode="numeric" className="input" /></Field>
+        <Field label={t("space")}>
+          <select name="category_id" className="input" defaultValue={defaultSpace}>
+            <option value="">{t("noSpace")}</option>
+            {spaces.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </select>
+        </Field>
+      </div>
+      <Field label={t("photos")}>
+        <input type="file" name="photos" accept="image/*" multiple onChange={(e) => setCount(e.target.files?.length ?? 0)}
+          className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-primary/10 file:px-4 file:py-2 file:font-semibold file:text-primary" />
+      </Field>
+      <p className="text-xs text-ink/60">{count ? t("photosChosen", { n: count }) : t("photoHelp")}</p>
+      <input type="hidden" name="name_en" value="" /><input type="hidden" name="desc_fr" value="" /><input type="hidden" name="desc_en" value="" />
+      <input type="hidden" name="position" value={position} /><input type="hidden" name="active" value="false" />
+      <p className="text-xs text-ink/60">{t("newProductHelp")}</p>
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      <button className="btn-primary w-full sm:w-auto" disabled={!!busy}>{busy ?? t("create")}</button>
+    </form>
   );
 }

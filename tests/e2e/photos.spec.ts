@@ -33,3 +33,26 @@ test("le gérant ajoute 2 grosses photos de téléphone : elles sont réduites d
     await expect(page.getByTestId("photo")).toHaveCount(before + 1 - i);
   }
 });
+
+test("le gérant crée un produit avec ses photos depuis le panneau « Nouveau produit »", async ({ page }) => {
+  test.setTimeout(120_000);
+  const big = await phonePhoto(3);
+  const small = await sharp({ create: { width: 900, height: 900, channels: 3, background: "#c4501a" } }).jpeg().toBuffer();
+  const name = `Produit avec photos ${Date.now()}`;
+  await login(page, "690000005");
+  await page.goto("/pro/gerant/produits");
+  await page.getByTestId("add-product").click();
+  const form = page.getByTestId("new-product");
+  await form.locator('input[name="name_fr"]').fill(name);
+  await form.locator('input[name="price_fcfa"]').fill("9000");
+  await form.locator('input[name="photos"]').setInputFiles([
+    { name: "IMG_1.jpg", mimeType: "image/jpeg", buffer: big },
+    { name: "IMG_2.jpg", mimeType: "image/jpeg", buffer: small },
+  ]);
+  await expect(form).toContainText("2 photos choisies");
+  await form.getByRole("button", { name: "Créer" }).click();
+  await expect(page).toHaveURL(/\/pro\/gerant\/produits\/[0-9a-f-]{36}/, { timeout: 60_000 });
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+  await expect(page.getByTestId("photo")).toHaveCount(2);
+  await expect(page.getByTestId("toast")).toContainText("2 photos ajoutées");
+});

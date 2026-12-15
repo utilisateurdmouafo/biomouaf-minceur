@@ -3,9 +3,9 @@ import Image from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { shrinkPhoto } from "@/lib/shrinkPhoto";
 import { toast } from "@/lib/toast";
-import { deletePhoto, movePhoto, uploadPhotos } from "./actions";
+import { deletePhoto, movePhoto } from "./actions";
+import { sendPhotos } from "./sendPhotos";
 
 export function PhotoManager({ productId, images }: { productId: string; images: { id: string; url: string }[] }) {
   const t = useTranslations("admin");
@@ -48,19 +48,8 @@ function PhotoUploader({ productId }: { productId: string }) {
     const files = [...(input.current?.files ?? [])];
     if (!files.length) return setMsg({ ok: false, text: t("errors.nofile") });
     setMsg(null);
-    const warnings: string[] = [];
-    let added = 0;
-    for (const [i, original] of files.entries()) {
-      setBusy(t("photoProgress", { n: i + 1, total: files.length }));
-      const fd = new FormData();
-      fd.set("product_id", productId);
-      fd.set("photos", await shrinkPhoto(original));
-      let r: { ok: boolean; message?: string };
-      try { r = (await uploadPhotos(null, fd)) ?? { ok: false }; } catch { r = { ok: false, message: "upload" }; }
-      if (!r.ok) { setMsg({ ok: false, text: `${original.name} : ${t(`errors.${r.message ?? "error"}` as "errors.error")}` }); break; }
-      added++;
-      if (r.message?.startsWith("warn:")) warnings.push(r.message.slice(5));
-    }
+    const { added, warnings, failed } = await sendPhotos(productId, files, (n, total) => setBusy(t("photoProgress", { n, total })));
+    if (failed) setMsg({ ok: false, text: `${failed.name} : ${t(`errors.${failed.message}` as "errors.error")}` });
     setBusy(null);
     if (added) {
       toast(t("photosAdded", { n: added }));

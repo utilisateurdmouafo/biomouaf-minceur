@@ -507,7 +507,8 @@
     "close": "Fermer",
     "moreTabs": "Faire défiler les onglets",
     "photoProgress": "Envoi de la photo {n} sur {total}…",
-    "photosAdded": "{n, plural, one {Photo ajoutée} other {# photos ajoutées}}"
+    "photosAdded": "{n, plural, one {Photo ajoutée} other {# photos ajoutées}}",
+    "photosChosen": "{n, plural, one {# photo choisie} other {# photos choisies}} : elles seront ajoutées après la création. La première sera la photo principale."
   },
   "legal": {
     "privacyLink": "Confidentialité",

@@ -174,3 +174,4 @@ Task 11: complete
 - Textes de connexion : « numéro WhatsApp », « code reçu sur WhatsApp ». NEXT_PUBLIC_PHONE_LOGIN reste "0" en ligne tant que Meta n'est pas prêt.
 - Prix Meta vérifié 15/12 : Cameroun, authentification 0,004 $ par code (~2,5 FCFA), carte au rate card du 1/10/2026 (source whautomate.com, rate card Meta).
 - Ruling: le hook pointe sur https://biomouafsolution.com/api/auth/whatsapp-code — le site est forcément réveillé quand quelqu'un demande un code depuis la page de connexion — si faux (Supabase timeout 5 s), passer en Edge Function Supabase.
+- 15/12 : photos choisies dès le panneau « Nouveau produit » (création puis envoi des photos une par une via sendPhotos.ts, puis ouverture de la fiche). Test e2e photos.spec.ts.
