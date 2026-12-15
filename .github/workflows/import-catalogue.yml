@@ -1,0 +1,50 @@
+# Met en ligne le catalogue de data/catalogue/produits.csv (produits, prix, descriptions, espaces et photos).
+# Se lance quand ce fichier change, ou à la main (onglet Actions). Crée ou met à jour chaque produit par son slug :
+# une modification faite ensuite dans l'admin est écrasée si le même produit est réimporté.
+# Utilise le secret SUPABASE_ACCESS_TOKEN et les variables SUPABASE_PROJECT_REF et SUPABASE_URL déjà configurés.
+name: Importer le catalogue
+on:
+  push:
+    branches: [realisation, main]
+    paths: ["data/catalogue/produits.csv", ".github/workflows/import-catalogue.yml"]
+  workflow_dispatch:
+
+concurrency: import-catalogue
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - run: npm ci
+      - name: Attendre que les migrations soient appliquées
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$SUPABASE_URL/rest/v1/categories?select=id&limit=1" -H "apikey: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}")
+            [ "$code" = "200" ] && exit 0
+            echo "Espaces pas encore en ligne ($code), nouvelle tentative dans 20 s"; sleep 20
+          done
+          exit 1
+      - name: Récupérer la clé de service
+        run: |
+          KEY=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | jq -r '[.[] | select(.name == "service_role" or .type == "secret") | .api_key | select(. != null and (contains("·") | not))][0]')
+          if [ -z "$KEY" ] || [ "$KEY" = "null" ]; then echo "Clé de service introuvable"; exit 1; fi
+          echo "::add-mask::$KEY"
+          echo "SUPABASE_SECRET_KEY=$KEY" >> "$GITHUB_ENV"
+      - name: Importer
+        run: npx tsx scripts/import-products.ts data/catalogue/produits.csv data/catalogue/photos
+      - name: Photos à refaire
+        if: always()
+        run: cat data/catalogue/photos/photos-a-refaire.txt 2>/dev/null || true

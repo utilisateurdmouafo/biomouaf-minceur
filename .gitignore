@@ -42,3 +42,4 @@ next-env.d.ts
 !.env.example
 test-results/
 playwright-report/
+data/catalogue/photos/photos-a-refaire.txt
