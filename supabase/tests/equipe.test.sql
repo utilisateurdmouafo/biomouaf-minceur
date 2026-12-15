@@ -11,13 +11,13 @@ select throws_ok($$ select invite_staff('x@example.com', 'boutique', null) $$, '
 
 reset role;
 -- la personne invitée se connecte avec Google
-insert into auth.users (id, email, raw_user_meta_data, aud, role)
-values ('00000000-0000-0000-0000-0000000000c1', 'nouvelle.gerante@example.com', '{"name":"Nouvelle"}', 'authenticated', 'authenticated');
+insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data, aud, role)
+values ('00000000-0000-0000-0000-0000000000c1', 'nouvelle.gerante@example.com', now(), '{"name":"Nouvelle"}', 'authenticated', 'authenticated');
 select is((select role from profiles where id = '00000000-0000-0000-0000-0000000000c1'), 'gerant', 'à sa première connexion elle reçoit le rôle invité');
 select is((select email from profiles where id = '00000000-0000-0000-0000-0000000000c1'), 'nouvelle.gerante@example.com', 'son adresse est sur son profil');
 
 -- un client déjà inscrit est invité : son rôle change tout de suite
-insert into auth.users (id, email, aud, role) values ('00000000-0000-0000-0000-0000000000c2', 'deja@example.com', 'authenticated', 'authenticated');
+insert into auth.users (id, email, email_confirmed_at, aud, role) values ('00000000-0000-0000-0000-0000000000c2', 'deja@example.com', now(), 'authenticated', 'authenticated');
 set local role authenticated;
 select lives_ok($$ select invite_staff('deja@example.com', 'boutique', '00000000-0000-0000-0000-0000000000b1') $$, 'inviter un compte existant');
 select is((select role from profiles where id = '00000000-0000-0000-0000-0000000000c2'), 'boutique', 'un compte existant change de rôle tout de suite');

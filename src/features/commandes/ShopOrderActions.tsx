@@ -91,7 +91,7 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
         </form>
       )}
 
-      {order.mode === "retrait" && (s === "payee" || s === "preparation") && (
+      {(order.mode === "retrait" || order.mode === "devis") && (s === "payee" || s === "preparation") && (
         <button className="btn-primary w-full" disabled={pending} onClick={() => run(() => A.markReadyForPickup(order.id))}>{t("ready")}</button>
       )}
       {s === "pret_a_retirer" && (

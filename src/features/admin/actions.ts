@@ -3,6 +3,13 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { prepareProductPhoto } from "@/lib/photo";
+import { getProfile } from "@/lib/auth";
+
+/** Toutes les actions d'administration sont réservées au gérant (vérifié avant tout travail, en plus des règles de la base). */
+async function assertGerant() {
+  const p = await getProfile();
+  if (p?.role !== "gerant") throw new Error("réservé au gérant");
+}
 
 export type FormState = { ok: boolean; message?: string; id?: string } | null;
 
@@ -30,6 +37,7 @@ const productSchema = z.object({
 });
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
   const i = productSchema.safeParse(Object.fromEntries(form));
   if (!i.success) return { ok: false, message: "invalid" };
   const { id, ...row } = i.data;
@@ -47,6 +55,7 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
 }
 
 export async function uploadPhotos(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
   const productId = z.guid().parse(form.get("product_id"));
   const files = form.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
   if (files.length === 0) return { ok: false, message: "nofile" };
@@ -74,6 +83,7 @@ export async function uploadPhotos(_: FormState, form: FormData): Promise<FormSt
 }
 
 export async function deletePhoto(imageId: string) {
+  await assertGerant();
   const supabase = await createClient();
   const { data } = await supabase.from("product_images").select("url").eq("id", z.guid().parse(imageId)).single();
   await supabase.from("product_images").delete().eq("id", imageId);
@@ -84,6 +94,7 @@ export async function deletePhoto(imageId: string) {
 
 /** Déplace une photo d'un cran (la première est la photo principale). */
 export async function movePhoto(imageId: string, dir: -1 | 1) {
+  await assertGerant();
   const supabase = await createClient();
   const { data: img } = await supabase.from("product_images").select("product_id").eq("id", z.guid().parse(imageId)).single();
   if (!img) return;
@@ -100,6 +111,7 @@ export async function movePhoto(imageId: string, dir: -1 | 1) {
 const phone = z.string().trim().max(20).transform((v) => v.replace(/\s/g, "")).refine((v) => v === "" || /^\+?\d{8,15}$/.test(v)).transform((v) => (v === "" ? null : v.startsWith("+") ? v : `+237${v}`));
 
 export async function saveBoutique(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
   const i = z.object({ id: optGuid, name: req(120), city: req(80), address: text(300), phone: phone, orange_money_number: phone, mtn_money_number: phone })
     .safeParse(Object.fromEntries(form));
   if (!i.success) return { ok: false, message: "invalid" };
@@ -111,6 +123,7 @@ export async function saveBoutique(_: FormState, form: FormData): Promise<FormSt
 }
 
 export async function savePickup(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
   const i = z.object({ id: optGuid, city: req(80), name: req(120), address: text(300), boutique_id: optGuid, active: bool }).safeParse(Object.fromEntries(form));
   if (!i.success) return { ok: false, message: "invalid" };
   const { id, ...row } = i.data;
@@ -121,6 +134,7 @@ export async function savePickup(_: FormState, form: FormData): Promise<FormStat
 
 // Zones de livraison ----------------------------------------------------------
 export async function saveZone(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
   const i = z.object({
     id: optGuid, city: req(80), name: req(120), fee_fcfa: int(0), boutique_id: z.guid(), method: z.enum(["livreur", "agence"]), active: bool, quarters: text(5000),
   }).safeParse(Object.fromEntries(form));
@@ -147,6 +161,7 @@ export async function saveZone(_: FormState, form: FormData): Promise<FormState>
 
 // Réglages ---------------------------------------------------------------------
 export async function saveSettings(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
   const i = z.object({ price_bilan_fcfa: int(0), price_suivi_fcfa: int(0), slot_minutes: z.coerce.number().int().min(10).max(180) }).safeParse(Object.fromEntries(form));
   if (!i.success) return { ok: false, message: "invalid" };
   const supabase = await createClient();

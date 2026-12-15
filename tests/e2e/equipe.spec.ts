@@ -24,7 +24,7 @@ test("le gérant ajoute un gérant par adresse Google, puis retire l'invitation"
 
 test("un compte déjà inscrit invité comme boutique change de rôle tout de suite, et le dernier gérant reste gérant", async ({ page }) => {
   const email = `cliente.${Date.now()}@example.com`;
-  await sql`insert into auth.users (id, email, aud, role) values (gen_random_uuid(), ${email}, 'authenticated', 'authenticated')`;
+  await sql`insert into auth.users (id, email, email_confirmed_at, aud, role) values (gen_random_uuid(), ${email}, now(), 'authenticated', 'authenticated')`;
   await login(page, "690000005");
   await page.goto("/pro/gerant/equipe");
   await page.locator('input[name="email"]').fill(email);

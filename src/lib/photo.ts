@@ -12,13 +12,13 @@ export type PhotoProblem = "trop_petite" | "floue";
  * Signale les sources trop petites (< 800 px) ou floues, à refaire.
  */
 export async function prepareProductPhoto(input: Buffer): Promise<{ webp: Buffer; problems: PhotoProblem[] }> {
-  const img = sharp(input, { failOn: "error" }).rotate();
+  const img = sharp(input, { failOn: "error", limitInputPixels: 40_000_000 }).rotate();
   const meta = await img.metadata();
   const problems: PhotoProblem[] = [];
   if (Math.min(meta.width ?? 0, meta.height ?? 0) < MIN_SOURCE) problems.push("trop_petite");
 
   // Netteté : variance de la réponse au laplacien sur une version 512 px en niveaux de gris
-  const { data } = await sharp(input).rotate().resize(512, 512, { fit: "inside" }).greyscale()
+  const { data } = await sharp(input, { limitInputPixels: 40_000_000 }).rotate().resize(512, 512, { fit: "inside" }).greyscale()
     .convolve({ width: 3, height: 3, kernel: [0, 1, 0, 1, -4, 1, 0, 1, 0], offset: 128 })
     .raw().toBuffer({ resolveWithObject: true });
   let sum = 0, sq = 0;

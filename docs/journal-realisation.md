@@ -96,3 +96,21 @@ Task 11: complete
 - DUPLIQUER.md écrit.
 - Ruling : domaine biomouafminceur.com et passage de Render au plan payant non faits : ils dépendent d'un achat par Dario. Coût si faux : aucun, à faire à la mise en ligne définitive.
 - Tests : e2e 58/58 (34 mobile + 24 visite ordinateur/mobile), unitaires 31/31.
+
+## Revue finale (relecteur indépendant, modèle opus) et corrections
+- Final: fixed C1 (un client pouvait écrire profiles.email puis recevoir un rôle invité) — revue.test.sql « un client ne change pas son adresse de profil » RED→GREEN.
+- Final: fixed I1 (rôle invité appliqué à une adresse non confirmée) — « adresse non confirmée : pas de rôle » RED→GREEN ; le rôle s'applique à la confirmation (Google confirme toujours).
+- Final: fixed I2 (redirection ouverte « /\evil.com » après connexion) — tests/unit/redirect.test.ts ; écrit avec le correctif du retour Render, pas vu en échec séparément.
+- Final: fixed I3 (traitement d'image avant contrôle du rôle) — assertGerant() au début de chaque action d'administration + limite de pixels sharp. Ruling : pas de test automatique (appel direct d'une action serveur non simulé) ; couvert par lecture. Coût si faux : charge serveur.
+- Final: fixed I4 (messages du client sans notification à l'équipe) — RED→GREEN.
+- Final: fixed I5 (commande sur devis bloquée à « payée ») — prête puis remise en boutique, RED→GREEN. Ruling : une commande sur devis se remet en boutique ; une livraison se convient par téléphone. Coût si faux : ajouter la livraison aux devis.
+- Final: fixed I6 (un code Mobile Money utilisable pour une commande et un rendez-vous) — table payment_codes commune, RED→GREEN.
+- Final: fixed I7 (un compte pouvait bloquer tout l'agenda) — au plus 3 rendez-vous à venir par client, RED→GREEN.
+- Final: fixed I8 (WhatsApp impossible pour les clients Google) — le numéro de la commande remplit le profil s'il est vide, RED→GREEN.
+- Final: fixed M1 (pesée refusée entre minuit et 1 h), M2 (bilan déplaçable vers un autre client), M3 (client qui notifie n'importe qui), M5 (livreur d'une autre boutique) — re-gradés en sécurité/données, corrigés avec tests. M1 : test vert, l'échec n'est reproductible qu'entre 0 h et 1 h à Douala.
+- Final: minor (deferred): M4 deux gérants qui se retirent mutuellement au même instant.
+- Final: minor (deferred): M6 l'envoi WhatsApp peut doubler si deux appels se chevauchent (planification pas encore posée).
+- Final: minor (deferred): M7 la liste des fichiers du dossier photos est lisible par tous (photos déjà publiques).
+- Final: minor (deferred): M8 pas de rappel pour un rendez-vous du lendemain pris après 18 h.
+- Final: Ruling (déclinés par le relecteur) : désactiver le fournisseur e-mail dans Supabase en ligne (seul Google sert) — à faire par Dario ; pg_cron en ligne : migration 0013 passée avec succès en CI.
+- Tests : pgTAP 127/127, unitaires 35/35, intégration 3/3, e2e 58/58, eslint propre.
