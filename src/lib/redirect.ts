@@ -10,8 +10,12 @@ export function safeNext(next: string | null | undefined): string | null {
   }
 }
 
-/** Origine publique du site derrière un proxy (Render) : SITE_URL, sinon en-têtes transmis, sinon l'URL reçue. */
+/** Origine publique du site derrière un proxy : domaine transmis par le relais Cloudflare s'il est autorisé
+ * (PUBLIC_HOSTS), sinon SITE_URL, sinon en-têtes transmis, sinon l'URL reçue. */
 export function publicOrigin(headers: Headers, fallback: string): string {
+  const allowed = (process.env.PUBLIC_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+  const viaRelay = headers.get("x-public-host")?.trim().toLowerCase();
+  if (viaRelay && allowed.includes(viaRelay)) return `https://${viaRelay}`;
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
   const host = headers.get("x-forwarded-host") ?? headers.get("host");
   if (!host) return fallback;

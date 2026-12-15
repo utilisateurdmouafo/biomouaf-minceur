@@ -1,0 +1,12 @@
+# Déploiement possible aussi en ligne de commande : npx wrangler deploy -c cloudflare/wrangler.toml
+name = "biomouaf-relais"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+routes = [
+  { pattern = "biomouafsolution.com", custom_domain = true },
+  { pattern = "www.biomouafsolution.com", custom_domain = true },
+]
+
+[vars]
+ORIGIN = "https://biomouaf-minceur.onrender.com"
+PUBLIC_HOST = "biomouafsolution.com"

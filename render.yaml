@@ -23,6 +23,7 @@ services:
         - scripts/**
         - .github/**
         - .githooks/**
+        - cloudflare/**
         - "**/*.md"
     envVars:
       - key: NODE_VERSION
@@ -41,5 +42,8 @@ services:
         value: notification
       - key: SITE_URL
         value: https://biomouaf-minceur.onrender.com
+      # domaines publics servis par le relais Cloudflare (cloudflare/worker.js)
+      - key: PUBLIC_HOSTS
+        value: biomouafsolution.com,www.biomouafsolution.com
       - key: CRON_SECRET
         generateValue: true

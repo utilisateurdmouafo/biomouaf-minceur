@@ -16,6 +16,17 @@ describe("publicOrigin", () => {
     const h = new Headers({ host: "localhost:10000", "x-forwarded-host": "biomouaf-minceur.onrender.com", "x-forwarded-proto": "https" });
     expect(publicOrigin(h, "https://localhost:10000")).toBe("https://biomouaf-minceur.onrender.com");
   });
+  it("derrière Cloudflare, garde le domaine public s'il est autorisé", () => {
+    process.env.SITE_URL = "https://biomouaf-minceur.onrender.com";
+    process.env.PUBLIC_HOSTS = "biomouafsolution.com, www.biomouafsolution.com";
+    const h = new Headers({ host: "biomouaf-minceur.onrender.com", "x-public-host": "biomouafsolution.com" });
+    expect(publicOrigin(h, "https://biomouaf-minceur.onrender.com")).toBe("https://biomouafsolution.com");
+    // un domaine inconnu ne peut pas détourner la redirection
+    const evil = new Headers({ host: "biomouaf-minceur.onrender.com", "x-public-host": "pirate.example" });
+    expect(publicOrigin(evil, "https://biomouaf-minceur.onrender.com")).toBe("https://biomouaf-minceur.onrender.com");
+    delete process.env.SITE_URL;
+    delete process.env.PUBLIC_HOSTS;
+  });
   it("en local, garde http://localhost:3000", () => {
     expect(publicOrigin(new Headers({ host: "localhost:3000" }), "http://localhost:3000")).toBe("http://localhost:3000");
   });

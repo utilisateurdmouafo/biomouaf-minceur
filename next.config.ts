@@ -5,7 +5,13 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.
 
 const nextConfig: NextConfig = {
   // photos produits envoyées par le gérant (préparées ensuite en WebP 1200 px)
-  experimental: { serverActions: { bodySizeLimit: "12mb" } },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "12mb",
+      // formulaires envoyés depuis le domaine public, relayé par Cloudflare jusqu'à Render
+      allowedOrigins: (process.env.PUBLIC_HOSTS ?? "").split(",").map((h) => h.trim()).filter(Boolean),
+    },
+  },
   images: {
     // Les photos sont déjà préparées en WebP 1200 px : le serveur gratuit (512 Mo) n'a pas à les recalculer.
     unoptimized: true,

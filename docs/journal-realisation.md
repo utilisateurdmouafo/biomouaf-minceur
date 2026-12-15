@@ -146,3 +146,9 @@ Task 11: complete
 - L'admin confirme chaque enregistrement par la bulle « Enregistré ».
 - Ruling: changer seulement ?espace= ne recrée pas la page (clé = chemin sans requête) — garde le filtre instantané de la boutique — si faux, la boutique clignoterait à chaque espace.
 - Tests e2e 68/68 en mobile 360 px et ordinateur 1280 px.
+
+## Domaine biomouafsolution.com via Cloudflare (15/12, solution 1 choisie par Dario)
+- cloudflare/worker.js relaie tout vers Render, www → sans www (301), réécrit les redirections Render vers le domaine, garde cookies et formulaires. cloudflare/wrangler.toml pour un déploiement en ligne de commande.
+- Le site reconnaît le domaine via l'en-tête x-public-host, seulement s'il est dans PUBLIC_HOSTS (render.yaml). Formulaires (server actions) autorisés depuis ces domaines.
+- Ruling: SITE_URL reste onrender pendant la transition, le domaine public passe avant s'il est autorisé — les deux adresses marchent tant que le DNS se propage — si faux, la connexion Google depuis onrender renverrait sur onrender (comportement actuel).
+- Ruling: pas de blocage de l'adresse onrender — le relais en a besoin — à revoir avec un secret partagé si on veut forcer le domaine.
