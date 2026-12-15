@@ -1,7 +1,7 @@
 # Déploiement sur Render (Blueprint). Les valeurs secrètes se saisissent dans le tableau de bord Render.
 services:
   - type: web
-    name: biomouaf-minceur
+    name: biomouaf-solution
     runtime: node
     region: frankfurt
     # Gratuit pendant les essais (le site s'endort après 15 min sans visite) ; passer à « starter » pour la mise en ligne
@@ -28,6 +28,6 @@ services:
       - key: WHATSAPP_TEMPLATE
         value: notification
       - key: SITE_URL
-        value: https://biomouaf-minceur.onrender.com
+        value: https://biomouaf-solution.onrender.com
       - key: CRON_SECRET
         generateValue: true
