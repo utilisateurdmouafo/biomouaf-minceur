@@ -161,7 +161,8 @@
       "team": "Team",
       "places": "Shops and pickup points",
       "zones": "Delivery zones",
-      "messages": "Messages"
+      "messages": "Messages",
+      "settings": "Settings"
     },
     "shop": {
       "title": "Shop orders",
@@ -422,6 +423,149 @@
     "payment": {
       "payee": "approved",
       "refuse": "declined"
+    }
+  },
+  "admin": {
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "create": "Create",
+    "delete": "Delete",
+    "errors": {
+      "invalid": "Please check the fields.",
+      "duplicate": "This value already exists.",
+      "nofile": "Choose at least one photo.",
+      "badimage": "This file is not a readable image.",
+      "error": "Something went wrong. Please try again."
+    },
+    "photoWarning": "Photos to redo if possible: {list}",
+    "productsTitle": "Products",
+    "newProduct": "New product",
+    "newProductHelp": "The product stays hidden until you tick “Visible” on its page, after adding photos.",
+    "noProducts": "No products yet.",
+    "active": "Visible",
+    "hidden": "Hidden",
+    "nameFr": "Name (French)",
+    "nameEn": "Name (English)",
+    "descFr": "Description (French)",
+    "descEn": "Description (English)",
+    "price": "Price (FCFA)",
+    "position": "Display order",
+    "visible": "Visible in the shop",
+    "photos": "Photos",
+    "noPhotos": "No photos.",
+    "mainPhoto": "Main",
+    "moveUp": "Move earlier",
+    "moveDown": "Move later",
+    "addPhotos": "Add photos",
+    "photoHelp": "Each photo is cropped to a 1200 × 1200 square on white. The first one is the main photo.",
+    "shopsTitle": "Shops",
+    "shopsHelp": "Orange Money and MTN numbers are the ones customers see to pay.",
+    "newShop": "Add a shop",
+    "name": "Name",
+    "city": "City",
+    "address": "Address",
+    "phone": "Phone",
+    "orange": "Orange Money number",
+    "mtn": "MTN Mobile Money number",
+    "pickupsTitle": "Pickup points",
+    "newPickup": "Add a pickup point",
+    "supplyingShop": "Supplying shop",
+    "open": "Open",
+    "zonesTitle": "Delivery zones",
+    "zonesHelp": "Customers pick their neighbourhood; the zone fee is added to the cart. Separate neighbourhoods with commas.",
+    "newZone": "Add a zone",
+    "zoneName": "Zone name",
+    "fee": "Fee (FCFA)",
+    "method": "Method",
+    "methodLivreur": "Our riders",
+    "methodAgence": "Travel agency",
+    "quarters": "Neighbourhoods",
+    "served": "Served",
+    "settingsTitle": "Settings",
+    "priceBilan": "Assessment price (FCFA)",
+    "priceSuivi": "Follow-up price (FCFA)",
+    "slotMinutes": "Slot length (minutes)"
+  },
+  "legal": {
+    "privacyLink": "Privacy",
+    "termsLink": "Terms of use",
+    "updated": "Last updated: 15 December 2026",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "{name} sells natural slimming products and offers follow-up with dietitians. This page explains what data we collect on {domain}, why, and your rights.",
+      "sections": [
+        {
+          "title": "Who is responsible",
+          "body": "{name}, {address}. Contact: {email}, {phone}."
+        },
+        {
+          "title": "Data we collect",
+          "body": "When you sign in with Google: your name, email address and Google identifier (never your password). When you order: the contact name and phone, the delivery neighbourhood or address, the products, the amount and the Orange Money or MTN transaction code. For appointments and follow-up: your slots, weight entries, assessments and messages with your dietitian. This follow-up information relates to your health: we handle it with particular care."
+        },
+        {
+          "title": "Why",
+          "body": "Only to run the service: process and deliver your orders, check your payments, organise your appointments, follow your progress, and keep you informed (on the site and, if you agree, by WhatsApp). We do not sell your data and do no targeted advertising."
+        },
+        {
+          "title": "Who can see it",
+          "body": "Only the people who need it: the shop preparing your order, the rider delivering it (name, phone, address), your dietitian for your follow-up, and the manager. Our technical providers host the site and database (Render, Supabase); Google handles sign-in; Meta (WhatsApp) delivers notifications if enabled."
+        },
+        {
+          "title": "How long we keep it",
+          "body": "Your account and follow-up are kept while you use the service. Orders are kept as long as accounting rules require. You can ask for your account to be deleted at any time."
+        },
+        {
+          "title": "Your rights",
+          "body": "You can ask to see, correct or delete your data, or object to its use, by writing to {email}. We reply within one month."
+        },
+        {
+          "title": "Cookies",
+          "body": "The site only uses cookies needed for sign-in and the cart. No advertising or analytics cookies."
+        },
+        {
+          "title": "Changes",
+          "body": "We may update this page; the date at the top shows the latest version."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms apply to the use of {domain}, published by {name}.",
+      "sections": [
+        {
+          "title": "The service",
+          "body": "The site lets you buy natural slimming products, have them delivered or pick them up in a shop, book an appointment with a dietitian and follow your progress."
+        },
+        {
+          "title": "Account",
+          "body": "You sign in with your Google account. You are responsible for access to that account and for the information you give, including the phone number for delivery."
+        },
+        {
+          "title": "Orders and prices",
+          "body": "Prices are shown in FCFA, with delivery fees shown before you confirm. An order is confirmed once the shop has checked your Orange Money or MTN payment using the transaction code. If a payment is declined, you can give a new code."
+        },
+        {
+          "title": "Delivery and pickup",
+          "body": "Fees depend on your neighbourhood or city. For cities served by travel agency, the shop gives you the agency and shipment number. For pickup, show your order number."
+        },
+        {
+          "title": "Appointments",
+          "body": "A booked slot is reserved for you. You can cancel until the day before. Video consultations are paid in advance by Mobile Money."
+        },
+        {
+          "title": "Advice and health",
+          "body": "Our products and dietary follow-up support a weight-loss approach; they do not replace medical advice. If you are ill, pregnant or on treatment, ask your doctor."
+        },
+        {
+          "title": "Liability",
+          "body": "We do our best to keep the site running and the information accurate, but cannot guarantee it at all times."
+        },
+        {
+          "title": "Contact and governing law",
+          "body": "For any question or complaint: {email}, {phone}. These terms are governed by Cameroonian law."
+        }
+      ]
     }
   }
 }

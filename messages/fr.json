@@ -161,7 +161,8 @@
       "team": "Équipe",
       "places": "Boutiques et retraits",
       "zones": "Zones de livraison",
-      "messages": "Messages"
+      "messages": "Messages",
+      "settings": "Réglages"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -422,6 +423,149 @@
     "payment": {
       "payee": "validé",
       "refuse": "refusé"
+    }
+  },
+  "admin": {
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré.",
+    "create": "Créer",
+    "delete": "Supprimer",
+    "errors": {
+      "invalid": "Vérifiez les champs.",
+      "duplicate": "Cette valeur existe déjà.",
+      "nofile": "Choisissez au moins une photo.",
+      "badimage": "Ce fichier n'est pas une image lisible.",
+      "error": "Une erreur est survenue. Réessayez."
+    },
+    "photoWarning": "Photos à refaire si possible : {list}",
+    "productsTitle": "Produits",
+    "newProduct": "Nouveau produit",
+    "newProductHelp": "Le produit reste caché jusqu'à ce que vous cochiez « Visible » dans sa fiche, après avoir ajouté les photos.",
+    "noProducts": "Aucun produit pour l'instant.",
+    "active": "Visible",
+    "hidden": "Caché",
+    "nameFr": "Nom (français)",
+    "nameEn": "Nom (anglais)",
+    "descFr": "Description (français)",
+    "descEn": "Description (anglais)",
+    "price": "Prix (FCFA)",
+    "position": "Ordre d'affichage",
+    "visible": "Visible dans la boutique",
+    "photos": "Photos",
+    "noPhotos": "Aucune photo.",
+    "mainPhoto": "Principale",
+    "moveUp": "Avancer",
+    "moveDown": "Reculer",
+    "addPhotos": "Ajouter les photos",
+    "photoHelp": "Chaque photo est recadrée en carré 1200 × 1200, sur fond blanc. La première est la photo principale.",
+    "shopsTitle": "Boutiques",
+    "shopsHelp": "Les numéros Orange Money et MTN sont ceux que le client voit pour payer.",
+    "newShop": "Ajouter une boutique",
+    "name": "Nom",
+    "city": "Ville",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "orange": "Numéro Orange Money",
+    "mtn": "Numéro MTN Mobile Money",
+    "pickupsTitle": "Points de retrait",
+    "newPickup": "Ajouter un point de retrait",
+    "supplyingShop": "Boutique qui le sert",
+    "open": "Ouvert",
+    "zonesTitle": "Zones de livraison",
+    "zonesHelp": "Le client choisit son quartier ; les frais de sa zone s'ajoutent au panier. Écrivez les quartiers séparés par des virgules.",
+    "newZone": "Ajouter une zone",
+    "zoneName": "Nom de la zone",
+    "fee": "Frais (FCFA)",
+    "method": "Mode",
+    "methodLivreur": "Nos livreurs",
+    "methodAgence": "Agence de voyage",
+    "quarters": "Quartiers",
+    "served": "Desservie",
+    "settingsTitle": "Réglages",
+    "priceBilan": "Prix du bilan (FCFA)",
+    "priceSuivi": "Prix du suivi (FCFA)",
+    "slotMinutes": "Durée d'un créneau (minutes)"
+  },
+  "legal": {
+    "privacyLink": "Confidentialité",
+    "termsLink": "Conditions d'utilisation",
+    "updated": "Dernière mise à jour : 15 décembre 2026",
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "{name} vend des produits minceur naturels et propose un suivi avec des diététiciens. Cette page explique quelles données nous recueillons sur {domain}, pourquoi, et quels sont vos droits.",
+      "sections": [
+        {
+          "title": "Qui est responsable",
+          "body": "{name}, {address}. Contact : {email}, {phone}."
+        },
+        {
+          "title": "Données recueillies",
+          "body": "Quand vous vous connectez avec Google : votre nom, votre adresse e-mail et votre identifiant Google (jamais votre mot de passe). Quand vous commandez : le nom et le téléphone du contact, le quartier ou l'adresse de livraison, les produits, le montant et le code de la transaction Orange Money ou MTN. Pour les rendez-vous et le suivi : vos créneaux, vos mesures de poids, les bilans et les messages échangés avec votre diététicien. Ces informations de suivi concernent votre santé : nous les traitons avec un soin particulier."
+        },
+        {
+          "title": "Pourquoi",
+          "body": "Uniquement pour faire fonctionner le service : traiter et livrer vos commandes, vérifier vos paiements, organiser vos rendez-vous, assurer votre suivi, et vous prévenir de l'avancement (sur le site et, si vous l'acceptez, par WhatsApp). Nous ne vendons pas vos données et ne faisons pas de publicité ciblée."
+        },
+        {
+          "title": "Qui y a accès",
+          "body": "Seules les personnes qui en ont besoin : la boutique qui prépare votre commande, le livreur qui la livre (nom, téléphone, adresse), votre diététicien pour votre suivi, et le gérant. Nos prestataires techniques hébergent le site et la base de données (Render, Supabase) ; Google sert à la connexion ; Meta (WhatsApp) transmet les notifications si elles sont activées."
+        },
+        {
+          "title": "Durée de conservation",
+          "body": "Votre compte et votre suivi sont gardés tant que vous utilisez le service. Les commandes sont gardées le temps exigé par les obligations comptables. Vous pouvez demander la suppression de votre compte à tout moment."
+        },
+        {
+          "title": "Vos droits",
+          "body": "Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en écrivant à {email}. Nous répondons dans un délai d'un mois."
+        },
+        {
+          "title": "Cookies",
+          "body": "Le site utilise uniquement les cookies nécessaires à la connexion et au panier. Aucun cookie publicitaire ni de mesure d'audience."
+        },
+        {
+          "title": "Modifications",
+          "body": "Nous pouvons mettre à jour cette page ; la date en haut indique la dernière version."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "Ces conditions s'appliquent à l'utilisation du site {domain} édité par {name}.",
+      "sections": [
+        {
+          "title": "Le service",
+          "body": "Le site permet d'acheter des produits minceur naturels, de les faire livrer ou de les retirer en boutique, de prendre rendez-vous avec un diététicien et de suivre son évolution."
+        },
+        {
+          "title": "Compte",
+          "body": "Vous vous connectez avec votre compte Google. Vous êtes responsable de l'accès à ce compte et des informations que vous donnez, notamment le numéro de téléphone pour la livraison."
+        },
+        {
+          "title": "Commandes et prix",
+          "body": "Les prix sont affichés en FCFA, frais de livraison indiqués avant validation. Une commande est confirmée quand la boutique a vérifié votre paiement Orange Money ou MTN grâce au code de transaction. En cas de paiement refusé, vous pouvez donner un nouveau code."
+        },
+        {
+          "title": "Livraison et retrait",
+          "body": "Les frais dépendent de votre quartier ou de votre ville. Pour les villes servies par agence de voyage, la boutique vous communique l'agence et le numéro d'expédition. Pour un retrait, présentez votre numéro de commande."
+        },
+        {
+          "title": "Rendez-vous",
+          "body": "Un créneau réservé est bloqué pour vous. Vous pouvez annuler jusqu'à la veille. Les consultations en visio se paient à l'avance par Mobile Money."
+        },
+        {
+          "title": "Conseils et santé",
+          "body": "Nos produits et le suivi diététique accompagnent une démarche de perte de poids ; ils ne remplacent pas un avis médical. En cas de maladie, de grossesse ou de traitement, demandez l'avis de votre médecin."
+        },
+        {
+          "title": "Responsabilité",
+          "body": "Nous faisons de notre mieux pour que le site fonctionne sans interruption et que les informations soient exactes, sans pouvoir le garantir à tout moment."
+        },
+        {
+          "title": "Contact et droit applicable",
+          "body": "Pour toute question ou réclamation : {email}, {phone}. Ces conditions sont soumises au droit camerounais."
+        }
+      ]
     }
   }
 }
