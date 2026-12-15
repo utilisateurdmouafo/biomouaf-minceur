@@ -30,3 +30,8 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 6: complete (tests: supabase test db 43/43 ; playwright 15/15)
 - Infra: Ruling: Supabase gratuit gardé (choix de Dario) + réveil quotidien par GitHub Actions (`.github/workflows/supabase-reveil.yml`) ; GitHub ne lance les tâches planifiées que depuis la branche par défaut, donc actif une fois `realisation` fusionnée dans `main` — pendant les essais, l'activité suffit.
 - Infra: Ruling: Render en offre gratuite pendant les essais (le site s'endort après 15 min, ~1 min au réveil) ; offre « starter » (~7 $/mois) recommandée à la mise en ligne, sinon le premier visiteur attend — à décider par Dario en tâche 12.
+- Task 7: Ruling: créneaux de 30 min et prix du bilan/suivi dans une table `settings` (modifiable par le gérant, tâche 11) ; prix de démo 5 000 / 3 000 FCFA — prix réels « à confirmer par Dario » — aucun coût.
+- Task 7: Ruling: paiement du rendez-vous suivi par `payment_status` (sur place / à vérifier / payé / refusé), validé par la boutique dans « Rendez-vous » — la conception : paiement validé par la boutique — aucun coût.
+- Task 7: Ruling: seules les boutiques qui ont un diététicien sont proposées à la réservation — sinon aucun créneau — aucun coût.
+- Task 7: Ruling: fuseau Africa/Douala fixé (+01:00, pas d'heure d'été) dans `settings` et `brand.timezone` — aucun coût.
+- Task 7: complete (tests: supabase test db 56/56 ; intégration 2/2 ; vitest 20/20 ; playwright 18/18)

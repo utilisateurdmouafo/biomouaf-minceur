@@ -21,6 +21,11 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Un fieldset s'élargit à son contenu par défaut : on l'en empêche */
+fieldset {
+  min-width: 0;
+}
+
 img,
 svg,
 video {

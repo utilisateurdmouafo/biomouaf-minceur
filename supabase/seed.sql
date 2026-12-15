@@ -53,3 +53,11 @@ update profiles set role = 'boutique', boutique_id = '00000000-0000-0000-0000-00
 update profiles set role = 'livreur', boutique_id = '00000000-0000-0000-0000-0000000000b1', full_name = 'Livreur Yaoundé', available = true where id = '00000000-0000-0000-0000-0000000000d4';
 update profiles set role = 'gerant', full_name = 'Gérant' where id = '00000000-0000-0000-0000-0000000000a5';
 update profiles set role = 'dieteticienne_principale', full_name = 'Diététicienne principale' where id = '00000000-0000-0000-0000-0000000000d1';
+
+-- Prix de démonstration et disponibilités du diététicien de Yaoundé (14 prochains jours, 9 h → 12 h)
+update settings set price_bilan_fcfa = 5000, price_suivi_fcfa = 3000;
+insert into availability (dieteticien_id, starts_at, ends_at)
+select '00000000-0000-0000-0000-0000000000d2',
+       ((current_date + d)::timestamp + time '09:00') at time zone 'Africa/Douala',
+       ((current_date + d)::timestamp + time '12:00') at time zone 'Africa/Douala'
+from generate_series(1, 14) d;

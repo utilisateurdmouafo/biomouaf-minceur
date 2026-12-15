@@ -1,0 +1,86 @@
+"use server";
+import { z } from "zod";
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+
+export type Slot = { startsAt: string; taken: boolean };
+
+export async function getFreeSlots(boutiqueId: string, date: string): Promise<Slot[]> {
+  const input = z.object({ b: z.guid(), d: z.iso.date() }).parse({ b: boutiqueId, d: date });
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_free_slots", { p_boutique: input.b, p_date: input.d });
+  if (error) throw error;
+  return (data as { starts_at: string; taken: boolean }[]).map((s) => ({ startsAt: s.starts_at, taken: s.taken }));
+}
+
+const bookSchema = z.object({
+  boutiqueId: z.guid(),
+  startsAt: z.iso.datetime({ offset: true }),
+  type: z.enum(["bilan", "suivi"]),
+  mode: z.enum(["boutique", "visio"]),
+  visioChannel: z.enum(["whatsapp", "meet"]).nullable(),
+  paymentChoice: z.enum(["sur_place", "mobile_money"]),
+  operator: z.enum(["orange", "mtn"]).nullable(),
+  paymentCode: z.string().trim().max(60).nullable(),
+});
+
+export type BookResult = { ok: true; id: string } | { ok: false; error: "taken" | "code" | "login" | "unknown" };
+
+export async function bookAppointment(input: z.input<typeof bookSchema>): Promise<BookResult> {
+  const parsed = bookSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "unknown" };
+  const d = parsed.data;
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: "login" };
+  const { data, error } = await supabase.rpc("book_appointment", {
+    p_boutique: d.boutiqueId, p_starts_at: d.startsAt, p_type: d.type, p_mode: d.mode, p_visio_channel: d.visioChannel,
+    p_payment_choice: d.paymentChoice, p_operator: d.operator, p_payment_code: d.paymentCode,
+  });
+  revalidatePath("/", "layout");
+  if (error) {
+    if (/créneau indisponible/.test(error.message)) return { ok: false, error: "taken" };
+    if (error.code === "23505" || /code de transaction/.test(error.message)) return { ok: false, error: "code" };
+    console.error("book_appointment", error);
+    return { ok: false, error: "unknown" };
+  }
+  return { ok: true, id: data as string };
+}
+
+export async function cancelAppointment(id: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("cancel_appointment", { p_id: z.guid().parse(id) });
+  revalidatePath("/", "layout");
+  return error ? { ok: false as const, message: error.message } : { ok: true as const };
+}
+
+export async function validateAppointmentPayment(id: string, ok: boolean) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("validate_appointment_payment", { p_id: z.guid().parse(id), p_ok: z.boolean().parse(ok) });
+  revalidatePath("/", "layout");
+  return error ? { ok: false as const, message: error.message } : { ok: true as const };
+}
+
+export async function setVisioLink(id: string, link: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_visio_link", { p_id: z.guid().parse(id), p_link: z.string().trim().max(500).parse(link) });
+  revalidatePath("/", "layout");
+  return error ? { ok: false as const, message: error.message } : { ok: true as const };
+}
+
+/** Disponibilités : le diététicien ajoute ou retire une plage (la RLS limite à ses propres plages). */
+export async function addAvailability(startsAt: string, endsAt: string) {
+  const i = z.object({ s: z.iso.datetime({ offset: true }), e: z.iso.datetime({ offset: true }) }).parse({ s: startsAt, e: endsAt });
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { error } = await supabase.from("availability").insert({ dieteticien_id: user!.id, starts_at: i.s, ends_at: i.e });
+  revalidatePath("/", "layout");
+  return error ? { ok: false as const, message: error.message } : { ok: true as const };
+}
+
+export async function deleteAvailability(id: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.from("availability").delete().eq("id", z.guid().parse(id));
+  revalidatePath("/", "layout");
+  return error ? { ok: false as const, message: error.message } : { ok: true as const };
+}

@@ -5,12 +5,12 @@ import type { Role } from "@/lib/roles";
 import { logout } from "@/features/auth/actions";
 
 const NAV: Record<Exclude<Role, "client">, { href: string; key: string }[]> = {
-  boutique: [{ href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/stock", key: "stock" }],
+  boutique: [{ href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/rendez-vous", key: "agenda" }, { href: "/pro/boutique/stock", key: "stock" }],
   livreur: [{ href: "/pro/livreur", key: "deliveries" }],
   dieteticien: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }],
   dieteticienne_principale: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/devis", key: "quotes" }],
   gerant: [
-    { href: "/pro/boutique", key: "orders" }, { href: "/pro/gerant/produits", key: "products" }, { href: "/pro/gerant/equipe", key: "team" },
+    { href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/rendez-vous", key: "agenda" }, { href: "/pro/gerant/produits", key: "products" }, { href: "/pro/gerant/equipe", key: "team" },
     { href: "/pro/gerant/lieux", key: "places" }, { href: "/pro/gerant/zones", key: "zones" }, { href: "/pro/devis", key: "quotes" },
   ],
 };

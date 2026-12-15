@@ -28,6 +28,7 @@ export const brand = {
     nationalPrefixes: ["6", "2"],
   },
   currency: { code: "XAF", label: "FCFA" },
+  timezone: "Africa/Douala",
   locales: ["fr", "en"] as const,
   defaultLocale: "fr" as const,
 } as const;
