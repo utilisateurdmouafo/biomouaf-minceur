@@ -13,3 +13,6 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 2: Ruling: logo provisoire (feuille SVG) dans public/brand/logo.svg — le vrai logo n'est pas accessible d'ici — Dario fournit le fichier.
 - Task 2: Ruling: connexion locale par numéros de test (code 123456) dans supabase/config.jsonc ; en production il faut un fournisseur SMS (Twilio, etc.) à configurer sur Supabase — coût SMS à la charge de Dario.
 - Task 2: complete (tests: vitest 13/13 ; playwright socle 3/3 à 360 px)
+- Task 3: Ruling: `formatFcfa` utilise des espaces insécables (« 12 500 FCFA » ne se coupe jamais) — même rendu que le plan — aucun coût.
+- Task 3: Ruling: données de démo locales (supabase/seed.sql, public/demo/*) nommées « Produit démo » — le vrai catalogue vient de la tâche 11 (import) — jamais envoyées en production.
+- Task 3: complete (tests: vitest 18/18 ; playwright 7/7 à 360 px)
