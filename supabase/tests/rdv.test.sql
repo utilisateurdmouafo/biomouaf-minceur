@@ -11,8 +11,8 @@ update profiles set role = 'dieteticien', boutique_id = '00000000-0000-0000-0000
 update profiles set role = 'dieteticien' where id = '00000000-0000-0000-0000-0000000007d2';
 
 -- demain 9 h → 11 h (heure de Douala)
-create temp table t7 as select ((current_date + 1)::timestamp + time '09:00') at time zone 'Africa/Douala' as s9,
-                               ((current_date + 1)::timestamp + time '09:30') at time zone 'Africa/Douala' as s930;
+create temp table t7 as select (((now() at time zone 'Africa/Douala')::date + 2)::timestamp + time '09:00') at time zone 'Africa/Douala' as s9,
+                               (((now() at time zone 'Africa/Douala')::date + 2)::timestamp + time '09:30') at time zone 'Africa/Douala' as s930;
 grant select on t7 to authenticated;
 
 set local role authenticated;
@@ -26,11 +26,11 @@ select throws_ok($$ insert into availability (dieteticien_id, starts_at, ends_at
   'un diététicien ne saisit pas les disponibilités d''un autre');
 
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000007c1","role":"authenticated"}';
-select is((select count(*)::int from get_free_slots('00000000-0000-0000-0000-0000000007b1', current_date + 1) where not taken), 4,
+select is((select count(*)::int from get_free_slots('00000000-0000-0000-0000-0000000007b1', (now() at time zone 'Africa/Douala')::date + 2) where not taken), 4,
   '4 créneaux de 30 min libres');
 select lives_ok($$ select book_appointment('00000000-0000-0000-0000-0000000007b1', (select s9 from t7), 'bilan', 'boutique', null, 'sur_place', null, null) $$,
   'le client 1 réserve 9 h');
-select is((select taken from get_free_slots('00000000-0000-0000-0000-0000000007b1', current_date + 1) where starts_at = (select s9 from t7)), true,
+select is((select taken from get_free_slots('00000000-0000-0000-0000-0000000007b1', (now() at time zone 'Africa/Douala')::date + 2) where starts_at = (select s9 from t7)), true,
   'le créneau de 9 h devient indisponible');
 
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000007c2","role":"authenticated"}';
@@ -44,7 +44,7 @@ select is((select count(*)::int from appointments), 0, 'le client 2 ne voit pas 
 
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000007c1","role":"authenticated"}';
 select lives_ok($$ select cancel_appointment((select id from appointments limit 1)) $$, 'le client 1 annule (la veille au plus tard)');
-select is((select taken from get_free_slots('00000000-0000-0000-0000-0000000007b1', current_date + 1) where starts_at = (select s9 from t7)), false,
+select is((select taken from get_free_slots('00000000-0000-0000-0000-0000000007b1', (now() at time zone 'Africa/Douala')::date + 2) where starts_at = (select s9 from t7)), false,
   'après annulation, le créneau redevient libre');
 
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000007c2","role":"authenticated"}';
