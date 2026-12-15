@@ -4,7 +4,8 @@ services:
     name: biomouaf-minceur
     runtime: node
     region: frankfurt
-    plan: starter
+    # Gratuit pendant les essais (le site s'endort après 15 min sans visite) ; passer à « starter » pour la mise en ligne
+    plan: free
     # Branche de travail pendant la réalisation ; passer à main à la mise en ligne
     branch: realisation
     buildCommand: npm ci && npm run build

@@ -28,3 +28,5 @@ Pre-flight : tâches enchaînées par orders (4→5,6,9), profiles/requireRole (
 - Task 5: complete (tests: supabase test db 33/33 ; vitest 19/19 ; playwright 13/13)
 - Task 6: Ruling: une livraison déjà « en route » ne peut plus être réattribuée par la boutique — évite qu'un colis change de livreur en chemin — la boutique appelle le livreur si besoin.
 - Task 6: complete (tests: supabase test db 43/43 ; playwright 15/15)
+- Infra: Ruling: Supabase gratuit gardé (choix de Dario) + réveil quotidien par GitHub Actions (`.github/workflows/supabase-reveil.yml`) ; GitHub ne lance les tâches planifiées que depuis la branche par défaut, donc actif une fois `realisation` fusionnée dans `main` — pendant les essais, l'activité suffit.
+- Infra: Ruling: Render en offre gratuite pendant les essais (le site s'endort après 15 min, ~1 min au réveil) ; offre « starter » (~7 $/mois) recommandée à la mise en ligne, sinon le premier visiteur attend — à décider par Dario en tâche 12.
