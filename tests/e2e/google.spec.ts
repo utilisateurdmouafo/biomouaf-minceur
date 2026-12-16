@@ -15,3 +15,13 @@ test("un retour Google sans code ramène à la connexion avec un message", async
   await expect(page).toHaveURL(/\/connexion/);
   await expect(page.getByText("La connexion avec Google n'a pas abouti")).toBeVisible();
 });
+
+test("double retour de Google : la personne déjà connectée n'a pas de message d'erreur, elle arrive sur son espace", async ({ page }) => {
+  const { login } = await import("./helpers");
+  await login(page, "690000005");
+  await page.goto("/api/auth/callback?code=deja-utilise");
+  await expect(page).not.toHaveURL(/connexion/);
+  await expect(page.getByText("La connexion avec Google n'a pas abouti")).toHaveCount(0);
+  await page.goto("/connexion?erreur=google");
+  await expect(page).not.toHaveURL(/connexion/);
+});

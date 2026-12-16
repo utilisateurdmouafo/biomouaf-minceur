@@ -8,6 +8,7 @@ import { readFilter, readSort } from "@/features/catalogue/shop-filter";
 import { formatFcfa } from "@/lib/money";
 import { getPublicTestimonials } from "@/features/temoignages/queries";
 import { TestimonialCard } from "@/features/temoignages/TestimonialCard";
+import { getProfile } from "@/lib/auth";
 
 export default async function HomePage({ params, searchParams }: {
   params: Promise<{ locale: Locale }>; searchParams: Promise<{ filtre?: string; tri?: string }>;
@@ -17,7 +18,8 @@ export default async function HomePage({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const tt = await getTranslations("testimonials");
-  const [products, spaces, testimonials] = await Promise.all([getProducts(locale), getSpaces(locale), getPublicTestimonials(locale, 2)]);
+  const [products, spaces, testimonials, profile] = await Promise.all([getProducts(locale), getSpaces(locale), getPublicTestimonials(locale, 2), getProfile()]);
+  const firstName = profile?.full_name?.trim().split(/\s+/)[0];
   const featured = await getFeatured(locale, products);
   const trust = [
     { mark: "🇨🇲", text: t("trustDelivery") },
@@ -30,7 +32,7 @@ export default async function HomePage({ params, searchParams }: {
     <div className="grid grid-cols-1 gap-4 sm:gap-5">
       {/* Accueil façon shop.tecdaut.be : petit mot, grand titre serif avec un mot en italique coloré */}
       <section className="px-0.5 pt-1" data-testid="hello">
-        <p className="text-[15px] text-ink/60">{t("helloKicker")}</p>
+        <p className="text-[15px] text-ink/60" data-testid="hello-kicker">{firstName ? t("helloKickerName", { name: firstName }) : t("helloKicker")}</p>
         <h1 className="mt-1.5 font-serif text-[clamp(30px,7.5vw,46px)] font-medium leading-[1.12] tracking-[-0.015em] text-ink">
           {t.rich("helloTitle", { em: (c) => <em className="italic text-accent">{c}</em> })}
         </h1>

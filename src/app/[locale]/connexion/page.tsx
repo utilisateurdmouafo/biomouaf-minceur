@@ -2,6 +2,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LoginForm } from "@/features/auth/LoginForm";
 import { GoogleButton } from "@/features/auth/GoogleButton";
 import { safeNext } from "@/lib/redirect";
+import { getProfile } from "@/lib/auth";
+import { redirect } from "@/i18n/navigation";
+import { homeForRole } from "@/lib/roles";
 
 export async function generateMetadata() {
   const t = await getTranslations("login");
@@ -23,6 +26,9 @@ export default async function LoginPage({
   const { next, erreur } = await searchParams;
   const t = await getTranslations("login");
   const safe = safeNext(next);
+  // Déjà connectée (par exemple après un double retour de Google) : pas de message d'erreur, on continue.
+  const profile = await getProfile();
+  if (profile) return redirect({ href: safe ?? homeForRole(profile.role), locale });
   return (
     <div className="mx-auto max-w-sm space-y-4 pt-4">
       <h1 className="page-title">{t("title")}</h1>
