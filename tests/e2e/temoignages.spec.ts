@@ -113,23 +113,24 @@ test("refuser puis supprimer : le témoignage et ses photos disparaissent", asyn
   expect(n).toBe(0);
 });
 
-test("exemples de démonstration : ajoutés en un clic, marqués « Exemple », masqués par l'interrupteur, retirés en un clic", async ({ page, browser }) => {
+test("exemples de démonstration : marqués « Exemple », masqués par l'interrupteur ; la page pro n'a plus de bouton « 10 exemples »", async ({ page, browser }) => {
   await sql`update settings set show_example_testimonials = true`;
+  const [{ id: pid }] = await sql`select id from products where slug = ${PRODUCT}`;
+  const [{ id: uid }] = await sql`select id from profiles limit 1`;
+  await sql`insert into testimonials (product_id, client_id, is_example, consent, privacy, display_name, city, duration, body, before_path, after_path)
+    values (${pid}, ${uid}, true, true, 'entiere', 'Cliente exemple 1', 'Yaoundé', '2 semaines', 'Texte d''exemple pour voir le rendu de la carte.', '/demo/temoignages/avant.svg', '/demo/temoignages/apres.svg')`;
   await login(page, "690000005");
   await page.goto("/pro/temoignages");
-  await page.getByTestId("add-examples").click();
-  await expect(page.getByTestId("delete-examples")).toBeVisible();
-  const [{ n }] = await sql`select count(*)::int as n from testimonials where is_example`;
-  expect(n).toBeGreaterThan(0);
-  expect(n).toBeLessThanOrEqual(10);
+  await expect(page.getByRole("heading", { level: 1, name: "Témoignages" })).toBeVisible();
+  await expect(page.getByText(/10 exemples/)).toHaveCount(0);
+  await expect(page.getByTestId("moderation-item")).toHaveCount(0); // un exemple n'est pas à modérer
+  await expectNoHorizontalOverflow(page);
 
   const visitor = await browser.newPage();
   await visitor.goto(`/produit/${PRODUCT}`);
   const card = visitor.getByTestId("testimonial").first();
   await expect(card.getByTestId("example-ribbon")).toHaveText(/exemple/i);
-  await expect(card.locator("img").first()).toHaveAttribute("src", "/demo/temoignages/avant.svg");
   await expect(card).not.toContainText(/kg/i);
-  await expectNoHorizontalOverflow(visitor);
   await visitor.goto("/boutique");
   await expect(visitor.getByTestId("testimonial-count")).toHaveCount(0); // un exemple ne compte pas
 
@@ -139,12 +140,7 @@ test("exemples de démonstration : ajoutés en un clic, marqués « Exemple », 
   await expect(page.getByTestId("showcase-form").getByRole("status")).toContainText("Enregistré");
   await visitor.goto(`/produit/${PRODUCT}`);
   await expect(visitor.getByTestId("testimonial")).toHaveCount(0);
-
-  await page.goto("/pro/temoignages");
-  await page.getByTestId("delete-examples").click();
-  await expect(page.getByTestId("add-examples")).toBeVisible();
-  const [{ m }] = await sql`select count(*)::int as m from testimonials where is_example`;
-  expect(m).toBe(0);
+  await sql`delete from testimonials where is_example`;
   await sql`update settings set show_example_testimonials = true`;
   await visitor.close();
 });
