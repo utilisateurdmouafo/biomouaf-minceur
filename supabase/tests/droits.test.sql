@@ -8,7 +8,7 @@ select is((select array_agg(c.relname::text order by c.relname) from pg_class c 
   'le service (imports, envois WhatsApp) a accès à toutes les tables');
 select is((select array_agg(c.relname::text order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'public' and c.relkind = 'r'
-    and c.relname <> 'payment_codes' -- table interne, réservée aux fonctions
+    and c.relname not in ('payment_codes', 'whatsapp_login_codes') -- tables internes, réservées au serveur
     and not has_table_privilege('authenticated', c.oid, 'select,insert,update,delete')), null,
   'un compte connecté passe par la RLS sur toutes les tables');
 select is((select array_agg(c.relname::text order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace

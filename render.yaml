@@ -40,9 +40,19 @@ services:
         sync: false
       - key: WHATSAPP_TEMPLATE
         value: notification
-      # connexion par numéro : modèle Meta « Authentification » et secret du hook Send SMS de Supabase
+      # connexion par numéro. « reponse » : la cliente écrit « Code » au numéro de la boutique et le webhook répond
+      # (pas besoin de vérification Meta). « modele » : modèle « Authentification » envoyé directement (entreprise vérifiée).
+      - key: WHATSAPP_CODE_MODE
+        value: reponse
       - key: WHATSAPP_AUTH_TEMPLATE
         value: code_connexion
+      - key: NEXT_PUBLIC_WHATSAPP_LOGIN_NUMBER
+        value: "237673360918"
+      # webhook Meta /api/whatsapp/webhook : jeton de vérification choisi par nous, secret de l'app Meta (Paramètres > Général)
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
       - key: SEND_SMS_HOOK_SECRET
         sync: false
       # passer à "1" une fois WhatsApp prêt chez Meta : affiche la connexion par numéro

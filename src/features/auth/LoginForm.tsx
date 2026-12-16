@@ -2,8 +2,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/browser";
-import { normalizePhone } from "@/lib/phone";
+import { formatPhone, normalizePhone } from "@/lib/phone";
+import { waLink } from "@/lib/whatsapp";
 import { completeLogin } from "./actions";
+
+/** Numéro WhatsApp de la boutique auquel la cliente écrit « Code » (connexion sans vérification Meta). Vide : pas de bouton. */
+const LOGIN_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_LOGIN_NUMBER ?? "";
 
 export function LoginForm({ next, ready = true }: { next: string | null; ready?: boolean }) {
   const t = useTranslations("login");
@@ -57,6 +61,12 @@ export function LoginForm({ next, ready = true }: { next: string | null; ready?:
     </form>
   ) : (
     <form onSubmit={verify} className="space-y-3">
+      {LOGIN_NUMBER && (
+        <div className="space-y-2 rounded-xl bg-leaf/10 p-3" data-testid="wa-step">
+          <p className="text-sm text-ink">{t("waStep", { phone: formatPhone(e164) })}</p>
+          <a className="btn-primary w-full py-2 text-center" href={waLink(LOGIN_NUMBER, t("waMessage"))} target="_blank" rel="noopener" data-testid="wa-open">{t("waOpen")}</a>
+        </div>
+      )}
       <label className="block space-y-1">
         <span className="text-sm font-medium">{t("code")}</span>
         <input name="code" inputMode="numeric" autoComplete="one-time-code" required className="input tracking-[0.3em]" value={code} onChange={(e) => setCode(e.target.value)} />

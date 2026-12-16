@@ -84,7 +84,10 @@
     "welcome": "Bienvenue !",
     "nameHint": "Votre nom permet à la boutique et à la diététicienne de vous reconnaître.",
     "namePlaceholder": "Ex. : Aïcha Mballa",
-    "nameError": "Entrez votre nom (2 lettres au moins)."
+    "nameError": "Entrez votre nom (2 lettres au moins).",
+    "waStep": "Dernière étape : touchez le bouton, WhatsApp s'ouvre avec « Code » déjà écrit. Envoyez-le depuis le {phone} : votre code arrive aussitôt.",
+    "waOpen": "Ouvrir WhatsApp et envoyer « Code »",
+    "waMessage": "Code"
   },
   "footer": {
     "contact": "Contact",
