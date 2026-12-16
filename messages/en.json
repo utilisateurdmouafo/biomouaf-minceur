@@ -206,7 +206,8 @@
       "testimonials": "Testimonials",
       "livreurView": "Courier view",
       "clientView": "Client view",
-      "rdvPayments": "Booking payments"
+      "rdvPayments": "Booking payments",
+      "guide": "Guide"
     },
     "shop": {
       "title": "Shop orders",
@@ -753,5 +754,138 @@
     "title": "Oops, the page could not load.",
     "body": "The connection may be slow. Try again, your data is safe.",
     "retry": "Try again"
+  },
+  "guide": {
+    "title": "Guide: how to",
+    "intro": "Every action in your space, step by step. Tap a topic to open it, then \"Go there\" to reach the right page.",
+    "open": "Go there",
+    "example": "Example",
+    "topics": {
+      "payment": {
+        "title": "Confirm an order payment",
+        "steps": [
+          "Open \"Orders\", tab \"To check\".",
+          "Open the order: it shows the operator, amount and the code given by the customer.",
+          "Check in your Orange Money or MTN app that a transaction with this code and amount arrived.",
+          "If so, tap the validate button. Otherwise reject the payment and write the reason: the customer sees it and can send a new code."
+        ],
+        "example": "Order #12, 18,500 FCFA, Orange Money: you find the code in your Orange SMS and validate."
+      },
+      "delivery": {
+        "title": "Prepare and deliver a paid order",
+        "steps": [
+          "In \"Orders\", tab \"To handle\", open the paid order.",
+          "Mark it \"in preparation\" while packing.",
+          "Delivery: hand it to an available rider, who sees it in \"My deliveries\".",
+          "Pickup: \"Ready for pickup\", then \"Picked up\" when the customer comes.",
+          "City served by a travel agency: \"Shipped by agency\" with the agency name and shipment number."
+        ],
+        "example": "The rider taps \"On my way\" then \"Delivered\": the customer is notified at each step."
+      },
+      "product": {
+        "title": "Add or edit a product",
+        "steps": [
+          "Open \"Products\", then \"New product\".",
+          "Fill in the French name and description (English optional), the price in FCFA and the space.",
+          "Add photos: each is cropped square on white. Move them to change the order; the first is the main one.",
+          "Tick \"Visible in the shop\" and save.",
+          "For a sale, tick \"Promo\" and enter the discount. \"Delete\" removes the product (order history stays)."
+        ],
+        "example": "Detox tea, 7,500 FCFA, Slimming space, 3 photos, 10% off."
+      },
+      "stock": {
+        "title": "Update stock",
+        "steps": [
+          "Open \"Stock\".",
+          "Enter the quantity actually on the shelf for each product.",
+          "Save. Stock goes down with each order and never below zero."
+        ],
+        "example": "You receive 24 boxes: change 6 to 30."
+      },
+      "agenda": {
+        "title": "Manage appointments",
+        "steps": [
+          "\"Agenda\" lists upcoming appointments.",
+          "For a video call, paste the Meet link or a note and send it; WhatsApp button notifies the client.",
+          "\"Availability\": add your time ranges. Without them, the hours in \"Settings\" apply.",
+          "\"Appointment payments\": confirm Mobile Money payments, as for orders."
+        ],
+        "example": "Thursday 9 am to 12 pm: the client sees six 30-minute slots."
+      },
+      "closed": {
+        "title": "Close a day (holiday)",
+        "steps": [
+          "Open \"Settings\", \"Closed days\".",
+          "Pick the date, add a reason if you like, then close the day.",
+          "The day shows \"Closed\" in the client calendar. \"Delete\" reopens it."
+        ],
+        "example": "25 December, reason \"Christmas\"."
+      },
+      "team": {
+        "title": "Add a team member",
+        "steps": [
+          "Open \"Team\", \"Add a person\".",
+          "Enter their Google address, choose a role and, for a shop or rider, their shop.",
+          "Tap \"Add\". They get the role when they sign in with Google.",
+          "To remove someone, set their role to \"Client\"."
+        ],
+        "example": "The Douala dietitian: her Gmail, role Dietitian, shop Douala."
+      },
+      "places": {
+        "title": "Shops, pickup points and delivery zones",
+        "steps": [
+          "\"Shops and pickup\": address, phone and the Orange Money and MTN numbers customers pay to.",
+          "Add one pickup point per city, linked to the shop that serves it.",
+          "\"Delivery zones\": one zone per group of districts with its fee; separate districts with commas.",
+          "Choose \"Our riders\" or \"Travel agency\" for other cities."
+        ],
+        "example": "Zone \"Yaoundé East\", 1,000 FCFA: Odza, Ekounou, Mimboman."
+      },
+      "quotes": {
+        "title": "Answer a quote request",
+        "steps": [
+          "Open \"Quotes\", tab \"To handle\".",
+          "Read the request, then reply with amount, content and the shop that collects payment.",
+          "Send the quote: the client finds it in their space and can accept and pay."
+        ],
+        "example": "Reseller in Bafoussam, 40 boxes: 260,000 FCFA quote, shipped by agency."
+      },
+      "testimonials": {
+        "title": "Customer testimonials",
+        "steps": [
+          "Open \"Testimonials\", tab \"To approve\": read, look at the photos, then approve or refuse.",
+          "A customer sent photos on WhatsApp? Add a received testimonial with her consent: it is published at once.",
+          "No weight promises: results vary from person to person."
+        ],
+        "example": "Aïcha M., Yaoundé, 3 weeks of tea, face blurred."
+      },
+      "settings": {
+        "title": "Site settings",
+        "steps": [
+          "Assessment and follow-up prices, slot length, consultation days and hours.",
+          "Announcement bar and home banner product.",
+          "\"Show examples\": keep it on during construction, turn it off at launch."
+        ],
+        "example": "Bar: \"Free delivery in Yaoundé until 31 December\"."
+      },
+      "views": {
+        "title": "See the site as a client or rider",
+        "steps": [
+          "\"Client view\" opens the client space.",
+          "\"Rider view\" shows the delivery list as riders see it.",
+          "Handy to train your team."
+        ],
+        "example": "Show a new rider their screen before they start."
+      },
+      "deliveries": {
+        "title": "Deliver an order (rider)",
+        "steps": [
+          "Tap \"I am available\" when you can deliver.",
+          "Open the delivery: address, call, WhatsApp and directions.",
+          "Tap \"On my way\" when leaving, then \"Delivered\"."
+        ],
+        "example": "Order #12 in Odza: directions open the map."
+      }
+    }
   }
 }

@@ -267,3 +267,8 @@ Rulings :
 ## 16/12 — Nom demandé à la première connexion (demande de Dario)
 - Connexion par numéro (ou compte Google sans nom) : écran /bienvenue « Comment vous appelez-vous ? », une seule fois, puis retour vers la page prévue (panier, compte…).
 - Tests : socle (nom demandé une fois, pas à la 2e connexion), commande (panier conservé après le nom), suite complète.
+
+## 16/12 — Guide « comment faire » dans l'espace pro (en attendant Meta)
+- Page /pro/guide + onglet « Guide » pour chaque rôle : sujets pas à pas, un exemple chiffré par sujet, bouton « Y aller » vers la bonne page. Textes dans messages (guide.*).
+- Ruling: sujets filtrés par rôle (le livreur ne voit que la livraison) — moins de bruit pour l'équipe — si faux, tout montrer au gérant seulement.
+- Tests : guide.spec.ts en 360 et 1280.

@@ -206,7 +206,8 @@
       "testimonials": "Témoignages",
       "livreurView": "Vue livreur",
       "clientView": "Vue cliente",
-      "rdvPayments": "Paiements RDV"
+      "rdvPayments": "Paiements RDV",
+      "guide": "Guide"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -753,5 +754,138 @@
     "title": "Oups, la page n'a pas pu se charger.",
     "body": "La connexion est peut-être lente. Réessayez, vos données ne sont pas perdues.",
     "retry": "Réessayer"
+  },
+  "guide": {
+    "title": "Guide : comment faire",
+    "intro": "Chaque action de votre espace, expliquée pas à pas. Touchez un sujet pour l'ouvrir, puis « Y aller » pour arriver sur la bonne page.",
+    "open": "Y aller",
+    "example": "Exemple",
+    "topics": {
+      "payment": {
+        "title": "Valider le paiement d'une commande",
+        "steps": [
+          "Ouvrez « Commandes », onglet « À vérifier ».",
+          "Ouvrez la commande : le site affiche l'opérateur, le montant et le code donné par le client.",
+          "Vérifiez dans votre application Orange Money ou MTN qu'une transaction avec ce code et ce montant est bien arrivée.",
+          "Si oui, touchez « Paiement reçu : valider ». Sinon, « Refuser le paiement » et écrivez le motif : le client le voit et peut envoyer un nouveau code."
+        ],
+        "example": "Commande n° 12, 18 500 FCFA, Orange Money, code PP241216.1234.A56789 : vous retrouvez ce code dans vos SMS Orange, vous validez."
+      },
+      "delivery": {
+        "title": "Préparer et livrer une commande payée",
+        "steps": [
+          "Dans « Commandes », onglet « À traiter », ouvrez la commande payée.",
+          "Touchez « Marquer « en préparation » » pendant que vous emballez.",
+          "Livraison : « Confier à un livreur » puis choisissez un livreur disponible. Il la voit dans « Mes livraisons ».",
+          "Retrait en boutique : « Prête à retirer », puis « Retirée par le client » quand il passe.",
+          "Ville servie par agence de voyage : « Expédiée par agence », avec le nom de l'agence et le numéro d'expédition."
+        ],
+        "example": "Le livreur touche « Je suis en route » puis « Livré » : le client est prévenu à chaque étape."
+      },
+      "product": {
+        "title": "Ajouter ou modifier un produit",
+        "steps": [
+          "Ouvrez « Produits », puis « Nouveau produit ».",
+          "Remplissez le nom et la description en français (l'anglais est facultatif), le prix en FCFA et l'espace (Minceur, Santé…).",
+          "Ajoutez les photos : chacune est recadrée en carré sur fond blanc. « Avancer » et « Reculer » changent l'ordre, la première est la principale.",
+          "Cochez « Visible dans la boutique » puis « Enregistrer ».",
+          "Pour une promo, cochez « Promo » et indiquez la réduction. « Supprimer » retire le produit (l'historique des commandes reste intact)."
+        ],
+        "example": "Tisane détox, 7 500 FCFA, espace Minceur, 3 photos, Promo 10 % : la carte affiche le prix barré."
+      },
+      "stock": {
+        "title": "Mettre à jour le stock",
+        "steps": [
+          "Ouvrez « Stock ».",
+          "Pour chaque produit, saisissez la quantité réellement en rayon dans votre boutique.",
+          "Touchez « Enregistrer ». Le stock baisse tout seul à chaque commande et ne descend jamais sous zéro."
+        ],
+        "example": "Vous recevez 24 boîtes de gélules : passez la quantité de 6 à 30."
+      },
+      "agenda": {
+        "title": "Gérer les rendez-vous",
+        "steps": [
+          "« Agenda » montre les rendez-vous à venir, avec le client et la boutique.",
+          "Pour une visio, collez le lien Meet ou une note, puis « Envoyer » ; « Prévenir sur WhatsApp » lui envoie le lien.",
+          "« Disponibilités » : ajoutez vos plages (date, de, à). Sans plage, ce sont les horaires des « Réglages » qui comptent.",
+          "« Paiements RDV » : validez les rendez-vous payés par Mobile Money, comme pour une commande."
+        ],
+        "example": "Plage du jeudi de 9 h à 12 h : la cliente voit 6 créneaux de 30 minutes ce jour-là."
+      },
+      "closed": {
+        "title": "Fermer un jour (congé, jour férié)",
+        "steps": [
+          "Ouvrez « Réglages », partie « Jours fermés ».",
+          "Choisissez la date, ajoutez un motif si vous voulez, puis « Fermer ce jour ».",
+          "Ce jour apparaît « Fermé » dans le calendrier des clients. « Supprimer » le rouvre."
+        ],
+        "example": "25 décembre, motif « Noël » : aucun rendez-vous possible ce jour-là."
+      },
+      "team": {
+        "title": "Ajouter une personne à l'équipe",
+        "steps": [
+          "Ouvrez « Équipe », partie « Ajouter une personne ».",
+          "Entrez son adresse Google (Gmail), choisissez son rôle et, pour une boutique ou un livreur, sa boutique.",
+          "Touchez « Ajouter ». Elle reçoit ce rôle dès qu'elle se connecte avec « Continuer avec Google ».",
+          "Pour retirer quelqu'un, changez son rôle en « Client (retirer de l'équipe) »."
+        ],
+        "example": "La diététicienne de Douala : son Gmail, rôle Diététicien, boutique Douala."
+      },
+      "places": {
+        "title": "Boutiques, points de retrait et zones de livraison",
+        "steps": [
+          "« Boutiques et retraits » : adresse, téléphone et numéros Orange Money et MTN que le client voit pour payer.",
+          "Ajoutez un point de retrait par ville, rattaché à la boutique qui le sert.",
+          "« Zones de livraison » : une zone par groupe de quartiers, avec ses frais. Écrivez les quartiers séparés par des virgules.",
+          "Choisissez le mode « Nos livreurs » ou « Agence de voyage » pour les autres villes."
+        ],
+        "example": "Zone « Yaoundé Est », 1 000 FCFA, quartiers : Odza, Ekounou, Mimboman."
+      },
+      "quotes": {
+        "title": "Répondre à une demande de devis",
+        "steps": [
+          "Ouvrez « Devis », onglet « À traiter ».",
+          "Lisez la demande, puis touchez « Répondre » : montant, contenu du devis et boutique qui encaisse.",
+          "« Envoyer le devis » : le client le reçoit dans son espace et peut l'accepter et payer."
+        ],
+        "example": "Revendeuse à Bafoussam, 40 boîtes : devis de 260 000 FCFA, expédition par agence."
+      },
+      "testimonials": {
+        "title": "Témoignages des clientes",
+        "steps": [
+          "Ouvrez « Témoignages », onglet « À valider » : lisez, regardez les photos, puis « Valider » ou « Refuser ».",
+          "Une cliente vous a envoyé ses photos par WhatsApp ? « Ajouter un témoignage reçu », avec son accord : il est publié tout de suite.",
+          "Pas de promesse de kilos : les résultats varient d'une personne à l'autre."
+        ],
+        "example": "Aïcha M., Yaoundé, 3 semaines de tisane, photos avec visage flouté."
+      },
+      "settings": {
+        "title": "Réglages du site",
+        "steps": [
+          "Prix du bilan et du suivi, durée d'un créneau, jours et horaires de consultation.",
+          "Bandeau d'annonce en haut du site et produit de la bannière d'accueil.",
+          "« Afficher les exemples sur le site » : laissez coché pendant la construction, décochez au lancement pour ne montrer que le réel."
+        ],
+        "example": "Bandeau : « Livraison offerte à Yaoundé jusqu'au 31 décembre »."
+      },
+      "views": {
+        "title": "Voir le site comme un client ou un livreur",
+        "steps": [
+          "« Vue cliente » ouvre l'espace client : commandes, rendez-vous, courbe de poids, messages.",
+          "« Vue livreur » montre la liste des livraisons telle que le livreur la voit.",
+          "Pratique pour expliquer le site à votre équipe ou vérifier ce que voit un client."
+        ],
+        "example": "Avant d'embaucher un livreur, ouvrez « Vue livreur » pour lui montrer son écran."
+      },
+      "deliveries": {
+        "title": "Livrer une commande (livreur)",
+        "steps": [
+          "Touchez « Je suis disponible » quand vous pouvez livrer.",
+          "Ouvrez la livraison : adresse, « Appeler », « WhatsApp » et « Itinéraire ».",
+          "Touchez « Je suis en route » en partant, puis « Livré » une fois remise au client."
+        ],
+        "example": "Commande n° 12 à Odza : « Itinéraire » ouvre la carte jusqu'au client."
+      }
+    }
   }
 }

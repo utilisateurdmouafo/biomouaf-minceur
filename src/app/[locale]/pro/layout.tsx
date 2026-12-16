@@ -4,15 +4,17 @@ import type { Role } from "@/lib/roles";
 import { logout } from "@/features/auth/actions";
 import { ProNav } from "@/components/ProNav";
 
+const GUIDE = { href: "/pro/guide", key: "guide" };
+
 const NAV: Record<Exclude<Role, "client">, { href: string; key: string }[]> = {
-  boutique: [{ href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/rendez-vous", key: "agenda" }, { href: "/pro/boutique/stock", key: "stock" }],
-  livreur: [{ href: "/pro/livreur", key: "deliveries" }],
-  dieteticien: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }],
-  dieteticienne_principale: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/devis", key: "quotes" }, { href: "/pro/temoignages", key: "testimonials" }],
+  boutique: [{ href: "/pro/boutique", key: "orders" }, { href: "/pro/boutique/rendez-vous", key: "agenda" }, { href: "/pro/boutique/stock", key: "stock" }, GUIDE],
+  livreur: [{ href: "/pro/livreur", key: "deliveries" }, GUIDE],
+  dieteticien: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }, GUIDE],
+  dieteticienne_principale: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/devis", key: "quotes" }, { href: "/pro/temoignages", key: "testimonials" }, GUIDE],
   gerant: [
     { href: "/pro/boutique", key: "orders" }, { href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/boutique/rendez-vous", key: "rdvPayments" }, { href: "/pro/gerant/produits", key: "products" }, { href: "/pro/boutique/stock", key: "stock" }, { href: "/pro/gerant/espaces", key: "spaces" }, { href: "/pro/gerant/equipe", key: "team" },
     { href: "/pro/gerant/lieux", key: "places" }, { href: "/pro/gerant/zones", key: "zones" }, { href: "/pro/gerant/reglages", key: "settings" }, { href: "/pro/devis", key: "quotes" }, { href: "/pro/temoignages", key: "testimonials" },
-    { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/livreur", key: "livreurView" }, { href: "/compte", key: "clientView" },
+    { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/livreur", key: "livreurView" }, { href: "/compte", key: "clientView" }, GUIDE,
   ],
 };
 
