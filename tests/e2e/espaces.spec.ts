@@ -42,3 +42,19 @@ test("le gérant renomme un espace et range un produit dedans", async ({ page })
   await sql`update categories set name_fr = 'Biomouaf Fitness' where slug = 'fitness'`;
   await sql`update products set category_id = (select id from categories where slug = 'minceur') where id = '00000000-0000-0000-0000-0000000000f3'`;
 });
+
+test("accueil : « Bonjour <prénom> et bienvenue » pour la personne connectée, message général sinon", async ({ page }) => {
+  const { login } = await import("./helpers");
+  const { sql } = await import("./db");
+  await page.goto("/");
+  await expect(page.getByTestId("hello-kicker")).toHaveText("🌿 Bonjour et bienvenue");
+  const [{ old }] = await sql`select full_name as old from profiles where id = '00000000-0000-0000-0000-0000000000a5'`;
+  await sql`update profiles set full_name = 'Aïcha Mbarga' where id = '00000000-0000-0000-0000-0000000000a5'`;
+  try {
+    await login(page, "690000005");
+    await page.goto("/");
+    await expect(page.getByTestId("hello-kicker")).toHaveText("🌿 Bonjour Aïcha et bienvenue");
+  } finally {
+    await sql`update profiles set full_name = ${old} where id = '00000000-0000-0000-0000-0000000000a5'`;
+  }
+});

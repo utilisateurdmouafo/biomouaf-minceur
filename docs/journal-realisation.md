@@ -316,3 +316,7 @@ Rulings :
 - Mesuré en local (wrangler dev → Render réel) : accueil 2,3 s → 0,006 s à la 2e visite ; JS 0,16 s → 0,004 s.
 - Ruling : un changement de prix ou de stock peut mettre jusqu'à ~1 min (et une visite) à apparaître sur les pages publiques. Le paiement et la commande relisent toujours la base. Coût si gênant : baisser FRESH_SECONDS.
 - 16/12 Ruling (Dario, carte) : connexion par code WhatsApp SANS vérification Meta — Meta refuse les modèles « Authentification » aux entreprises non vérifiées. Le code demandé est gardé 10 min (`whatsapp_login_codes`, migration 0031) ; la cliente touche « Ouvrir WhatsApp et envoyer « Code » », le webhook `/api/whatsapp/webhook` lui répond avec le code (message libre, gratuit, fenêtre de 24 h). `WHATSAPP_CODE_MODE=modele` repasse au modèle `code_connexion` une fois l'entreprise vérifiée.
+
+## 16/12 nuit : connexion Google et accueil personnalisé
+- Faux message « La connexion avec Google n'a pas abouti » (présent depuis le début, d'après Dario) : le retour de Google arrive parfois deux fois ; le 2e échange de code échoue alors que la session est déjà ouverte. Le callback regarde maintenant si la personne est connectée avant de conclure à l'échec, et /connexion renvoie une personne déjà connectée vers son espace (ou `next`) sans message.
+- Accueil : « 🌿 Bonjour <prénom> et bienvenue » pour la personne connectée (premier mot du nom). Les visiteurs connectés ne passent pas par la copie Cloudflare, donc pas de prénom servi à quelqu'un d'autre.

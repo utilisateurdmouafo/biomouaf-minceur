@@ -18,8 +18,11 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error && data.user) {
-      const { data: profile } = await supabase.from("profiles").select("role, full_name").eq("id", data.user.id).single();
+    // Le retour de Google arrive parfois deux fois (navigateur, appli installée) : le 2e échange échoue
+    // alors que la session est déjà ouverte. Si la personne est connectée, c'est une réussite.
+    const userId = !error && data.user ? data.user.id : (await supabase.auth.getClaims()).data?.claims?.sub;
+    if (userId) {
+      const { data: profile } = await supabase.from("profiles").select("role, full_name").eq("id", userId).single();
       let target = safe ?? (profile ? homeForRole(profile.role as Role) : "/");
       // Compte Google sans nom : on le demande une fois
       if (profile && !profile.full_name?.trim()) target = `/bienvenue?next=${encodeURIComponent(target)}`;

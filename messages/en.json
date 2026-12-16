@@ -57,6 +57,7 @@
     "filters": "Filters",
     "emptyFilter": "No products here yet.",
     "helloKicker": "🌿 Hello and welcome",
+    "helloKickerName": "🌿 Hello {name}, welcome",
     "helloTitle": "The <em>well-being</em> solution for women"
   },
   "login": {
