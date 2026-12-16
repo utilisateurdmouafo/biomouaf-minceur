@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoHorizontalOverflow, login } from "./helpers";
+import { expectNoHorizontalOverflow, login, pickCalendarDay } from "./helpers";
 import { sql } from "./db";
 
 const BOUTIQUE = "00000000-0000-0000-0000-0000000000b1";
@@ -9,12 +9,11 @@ test("un créneau réservé n'apparaît plus comme libre pour un second client",
   await sql`delete from appointments where boutique_id = ${BOUTIQUE}`;
   await login(page, "690000009");
   await page.goto("/rendez-vous");
+  await page.getByLabel("Boutique Yaoundé (Odza)").check();
   await expect(page.getByTestId("slot").first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  const day = page.getByTestId("day").nth(4);
-  const dayValue = await day.getAttribute("data-day");
-  await day.click();
+  await pickCalendarDay(page, 5);
   const free = page.locator('[data-testid="slot"][data-taken="false"]');
   await expect(free).toHaveCount(6);
   await free.first().click();
@@ -27,7 +26,8 @@ test("un créneau réservé n'apparaît plus comme libre pour un second client",
   await page.context().clearCookies();
   await login(page, "690000008");
   await page.goto("/rendez-vous");
-  await page.locator(`[data-testid="day"][data-day="${dayValue}"]`).click();
+  await page.getByLabel("Boutique Yaoundé (Odza)").check();
+  await pickCalendarDay(page, 5);
   await expect(page.locator('[data-testid="slot"][data-taken="true"]')).toHaveCount(1);
   await expect(page.locator('[data-testid="slot"][data-taken="true"]').first()).toBeDisabled();
   await expect(page.locator('[data-testid="slot"][data-taken="false"]')).toHaveCount(5);
@@ -37,9 +37,10 @@ test("rendez-vous en visio : paiement Mobile Money obligatoire, puis validé par
   await sql`delete from appointments where boutique_id = ${BOUTIQUE}`;
   await login(page, "690000007");
   await page.goto("/rendez-vous");
+  await page.getByLabel("Boutique Yaoundé (Odza)").check();
   await page.getByLabel("Suivi").check();
   await page.getByLabel("En visio").check();
-  await page.getByTestId("day").nth(2).click();
+  await pickCalendarDay(page, 3);
   await page.locator('[data-testid="slot"][data-taken="false"]').nth(1).click();
   await page.getByLabel("Google Meet").check();
   await expect(page.getByText("se paie avant l'appel")).toBeVisible();

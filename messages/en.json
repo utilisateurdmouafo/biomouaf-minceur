@@ -347,7 +347,16 @@
       "refuse": "Payment rejected"
     },
     "join": "Join the call",
-    "linkSoon": "The link or call will be sent to you before the appointment."
+    "linkSoon": "The link or call will be sent to you before the appointment.",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "free": "Available",
+    "full": "Full",
+    "closed": "Closed",
+    "freeCount": "{n, plural, one {# free slot} other {# free slots}}",
+    "chooseDay": "Pick a green day",
+    "slotsOf": "Slots on {date}",
+    "calendar": "Appointment calendar"
   },
   "account": {
     "hello": "Hello {name}",
@@ -558,7 +567,11 @@
     "announcementEn": "Announcement bar (English)",
     "featured": "Home banner product",
     "featuredAuto": "Automatic: the biggest deal",
-    "showExamples": "Show example testimonials on the site"
+    "showExamples": "Show examples on the site (testimonials, booked slots)",
+    "consultDays": "Consultation days",
+    "consultStart": "Start",
+    "consultEnd": "End",
+    "consultHint": "When the dietitian has not entered hours for a day, these hours give the offered slots."
   },
   "legal": {
     "privacyLink": "Privacy",

@@ -61,3 +61,14 @@ export async function expectSignedIn(page: Page) {
   await expect(menu.getByTestId("menu-login")).toHaveCount(0);
   await menu.getByTestId("menu-close").click();
 }
+
+/** Choisit le jour J+offset (heure de Douala) dans le calendrier du mois, en passant au mois suivant si besoin. */
+export async function pickCalendarDay(page: Page, offset: number): Promise<string> {
+  const d = new Date(Date.now() + 3600_000 + offset * 86400_000).toISOString().slice(0, 10);
+  const cell = page.locator(`[data-testid="cal-day"][data-day="${d}"]`);
+  await expect(page.getByTestId("calendar")).toBeVisible();
+  if (!(await cell.count())) await page.getByTestId("next-month").click();
+  await expect(cell).toBeEnabled();
+  await cell.click();
+  return d;
+}

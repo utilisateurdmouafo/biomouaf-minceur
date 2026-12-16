@@ -18,7 +18,7 @@ async function clientWhoBought() {
 
 test.afterEach(async () => {
   await sql`delete from testimonials where product_id = (select id from products where slug = ${PRODUCT}) or is_example`;
-  await sql`update settings set show_example_testimonials = true`;
+  await sql`update settings set show_example_testimonials = false`;
   await sql`delete from orders where total_fcfa = 12500 and status = 'retiree' and client_id = (select id from profiles where phone = '+237690000006')`;
 });
 
@@ -113,6 +113,7 @@ test("refuser puis supprimer : le témoignage et ses photos disparaissent", asyn
 });
 
 test("exemples de démonstration : ajoutés en un clic, marqués « Exemple », masqués par l'interrupteur, retirés en un clic", async ({ page, browser }) => {
+  await sql`update settings set show_example_testimonials = true`;
   await login(page, "690000005");
   await page.goto("/pro/temoignages");
   await page.getByTestId("add-examples").click();

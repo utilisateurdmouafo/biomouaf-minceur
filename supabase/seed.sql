@@ -64,3 +64,6 @@ from generate_series(1, 14) d;
 
 -- Produits de démonstration rangés dans l'espace Minceur
 update products set category_id = (select id from categories where slug = 'minceur') where id::text like '00000000-0000-0000-0000-0000000000f%';
+
+-- Tests locaux : pas d'exemples (témoignages, créneaux pris) sauf quand un test les active
+update settings set show_example_testimonials = false;

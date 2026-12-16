@@ -84,3 +84,14 @@ export async function deleteAvailability(id: string) {
   revalidatePath("/", "layout");
   return error ? { ok: false as const, message: error.message } : { ok: true as const };
 }
+
+export type MonthDay = { day: string; free: number; total: number };
+
+/** Calendrier du mois : créneaux libres et total pour chaque jour. */
+export async function getMonthSlots(boutiqueId: string, month: string): Promise<MonthDay[]> {
+  const input = z.object({ b: z.guid(), m: z.iso.date() }).parse({ b: boutiqueId, m: month });
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_month_slots", { p_boutique: input.b, p_month: input.m });
+  if (error) throw error;
+  return (data as { day: string; free: number; total: number }[]).map((d) => ({ day: d.day, free: d.free, total: d.total }));
+}

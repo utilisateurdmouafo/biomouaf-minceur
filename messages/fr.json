@@ -347,7 +347,16 @@
       "refuse": "Paiement refusé"
     },
     "join": "Rejoindre l'appel",
-    "linkSoon": "Le lien ou l'appel vous sera envoyé avant le rendez-vous."
+    "linkSoon": "Le lien ou l'appel vous sera envoyé avant le rendez-vous.",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "free": "Libre",
+    "full": "Complet",
+    "closed": "Fermé",
+    "freeCount": "{n, plural, one {# créneau libre} other {# créneaux libres}}",
+    "chooseDay": "Choisissez un jour en vert",
+    "slotsOf": "Créneaux du {date}",
+    "calendar": "Calendrier des rendez-vous"
   },
   "account": {
     "hello": "Bonjour {name}",
@@ -558,7 +567,11 @@
     "announcementEn": "Bandeau d'annonce (anglais)",
     "featured": "Produit de la bannière d'accueil",
     "featuredAuto": "Automatique : la plus grosse promo",
-    "showExamples": "Afficher les témoignages d'exemple sur le site"
+    "showExamples": "Afficher les exemples sur le site (témoignages, créneaux déjà pris)",
+    "consultDays": "Jours de consultation",
+    "consultStart": "Début",
+    "consultEnd": "Fin",
+    "consultHint": "Sans plage saisie par la diététicienne ce jour-là, ces horaires donnent les créneaux proposés."
   },
   "legal": {
     "privacyLink": "Confidentialité",

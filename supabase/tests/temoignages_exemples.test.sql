@@ -3,6 +3,7 @@ select plan(6);
 insert into products (id, slug, name_fr, name_en, price_fcfa) values ('00000000-0000-0000-0000-0000000093f1', 'ex-the', 'Thé exemple', 'Example tea', 1000);
 insert into auth.users (id, phone) values ('00000000-0000-0000-0000-0000000093c1', '237698009301'), ('00000000-0000-0000-0000-0000000093c2', '237698009302');
 update profiles set role = 'gerant' where id = '00000000-0000-0000-0000-0000000093c1';
+update settings set show_example_testimonials = true;
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000093c2","role":"authenticated"}';

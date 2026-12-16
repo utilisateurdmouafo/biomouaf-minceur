@@ -215,7 +215,12 @@ export async function saveShowcase(_: FormState, form: FormData): Promise<FormSt
 
 export async function saveSettings(_: FormState, form: FormData): Promise<FormState> {
   await assertGerant();
-  const i = z.object({ price_bilan_fcfa: int(0), price_suivi_fcfa: int(0), slot_minutes: z.coerce.number().int().min(10).max(180) }).safeParse(Object.fromEntries(form));
+  const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+  const i = z.object({
+    price_bilan_fcfa: int(0), price_suivi_fcfa: int(0), slot_minutes: z.coerce.number().int().min(10).max(180),
+    consult_days: z.array(z.coerce.number().int().min(1).max(7)).max(7),
+    consult_start: hhmm, consult_end: hhmm,
+  }).refine((v) => v.consult_start < v.consult_end).safeParse({ ...Object.fromEntries(form), consult_days: form.getAll("consult_days") });
   if (!i.success) return { ok: false, message: "invalid" };
   const supabase = await createClient();
   const { error } = await supabase.from("settings").update(i.data).eq("id", true);

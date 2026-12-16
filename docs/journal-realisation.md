@@ -218,3 +218,15 @@ Task 11: complete
 ## Témoignages d'exemple (16/12, site en construction)
 - Migration 0024 : testimonials.is_example (jamais validable), settings.show_example_testimonials (activé pour l'instant). Exemples visibles par tous quand l'interrupteur est activé, chaque carte marquée « Exemple – démonstration ».
 - Ruling: Dario demandait un avant/après fabriqué à partir d'une photo de femme — refusé (faux résultat de perte de poids) ; exemples avec illustrations neutres « photo avant / photo après », sans chiffre de poids, jamais comptés dans « N témoignages ».
+
+## 16/12 — Rendez-vous réparés + calendrier du mois
+
+Cause : en ligne, aucun compte diététicien(ne) n'existe encore, donc `booking_boutiques()` ne proposait aucune boutique et la réservation était impossible.
+
+- Migration 0025 : qui reçoit les rendez-vous = diététicien(ne) de la boutique, sinon diététicienne principale, sinon gérant ; horaires de consultation de la semaine (Réglages : jours, début, fin) utilisés quand aucune plage n'est saisie ce jour-là ; `get_month_slots` pour le calendrier ; créneaux pris d'EXEMPLE (≈35 %, 1 jour sur 6 complet) coupés par l'interrupteur d'exemples.
+- `MonthCalendar` : mois entier, navigation (3 mois), jours libres / complets / fermés, créneaux du jour choisi.
+- Tests : pgTAP calendrier (7), e2e calendrier en mobile 360 et ordinateur 1280 (jour complet d'exemple, réservation de bout en bout, réglage des horaires).
+
+Rulings :
+- Repli sur la diététicienne principale puis le gérant — sinon aucun rendez-vous possible tant que les comptes ne sont pas créés — coût si faux : les rendez-vous arrivent chez le gérant, qui peut les réassigner.
+- Un seul interrupteur « exemples » pour témoignages et créneaux pris — plus simple pour Dario — coût si faux : on sépare plus tard en deux cases.

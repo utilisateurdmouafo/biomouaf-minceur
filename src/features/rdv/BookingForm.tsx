@@ -7,6 +7,7 @@ import { localDay } from "@/lib/dates";
 import { formatFcfa } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 import { bookAppointment, getFreeSlots, type Slot } from "./actions";
+import { MonthCalendar } from "./MonthCalendar";
 
 type Boutique = { id: string; name: string; orange: string | null; mtn: string | null };
 
@@ -15,11 +16,11 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
   const tc = useTranslations("cart");
   const format = useFormatter();
   const router = useRouter();
-  const days = useMemo(() => Array.from({ length: 14 }, (_, i) => localDay(i + 1)), []);
+  const today = useMemo(() => localDay(0), []);
   const [boutiqueId, setBoutiqueId] = useState(boutiques[0]?.id ?? "");
   const [type, setType] = useState<"bilan" | "suivi">("bilan");
   const [mode, setMode] = useState<"boutique" | "visio">("boutique");
-  const [day, setDay] = useState(days[0]);
+  const [day, setDay] = useState<string | null>(null);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [slot, setSlot] = useState<string | null>(null);
   const [channel, setChannel] = useState<"whatsapp" | "meet">("whatsapp");
@@ -33,7 +34,7 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
     let cancelled = false;
     setSlots(null);
     setSlot(null);
-    if (boutiqueId) getFreeSlots(boutiqueId, day).then((s) => !cancelled && setSlots(s));
+    if (boutiqueId && day) getFreeSlots(boutiqueId, day).then((s) => !cancelled && setSlots(s));
     return () => { cancelled = true; };
   }, [boutiqueId, day]);
 
@@ -56,7 +57,7 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
     if (res.ok) return router.push(`/compte?rdv=${res.id}`);
     if (res.error === "taken") {
       setSlot(null);
-      getFreeSlots(boutiqueId, day).then(setSlots);
+      if (day) getFreeSlots(boutiqueId, day).then(setSlots);
     }
     setError(t(`errors.${res.error === "login" ? "unknown" : res.error}`));
   }
@@ -93,20 +94,16 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
 
       <fieldset>
         <legend className="mb-1 text-sm font-semibold">{t("day")}</legend>
-        <div className="-mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1" data-scroll-x>
-          {days.map((d) => (
-            <button key={d} type="button" data-testid="day" data-day={d} onClick={() => setDay(d)}
-              className={`btn min-h-12 shrink-0 flex-col gap-0 px-3 text-xs leading-tight ${d === day ? "bg-primary text-white" : "bg-white ring-1 ring-black/10"}`}>
-              <span>{format.dateTime(new Date(`${d}T12:00:00Z`), { weekday: "short" })}</span>
-              <span className="font-bold">{format.dateTime(new Date(`${d}T12:00:00Z`), { day: "numeric", month: "short" })}</span>
-            </button>
-          ))}
-        </div>
+        {boutiqueId && <MonthCalendar boutiqueId={boutiqueId} today={today} selected={day} onSelect={setDay} />}
       </fieldset>
 
       <fieldset>
-        <legend className="mb-1 text-sm font-semibold">{t("slots")}</legend>
-        {slots === null ? (
+        <legend className="mb-1 text-sm font-semibold">
+          {day ? t("slotsOf", { date: format.dateTime(new Date(`${day}T12:00:00Z`), { weekday: "long", day: "numeric", month: "long" }) }) : t("slots")}
+        </legend>
+        {!day ? (
+          <p className="text-sm text-ink/70">{t("chooseDay")}</p>
+        ) : slots === null ? (
           <p className="text-sm text-ink/70">…</p>
         ) : slots.length === 0 ? (
           <p className="text-sm text-ink/70">{t("noSlots")}</p>
