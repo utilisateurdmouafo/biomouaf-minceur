@@ -6,11 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { CartLink } from "./CartLink";
+import { logout } from "@/features/auth/actions";
 import { SpaceIcon } from "./SpaceIcon";
 
 type Labels = Record<
   | "home" | "shop" | "promos" | "appointment" | "quote" | "account" | "login" | "cart" | "pro" | "menu" | "closeMenu"
-  | "myOrders" | "language" | "whatsapp" | "call" | "contact" | "mainNav" | "bookAppointment" | "requestQuote" | "spaces" | "bell",
+  | "myOrders" | "language" | "whatsapp" | "call" | "contact" | "mainNav" | "bookAppointment" | "requestQuote" | "spaces" | "bell" | "logout",
   string
 >;
 
@@ -188,6 +189,8 @@ function SiteMenu(p: Props & { open: boolean; onClose: () => void; returnFocus: 
         data-open={open || undefined}
         className={`drawer-panel ${open ? "visible" : "invisible"}`}
         style={{ transform: open ? `translateX(${drag}px)` : "translateX(100%)", transition: drag ? "none" : undefined }}
+        // Un lien touché ferme le menu tout de suite, sans attendre que la page suivante soit prête
+        onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a[href]")) onClose(); }}
         onTouchStart={(e) => { start.current = e.touches[0].clientX; }}
         onTouchMove={(e) => { if (start.current !== null) setDrag(Math.max(0, e.touches[0].clientX - start.current)); }}
         onTouchEnd={() => { if (drag > 70) onClose(); setDrag(0); start.current = null; }}
@@ -201,7 +204,7 @@ function SiteMenu(p: Props & { open: boolean; onClose: () => void; returnFocus: 
 
         <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-3 pb-4">
           <div className="grid gap-2 px-1">
-            <Link href="/rendez-vous" className="btn-primary w-full">{t.bookAppointment}</Link>
+            <Link href="/rendez-vous" prefetch className="btn-primary w-full">{t.bookAppointment}</Link>
             <Link href="/devis" className="btn-outline w-full">{t.requestQuote}</Link>
           </div>
 
@@ -223,11 +226,16 @@ function SiteMenu(p: Props & { open: boolean; onClose: () => void; returnFocus: 
             {!p.loggedIn && <Link href="/connexion" className={row} data-testid="menu-login"><UserIcon />{t.login}</Link>}
             {p.loggedIn && !p.proHref && (
               <>
-                <Link href="/compte" className={row} data-testid="menu-account"><UserIcon />{t.account}</Link>
+                <Link href="/compte" prefetch className={row} data-testid="menu-account"><UserIcon />{t.account}</Link>
                 <Link href={{ pathname: "/compte", hash: "commandes" }} className={row}><BagIcon />{t.myOrders}</Link>
               </>
             )}
-            {p.proHref && <Link href={p.proHref} className={row} data-testid="menu-pro"><BriefcaseIcon />{t.pro}</Link>}
+            {p.proHref && <Link href={p.proHref} prefetch className={row} data-testid="menu-pro"><BriefcaseIcon />{t.pro}</Link>}
+            {p.loggedIn && (
+              <form action={logout}>
+                <button type="submit" className={`${row} w-full text-left text-red-700`} data-testid="menu-logout"><LogoutIcon />{t.logout}</button>
+              </form>
+            )}
           </div>
         </div>
 
@@ -274,4 +282,5 @@ const icon = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke
 const wrap = "inline-flex size-8 items-center justify-center rounded-full bg-black/5 text-ink/70";
 function UserIcon() { return <span className={wrap}><svg {...icon}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg></span>; }
 function BagIcon() { return <span className={wrap}><svg {...icon}><path d="M6 7h12l-1 13H7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg></span>; }
+function LogoutIcon() { return <span className={wrap}><svg {...icon}><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 17l-5-5 5-5" /><path d="M5 12h11" /></svg></span>; }
 function BriefcaseIcon() { return <span className={wrap}><svg {...icon}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg></span>; }

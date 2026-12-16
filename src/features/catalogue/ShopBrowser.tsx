@@ -14,6 +14,10 @@ export function ShopBrowser({ spaces, products, initialFilter, initialSort, head
   const [filter, setFilter] = useState(initialFilter);
   const [sort, setSort] = useState<Sort>(initialSort);
 
+  // Lien du menu vers la même page avec un autre filtre (?filtre=sante) : on suit l'adresse
+  useEffect(() => { setFilter(initialFilter); }, [initialFilter]);
+  useEffect(() => { setSort(initialSort); }, [initialSort]);
+
   useEffect(() => {
     const onPop = () => {
       const q = new URLSearchParams(location.search);

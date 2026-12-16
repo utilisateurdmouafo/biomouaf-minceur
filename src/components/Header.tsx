@@ -33,7 +33,7 @@ export async function Header() {
       spaces={spaces.map((s) => ({ slug: s.slug, name: s.name }))}
       labels={{
         home: t("home"), shop: t("shop"), promos: t("promos"), appointment: t("appointment"), quote: t("quote"),
-        account: t("account"), login: t("login"), cart: t("cart"), pro: t("pro"), menu: t("menu"), closeMenu: t("closeMenu"),
+        account: t("account"), login: t("login"), cart: t("cart"), pro: t("pro"), menu: t("menu"), closeMenu: t("closeMenu"), logout: t("logout"),
         myOrders: t("myOrders"), language: t("language"), whatsapp: t("whatsapp"), call: t("call"), contact: t("contact"),
         mainNav: t("mainNav"), bookAppointment: (await getTranslations("home"))("bookAppointment"),
         requestQuote: (await getTranslations("home"))("requestQuote"), spaces: (await getTranslations("home"))("spaces"),

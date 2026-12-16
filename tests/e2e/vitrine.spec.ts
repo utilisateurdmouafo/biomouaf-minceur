@@ -121,3 +121,28 @@ test("le gérant change le bandeau et le produit de la bannière dans Réglages"
   await expect(page.getByTestId("banner")).toContainText("Produit démo 3");
   await expect(page.getByTestId("banner-kicker")).toHaveText(/à la une/i);
 });
+
+test("menu : un espace choisi depuis la boutique filtre bien la grille, le menu se ferme tout de suite", async ({ page }) => {
+  await page.goto("/boutique");
+  const all = await page.getByTestId("product-card").count();
+  const menu = await openMenu(page);
+  await menu.getByTestId("menu-promos").click();
+  await expect(page.getByTestId("site-menu")).not.toHaveAttribute("data-open", "true");
+  await expect(page).toHaveURL(/filtre=promos/);
+  await expect.poll(() => page.getByTestId("product-card").count()).toBeLessThan(all);
+  const promos = await page.getByTestId("product-card").count();
+  const menu2 = await openMenu(page);
+  await menu2.getByTestId("menu-space").first().click();
+  await expect(page).not.toHaveURL(/filtre=promos/);
+  await expect.poll(() => page.getByTestId("product-card").count()).not.toBe(promos);
+});
+
+test("menu : « Se déconnecter » pour un compte connecté", async ({ page }) => {
+  await login(page, "690000006");
+  const menu = await openMenu(page);
+  await menu.getByTestId("menu-logout").click();
+  await expect(page).toHaveURL(/\/$/);
+  const menu2 = await openMenu(page);
+  await expect(menu2.getByTestId("menu-login")).toBeVisible();
+  await expect(menu2.getByTestId("menu-logout")).toHaveCount(0);
+});
