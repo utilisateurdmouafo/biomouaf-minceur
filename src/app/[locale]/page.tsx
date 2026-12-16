@@ -6,6 +6,8 @@ import { getFeatured, getProducts, getSpaces } from "@/features/catalogue/querie
 import { ShopBrowser } from "@/features/catalogue/ShopBrowser";
 import { readFilter, readSort } from "@/features/catalogue/shop-filter";
 import { formatFcfa } from "@/lib/money";
+import { getPublicTestimonials } from "@/features/temoignages/queries";
+import { TestimonialCard } from "@/features/temoignages/TestimonialCard";
 
 export default async function HomePage({ params, searchParams }: {
   params: Promise<{ locale: Locale }>; searchParams: Promise<{ filtre?: string; tri?: string }>;
@@ -14,7 +16,8 @@ export default async function HomePage({ params, searchParams }: {
   const q = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("home");
-  const [products, spaces] = await Promise.all([getProducts(locale), getSpaces(locale)]);
+  const tt = await getTranslations("testimonials");
+  const [products, spaces, testimonials] = await Promise.all([getProducts(locale), getSpaces(locale), getPublicTestimonials(locale, 3)]);
   const featured = await getFeatured(locale, products);
   const trust = [
     { text: t("trustDelivery"), icon: <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01" /> },
@@ -86,6 +89,18 @@ export default async function HomePage({ params, searchParams }: {
                 </Link>
               </li>
             ))}
+          </ul>
+        </section>
+      )}
+
+      {testimonials.length > 0 && (
+        <section className="space-y-2" data-testid="home-testimonials">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-serif text-xl font-semibold text-primary">{tt("homeTitle")}</h2>
+            <Link href="/temoignages" className="shrink-0 text-sm font-semibold text-primary underline" data-testid="home-testimonials-all">{tt("homeAll")}</Link>
+          </div>
+          <ul data-scroll-x className="-mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+            {testimonials.map((x) => <TestimonialCard key={x.id} x={x} showProduct className="w-72 shrink-0 snap-start sm:w-auto" />)}
           </ul>
         </section>
       )}

@@ -272,3 +272,9 @@ Rulings :
 - Page /pro/guide + onglet « Guide » pour chaque rôle : sujets pas à pas, un exemple chiffré par sujet, bouton « Y aller » vers la bonne page. Textes dans messages (guide.*).
 - Ruling: sujets filtrés par rôle (le livreur ne voit que la livraison) — moins de bruit pour l'équipe — si faux, tout montrer au gérant seulement.
 - Tests : guide.spec.ts en 360 et 1280.
+
+## 16/12 — Page publique « Leurs résultats »
+- /temoignages : tous les témoignages validés (exemples si l'interrupteur est allumé), vrais d'abord, lien vers chaque produit. Onglet « Résultats » sur ordi, ligne ★ dans le menu mobile, 3 derniers sur l'accueil (défilement horizontal en mobile).
+- Carte partagée TestimonialCard (fiche produit, page, accueil).
+- Ruling: l'aperçu de l'accueil est placé entre les espaces et la grille de produits — visible sans trop repousser les produits — si faux, le descendre sous la grille.
+- Tests : resultats.spec.ts en 360 et 1280.

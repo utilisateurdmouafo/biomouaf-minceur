@@ -24,7 +24,8 @@
     "whatsapp": "Shop WhatsApp",
     "call": "Call the shop",
     "contact": "Contact us",
-    "mainNav": "Main navigation"
+    "mainNav": "Main navigation",
+    "results": "Results"
   },
   "home": {
     "bookAppointment": "Book an appointment",
@@ -720,7 +721,15 @@
     "staffConsent": "The client agreed to publish her photos and testimonial.",
     "addReceived": "Add a testimonial you received",
     "addReceivedHint": "A client sent you her photos (WhatsApp, in shop) and agrees to publish them: add it here, it is published right away.",
-    "noEligible": "No slimming or tea product yet."
+    "noEligible": "No slimming or tea product yet.",
+    "pageTitle": "Their results",
+    "pageIntro": "Testimonials from our customers, reviewed by our team before publication. Slide each photo to compare before and after.",
+    "pageEmpty": "The first testimonials are coming soon.",
+    "pageShop": "See the products",
+    "pageShareTitle": "Share your experience too",
+    "pageShareHint": "After your purchase, open the product page and tap \"Share my testimonial\". You choose whether your face is blurred.",
+    "homeTitle": "Their results",
+    "homeAll": "See all testimonials"
   },
   "examples": {
     "ribbon": "Example – demo",

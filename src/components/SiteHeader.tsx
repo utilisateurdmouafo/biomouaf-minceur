@@ -10,7 +10,7 @@ import { logout } from "@/features/auth/actions";
 import { SpaceIcon } from "./SpaceIcon";
 
 type Labels = Record<
-  | "home" | "shop" | "promos" | "appointment" | "quote" | "account" | "login" | "cart" | "pro" | "menu" | "closeMenu"
+  | "home" | "shop" | "promos" | "appointment" | "quote" | "results" | "account" | "login" | "cart" | "pro" | "menu" | "closeMenu"
   | "myOrders" | "language" | "whatsapp" | "call" | "contact" | "mainNav" | "bookAppointment" | "requestQuote" | "spaces" | "bell" | "logout",
   string
 >;
@@ -46,6 +46,7 @@ export function SiteHeader(p: Props) {
     { href: PROMOS, label: t.promos, active: pathname === "/boutique" && filtre === "promos", count: p.promoCount },
     { href: "/rendez-vous", label: t.appointment, active: pathname.startsWith("/rendez-vous") },
     { href: "/devis", label: t.quote, active: pathname.startsWith("/devis") },
+    { href: "/temoignages", label: t.results, active: pathname.startsWith("/temoignages") },
   ];
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -220,6 +221,10 @@ function SiteMenu(p: Props & { open: boolean; onClose: () => void; returnFocus: 
                 <span className="min-w-0 flex-1 truncate">{s.name}</span>
               </Link>
             ))}
+            <Link href="/temoignages" className={row} data-testid="menu-results">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-gold/30 text-gold-ink" aria-hidden>★</span>
+              <span className="flex-1">{t.results}</span>
+            </Link>
           </nav>
 
           <div className="space-y-0.5 border-t border-black/5 pt-3">

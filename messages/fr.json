@@ -24,7 +24,8 @@
     "whatsapp": "WhatsApp de la boutique",
     "call": "Appeler la boutique",
     "contact": "Nous joindre",
-    "mainNav": "Navigation principale"
+    "mainNav": "Navigation principale",
+    "results": "Résultats"
   },
   "home": {
     "bookAppointment": "Prendre rendez-vous",
@@ -720,7 +721,15 @@
     "staffConsent": "La cliente m'a donné son accord pour publier ses photos et son témoignage.",
     "addReceived": "Ajouter un témoignage reçu",
     "addReceivedHint": "Une cliente vous a envoyé ses photos (WhatsApp, en boutique) et accepte qu'elles soient publiées : ajoutez-le ici, il est publié tout de suite.",
-    "noEligible": "Aucun produit minceur ou thé pour l'instant."
+    "noEligible": "Aucun produit minceur ou thé pour l'instant.",
+    "pageTitle": "Leurs résultats",
+    "pageIntro": "Les témoignages de nos clientes, relus par notre équipe avant publication. Glissez sur chaque photo pour comparer avant et après.",
+    "pageEmpty": "Les premiers témoignages arrivent bientôt.",
+    "pageShop": "Voir les produits",
+    "pageShareTitle": "Vous aussi, partagez votre expérience",
+    "pageShareHint": "Après votre achat, ouvrez la fiche du produit et touchez « Partager mon témoignage ». Vous choisissez si votre visage est flouté.",
+    "homeTitle": "Leurs résultats",
+    "homeAll": "Voir tous les témoignages"
   },
   "examples": {
     "ribbon": "Exemple – démonstration",
