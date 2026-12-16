@@ -76,7 +76,8 @@
     "googleRedirect": "Opening Google…",
     "googleIntro": "One click with your Google account, no password.",
     "googleError": "Google sign-in did not complete. Please try again.",
-    "orPhone": "or with your WhatsApp number"
+    "orPhone": "or with your WhatsApp number",
+    "phoneSoon": "Sign-in with your WhatsApp number is coming very soon. Meanwhile, tap “Continue with Google” above: it's instant."
   },
   "footer": {
     "contact": "Contact",

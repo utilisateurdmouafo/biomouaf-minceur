@@ -259,3 +259,7 @@ Tests : pgTAP gestion (5), e2e gestion.spec.ts mobile + ordinateur, suite compl�
 Rulings :
 - loading.tsx retirés : avec eux, l'écran ne se mettait pas toujours à jour après une action (6 tests rouges) — remplacés par la barre sous l'onglet — coût si faux : pas de squelette pendant le chargement.
 - NODE_OPTIONS max-old-space-size non retenu : pas de gain mesuré, risque de dépasser 512 Mo.
+
+## 16/12 — Champ numéro visible avant WhatsApp (demande de Dario)
+- Le champ « Numéro WhatsApp » est toujours affiché sur /connexion. Tant que NEXT_PUBLIC_PHONE_LOGIN ≠ 1 (Meta pas encore activé), le bouton affiche un message clair (« arrive très bientôt, utilisez Google ») au lieu d'une erreur ; aucun appel à Supabase.
+- Vérifié à 360 px et 1280 px avec un build NEXT_PUBLIC_PHONE_LOGIN=0. Ruling : pas de test e2e permanent (la suite tourne avec l'envoi actif) — coût si faux : régression non détectée automatiquement.

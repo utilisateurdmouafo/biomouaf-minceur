@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/browser";
 import { normalizePhone } from "@/lib/phone";
 import { completeLogin } from "./actions";
 
-export function LoginForm({ next }: { next: string | null }) {
+export function LoginForm({ next, ready = true }: { next: string | null; ready?: boolean }) {
   const t = useTranslations("login");
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [phone, setPhone] = useState("");
@@ -13,12 +13,15 @@ export function LoginForm({ next }: { next: string | null }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [soon, setSoon] = useState(false);
 
   async function sendCode(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     const normalized = normalizePhone(phone);
     if (!normalized) return setError(t("invalidPhone"));
+    // Envoi par WhatsApp pas encore activé : message clair, Google reste disponible
+    if (!ready) return setSoon(true);
     setBusy(true);
     const { error } = await createClient().auth.signInWithOtp({ phone: normalized });
     setBusy(false);
@@ -49,6 +52,7 @@ export function LoginForm({ next }: { next: string | null }) {
         </div>
       </label>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {soon && <p role="status" className="rounded-xl bg-gold/15 p-3 text-sm text-ink" data-testid="phone-soon">{t("phoneSoon")}</p>}
       <button className="btn-primary w-full" disabled={busy}>{busy ? t("sending") : t("sendCode")}</button>
     </form>
   ) : (

@@ -8,8 +8,8 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-/** Le formulaire par numéro reste disponible quand l'envoi de codes est branché (local, tests, plus tard WhatsApp). */
-const phoneLogin = process.env.NEXT_PUBLIC_PHONE_LOGIN === "1";
+/** Le champ numéro est toujours affiché ; l'envoi du code ne part que quand WhatsApp est branché (NEXT_PUBLIC_PHONE_LOGIN=1). */
+const phoneReady = process.env.NEXT_PUBLIC_PHONE_LOGIN === "1";
 
 export default async function LoginPage({
   params,
@@ -29,12 +29,8 @@ export default async function LoginPage({
       <p className="text-sm text-ink/80">{t("googleIntro")}</p>
       {erreur && <p role="alert" className="text-sm text-red-700">{t("googleError")}</p>}
       <GoogleButton next={safe} />
-      {phoneLogin && (
-        <>
-          <p className="pt-2 text-center text-xs text-ink/70">{t("orPhone")}</p>
-          <LoginForm next={safe} />
-        </>
-      )}
+      <p className="pt-2 text-center text-xs text-ink/70">{t("orPhone")}</p>
+      <LoginForm next={safe} ready={phoneReady} />
     </div>
   );
 }

@@ -76,7 +76,8 @@
     "googleRedirect": "Ouverture de Google…",
     "googleIntro": "Un clic avec votre compte Google, sans mot de passe.",
     "googleError": "La connexion avec Google n'a pas abouti. Réessayez.",
-    "orPhone": "ou avec votre numéro WhatsApp"
+    "orPhone": "ou avec votre numéro WhatsApp",
+    "phoneSoon": "La connexion par numéro WhatsApp arrive très bientôt. En attendant, touchez « Continuer avec Google » ci-dessus : c'est immédiat."
   },
   "footer": {
     "contact": "Contact",
