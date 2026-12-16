@@ -23,8 +23,8 @@ export const brand = {
     address: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant, Yaoundé · Bonamoussadi, à côté de l'hôtel St James, Douala",
     /** Une ligne par boutique (pied de page) */
     shops: [
-      "Yaoundé : Odza, entrée Koweït, en face de l'hôtel Le Flamboyant",
-      "Douala : Bonamoussadi, à côté de l'hôtel St James",
+      { city: "Yaoundé", label: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant", phone: "+237674132043" },
+      { city: "Douala", label: "Bonamoussadi, à côté de l'hôtel St James", phone: "+237673791234" },
     ],
     phone: "+237674132043",
     email: "biomouafm@gmail.com",

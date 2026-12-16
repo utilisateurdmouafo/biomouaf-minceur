@@ -300,3 +300,4 @@ Rulings :
 - 16/12 : Meta a refusé la vérification (« raison sociale absente du site »). Pied de page : « © BIOMOUAF SOLUTION · Entreprise individuelle · RCCM RC/YAO/2022/A/311 » sur toutes les pages (test legal.spec), puis nouvelle demande dans Meta.
 - 16/12 : style tecdaut étendu aux autres pages publiques : utilitaires `page-title` / `section-title` (titres serif 28 à 40 px), fiche produit (photo en carte arrondie, titre 26 à 36 px, bouton 50 px, description en carte, témoignages en carte). 112 tests OK.
 - 16/12 : « Produit d'essai Test » à 100 FCFA, stock 5 par boutique, en fin de liste (migration 0030), pour l'essai réel. À cacher au lancement.
+- 16/12 : pied de page rangé en 3 colonnes (marque, « Nos boutiques » avec une carte par boutique et son numéro : Odza 674 13 20 43, Douala 673 79 12 34, contact) + ligne légale. Test legal.spec.
