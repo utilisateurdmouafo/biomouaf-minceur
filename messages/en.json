@@ -55,7 +55,9 @@
     "trustDietitian": "Guided by a dietitian",
     "trustPayment": "Pay with Orange Money / MTN",
     "filters": "Filters",
-    "emptyFilter": "No products here yet."
+    "emptyFilter": "No products here yet.",
+    "helloKicker": "🌿 Hello and welcome",
+    "helloTitle": "The <em>well-being</em> solution for women"
   },
   "login": {
     "title": "Sign in",
@@ -104,7 +106,8 @@
     "added": "Added ✓",
     "backToShop": "← All products",
     "disclaimer": "Results vary from person to person and also depend on diet and physical activity.",
-    "addedToast": "Added to cart"
+    "addedToast": "Added to cart",
+    "addShort": "Add"
   },
   "cart": {
     "title": "My cart",

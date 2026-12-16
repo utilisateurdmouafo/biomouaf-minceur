@@ -289,3 +289,9 @@ Rulings :
 ## 16/12 — Fiche produit et numéros de paiement
 - Fiche produit : les témoignages du produit sont sous la description ; sans témoignage, un encart « Leurs résultats : pas encore de témoignage » + lien vers tous les témoignages (plus de vide).
 - Dario confirme : MTN Mobile Money +237 674 13 20 43 est le numéro définitif (plus provisoire). Orange Money définitif : +237 642 04 02 21.
+
+## 16/12 — Vitrine façon shop.tecdaut.be (site de Dario) + boutique de Douala
+- Dario : shop.tecdaut.be est son propre site, à reprendre fidèlement avec les couleurs Biomouaf. Repris : texte Inter, titres Fraunces, fond à halos, en-tête 64 px (nom de marque 22 px, onglets 15 px, bouton « Se connecter » avec icône), « Bonjour et bienvenue » + grand titre (30 à 46 px) avec « bien-être » en italique orange, bannière vedette arrondie 28 px en dégradé vert, grandes cartes de section, pastilles de filtre 15 px, cartes produit à photo pleine largeur, points du carrousel à gauche, nom en serif 17 px, prix en gras.
+- Ruling : le bouton « Ajouter au panier » reste sur la carte (vente directe, contrairement à tecdaut) mais devient « 🛒 Ajouter » (nom accessible complet) pour tenir sur une ligne à 360 px.
+- Ruling : les 3 cartes de confiance passent en lignes pleine largeur sur mobile (à 3 colonnes, « diététicienne » se coupait).
+- Boutique Douala (Bonamoussadi, à côté de l'hôtel St James) : migration 0028 (mêmes numéros que Odza, point de retrait, bandeau). Zones de livraison de Douala à fixer par Dario.

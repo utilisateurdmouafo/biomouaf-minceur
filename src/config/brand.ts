@@ -18,7 +18,12 @@ export const brand = {
     text: "#1f2a1a",
   },
   contact: {
-    address: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant, Yaoundé",
+    address: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant, Yaoundé · Bonamoussadi, à côté de l'hôtel St James, Douala",
+    /** Une ligne par boutique (pied de page) */
+    shops: [
+      "Yaoundé : Odza, entrée Koweït, en face de l'hôtel Le Flamboyant",
+      "Douala : Bonamoussadi, à côté de l'hôtel St James",
+    ],
     phone: "+237674132043",
     email: "biomouafm@gmail.com",
     facebook: "https://www.facebook.com/people/Biomouaf-Solution/61596337195611/",

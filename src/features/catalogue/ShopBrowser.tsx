@@ -67,13 +67,13 @@ export function ShopBrowser({ spaces, products, initialFilter, initialSort, head
   };
 
   return (
-    <section className="space-y-3 rounded-3xl bg-[#f3f6ee] p-3 ring-1 ring-primary/10 sm:p-5" data-testid="shop-section" data-filter={filter || "tous"}>
+    <section className="panel space-y-3.5" data-testid="shop-section" data-filter={filter || "tous"}>
       <div className="flex items-baseline justify-between gap-3">
-        <Title className="font-serif text-xl font-semibold text-primary sm:text-2xl">{t("products")}</Title>
-        <span className="shrink-0 text-sm text-ink/60" data-testid="shop-count">{t("articles", { count: shown.length })}</span>
+        <Title className="font-serif text-2xl font-medium tracking-[-0.015em] text-ink">{t("products")}</Title>
+        <span className="shrink-0 text-[15px] text-ink/55" data-testid="shop-count">{t("articles", { count: shown.length })}</span>
       </div>
 
-      <nav aria-label={t("filters")} data-scroll-x className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <nav aria-label={t("filters")} data-scroll-x className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {pills.map((p) => {
           const active = filter === p.key;
           return (
@@ -84,7 +84,7 @@ export function ShopBrowser({ spaces, products, initialFilter, initialSort, head
               aria-current={active ? "page" : undefined}
               data-testid="shop-filter"
               data-filter={p.key || "tous"}
-              className={`chip ${active ? "border-primary bg-primary text-white" : "border-primary/30 bg-white text-primary hover:bg-primary/5"}`}
+              className={`chip ${active ? "border-primary bg-primary text-white shadow-[0_6px_14px_rgba(10,122,42,0.22)]" : "border-primary/15 bg-white text-ink/75 hover:bg-primary/5 hover:text-ink"}`}
             >
               {p.label}
               {!!p.count && (
@@ -96,14 +96,14 @@ export function ShopBrowser({ spaces, products, initialFilter, initialSort, head
       </nav>
 
       <div className="flex items-center justify-between gap-2">
-        <p className="min-w-0 truncate text-sm text-ink/70">{space?.description}</p>
-        <label className="flex shrink-0 items-center gap-2 text-sm text-ink/70">
+        <p className="min-w-0 truncate text-[15px] text-ink/65">{space?.description}</p>
+        <label className="flex shrink-0 items-center gap-2 text-[15px] text-ink/65">
           <span className="whitespace-nowrap">{t("sortBy")}</span>
           <select
             value={sort}
             onChange={(e) => onSort(e.target.value as Sort)}
             data-testid="shop-sort"
-            className="min-h-9 rounded-full border border-black/10 bg-white py-1 pl-3 pr-8 text-sm font-medium text-ink outline-none focus:ring-2 focus:ring-primary/30"
+            className="min-h-10 rounded-full border border-primary/15 bg-white py-1 pl-3.5 pr-8 text-[15px] font-medium text-ink outline-none focus:ring-2 focus:ring-primary/30"
           >
             {SORTS.map((s) => <option key={s} value={s}>{sortLabels[s]}</option>)}
           </select>

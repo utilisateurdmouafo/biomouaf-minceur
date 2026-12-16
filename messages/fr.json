@@ -55,7 +55,9 @@
     "trustDietitian": "Suivi par une diététicienne",
     "trustPayment": "Paiement Orange Money / MTN",
     "filters": "Filtres",
-    "emptyFilter": "Aucun produit ici pour le moment."
+    "emptyFilter": "Aucun produit ici pour le moment.",
+    "helloKicker": "🌿 Bonjour et bienvenue",
+    "helloTitle": "La solution pour le <em>bien-être</em> de la femme"
   },
   "login": {
     "title": "Connexion",
@@ -104,7 +106,8 @@
     "added": "Ajouté ✓",
     "backToShop": "← Tous les produits",
     "disclaimer": "Les résultats varient d'une personne à l'autre et dépendent aussi de l'alimentation et de l'activité physique.",
-    "addedToast": "Ajouté au panier"
+    "addedToast": "Ajouté au panier",
+    "addShort": "Ajouter"
   },
   "cart": {
     "title": "Mon panier",

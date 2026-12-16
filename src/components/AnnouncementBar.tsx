@@ -6,7 +6,7 @@ export async function AnnouncementBar({ locale }: { locale: string }) {
   const text = await getAnnouncement(locale as Locale);
   if (!text) return null;
   return (
-    <div className="bg-primary px-3 py-1.5 text-center text-xs font-medium leading-snug text-white" data-testid="announcement">
+    <div className="bg-gradient-to-r from-primary-dark to-primary px-3 py-[7px] text-center text-[12.5px] font-medium leading-snug text-white" data-testid="announcement">
       {text}
     </div>
   );

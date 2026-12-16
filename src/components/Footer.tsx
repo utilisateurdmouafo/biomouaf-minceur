@@ -7,10 +7,10 @@ export async function Footer() {
   const t = await getTranslations("footer");
   const tl = await getTranslations("legal");
   return (
-    <footer className="mt-8 border-t border-black/5 bg-white/60">
-      <div className="mx-auto max-w-5xl space-y-1 px-3 py-6 text-sm text-ink/80 sm:px-6">
+    <footer className="mt-8 border-t border-primary/10 bg-white/60">
+      <div className="mx-auto max-w-[1080px] space-y-1 px-4 py-6 text-[15px] text-ink/80 sm:px-6">
         <p className="font-semibold text-primary">{brand.name}</p>
-        <p>{brand.contact.address}</p>
+        {brand.contact.shops.map((a) => <p key={a}>{a}</p>)}
         <p>
           <a href={`tel:${brand.contact.phone}`} className="underline">{formatPhone(brand.contact.phone)}</a>
           {" · "}

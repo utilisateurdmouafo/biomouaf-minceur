@@ -8,7 +8,7 @@ test("l'accueil montre les 5 espaces et un espace ne montre que ses produits", a
   await page.goto("/");
   const spaces = page.getByTestId("space-card");
   await expect(spaces).toHaveCount(5);
-  await expect(page.getByText("la solution pour le bien-être de la femme")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("La solution pour le bien-être de la femme");
   await expectNoHorizontalOverflow(page);
   await spaces.filter({ hasText: "Biomouaf Santé" }).click();
   await expect(page).toHaveURL(/\/boutique\?filtre=sante/);

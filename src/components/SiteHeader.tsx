@@ -52,23 +52,23 @@ export function SiteHeader(p: Props) {
   return (
     <>
       <header
-        className={`sticky top-0 z-30 border-b bg-white/85 backdrop-blur-md transition-[box-shadow,border-color] duration-200 ${scrolled ? "border-transparent shadow-[0_6px_20px_rgba(31,42,26,0.10)]" : "border-black/5"}`}
+        className={`sticky top-0 z-30 border-b bg-[#fbfaf5]/85 backdrop-blur-md backdrop-saturate-150 transition-[box-shadow,border-color] duration-200 ${scrolled ? "border-transparent shadow-[0_6px_20px_rgba(31,42,26,0.10)]" : "border-primary/10"}`}
         data-testid="site-header"
         data-scrolled={scrolled || undefined}
       >
-        <div className="mx-auto flex h-[60px] max-w-5xl items-center gap-2 px-3 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={p.brandName}>
-            <Image src={p.logo} alt="" width={44} height={44} priority className="shrink-0" />
-            <span className="hidden font-serif text-lg font-semibold text-primary xl:inline">{p.brandName}</span>
+        <div className="mx-auto flex h-16 max-w-[1080px] items-center gap-3 px-4 sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={p.brandName}>
+            <Image src={p.logo} alt="" width={44} height={44} priority className="shrink-0 drop-shadow-[0_6px_12px_rgba(10,122,42,0.22)]" />
+            <span className="hidden whitespace-nowrap font-serif text-[22px] font-medium leading-tight tracking-[-0.015em] text-ink sm:inline lg:hidden xl:inline">{p.brandName}</span>
           </Link>
 
-          <nav aria-label={t.mainNav} className="ml-3 hidden items-center gap-0.5 lg:flex">
+          <nav aria-label={t.mainNav} className="mx-auto hidden items-center gap-0.5 lg:flex">
             {tabs.map((tab) => (
               <Link
                 key={tab.label}
                 href={tab.href}
                 aria-current={tab.active ? "page" : undefined}
-                className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors duration-200 ${tab.active ? "bg-primary text-white" : "text-ink/80 hover:bg-primary/10 hover:text-primary"}`}
+                className={`inline-flex h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[15px] font-medium transition-colors duration-200 ${tab.active ? "bg-primary text-white shadow-[0_6px_14px_rgba(10,122,42,0.25)]" : "text-ink/75 hover:bg-primary/10 hover:text-ink"}`}
               >
                 {tab.label}
                 {!!tab.count && <Count n={tab.count} inverted={tab.active} />}
@@ -76,7 +76,7 @@ export function SiteHeader(p: Props) {
             ))}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-0.5">
+          <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
             <CartLink label={t.cart} />
             <Link href="/notifications" className="relative inline-flex size-10 items-center justify-center rounded-full hover:bg-black/5" aria-label={t.bell} data-testid="bell">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -90,11 +90,13 @@ export function SiteHeader(p: Props) {
               )}
             </Link>
             {p.loggedIn ? (
-              <Link href={p.proHref ?? p.accountHref} className="btn-outline ml-1 hidden min-h-9 whitespace-nowrap px-4 text-sm lg:inline-flex" data-testid="account-link">
+              <Link href={p.proHref ?? p.accountHref} className="btn ml-1 hidden min-h-11 whitespace-nowrap border border-primary/15 bg-white px-4 text-ink shadow-sm hover:bg-primary/5 lg:inline-flex" data-testid="account-link">
+                <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM5 21a7 7 0 0 1 14 0" /></svg>
                 {p.proHref ? t.pro : t.account}
               </Link>
             ) : (
-              <Link href="/connexion" className="btn-primary ml-1 hidden min-h-9 whitespace-nowrap px-4 text-sm lg:inline-flex" data-testid="login-link">
+              <Link href="/connexion" className="btn ml-1 hidden min-h-11 whitespace-nowrap border border-primary/15 bg-white px-4 text-ink shadow-sm hover:bg-primary/5 lg:inline-flex" data-testid="login-link">
+                <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM5 21a7 7 0 0 1 14 0" /></svg>
                 {t.login}
               </Link>
             )}

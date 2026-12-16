@@ -20,61 +20,72 @@ export default async function HomePage({ params, searchParams }: {
   const [products, spaces, testimonials] = await Promise.all([getProducts(locale), getSpaces(locale), getPublicTestimonials(locale, 2)]);
   const featured = await getFeatured(locale, products);
   const trust = [
-    { text: t("trustDelivery"), icon: <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01" /> },
-    { text: t("trustDietitian"), icon: <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM5 21a7 7 0 0 1 14 0M16 14l2 2 4-4" /> },
-    { text: t("trustPayment"), icon: <path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 18h2" /> },
+    { mark: "🇨🇲", text: t("trustDelivery") },
+    { mark: "🌿", text: t("trustDietitian") },
+    { mark: "📱", text: t("trustPayment") },
   ];
+  const sub = featured?.description.replace(/\s*\*\s+/g, " · ").replace(/^ · /, "");
 
   return (
-    <div className="space-y-5">
+    <div className="grid grid-cols-1 gap-4 sm:gap-5">
+      {/* Accueil façon shop.tecdaut.be : petit mot, grand titre serif avec un mot en italique coloré */}
+      <section className="px-0.5 pt-1" data-testid="hello">
+        <p className="text-[15px] text-ink/60">{t("helloKicker")}</p>
+        <h1 className="mt-1.5 font-serif text-[clamp(30px,7.5vw,46px)] font-medium leading-[1.12] tracking-[-0.015em] text-ink">
+          {t.rich("helloTitle", { em: (c) => <em className="italic text-accent">{c}</em> })}
+        </h1>
+      </section>
+
       {featured ? (
-        <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[#13853a] to-[#5a9a14] p-3 text-white shadow-[0_14px_34px_rgba(10,122,42,0.25)] sm:p-5" data-testid="banner">
-          <div className="flex items-center gap-3 sm:gap-6">
-            <Link href={`/produit/${featured.slug}`} className="relative aspect-square w-[38%] max-w-56 shrink-0 overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm" tabIndex={-1} aria-hidden>
-              {featured.images[0]
-                ? <Image src={featured.images[0]} alt="" fill sizes="(max-width: 640px) 40vw, 224px" priority className="rounded-xl object-cover p-1" />
-                : <Image src={brand.logo} alt="" fill sizes="160px" className="object-contain p-4" />}
-            </Link>
-            <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/80 sm:text-xs" data-testid="banner-kicker">
-                {featured.promoPercent > 0 ? t("onSale") : t("spotlight")}
-              </p>
-              <h2 className="line-clamp-2 font-serif text-lg font-semibold leading-tight sm:text-3xl">{featured.name}</h2>
-              <p className="line-clamp-2 text-xs text-white/85 sm:text-sm">{featured.description.replace(/\s*\*\s+/g, " · ").replace(/^ · /, "")}</p>
-            </div>
-          </div>
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-3">
-            <p className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-              <span className="text-lg font-bold sm:text-2xl">{formatFcfa(featured.priceFcfa)}</span>
-              {featured.basePriceFcfa > featured.priceFcfa && <s className="text-xs text-white/70 sm:text-sm">{formatFcfa(featured.basePriceFcfa)}</s>}
+        <Link
+          href={`/produit/${featured.slug}`}
+          className="relative grid grid-cols-[96px_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#065a1e_0%,#0a7a2a_55%,#5a9a14_100%)] p-[18px] text-white shadow-[0_18px_40px_rgba(6,90,30,0.28)] after:pointer-events-none after:absolute after:-bottom-16 after:-right-10 after:size-56 after:rounded-full after:bg-[radial-gradient(circle,rgba(255,255,255,0.18),transparent_70%)] min-[381px]:grid-cols-[112px_minmax(0,1fr)] min-[381px]:p-[22px] md:grid-cols-[150px_minmax(0,1fr)] md:p-7"
+          data-testid="banner"
+        >
+          <span className="relative aspect-square overflow-hidden rounded-[22px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.15)]">
+            {featured.images[0]
+              ? <Image src={featured.images[0]} alt="" fill sizes="150px" priority className="object-cover" />
+              : <Image src={brand.logo} alt="" fill sizes="150px" className="object-contain p-4" />}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-[12.5px] uppercase tracking-[0.16em] opacity-85" data-testid="banner-kicker">
+              {featured.promoPercent > 0 ? t("onSale") : t("spotlight")}
             </p>
-            <Link href={`/produit/${featured.slug}`} className="btn min-h-10 shrink-0 bg-white px-5 text-primary hover:bg-white/90" data-testid="banner-cta">
-              {t("discover")}
-            </Link>
+            <h2 className="my-1.5 line-clamp-3 font-serif text-[clamp(22px,5.2vw,30px)] font-medium leading-[1.15] tracking-[-0.015em]">{featured.name}</h2>
+            {sub && <p className="line-clamp-2 text-[15px] opacity-90">{sub}</p>}
           </div>
-        </section>
+          <div className="col-span-full flex items-center justify-between gap-3 border-t border-white/20 pt-3.5">
+            <p className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
+              <span className="whitespace-nowrap font-serif text-2xl font-medium">{formatFcfa(featured.priceFcfa)}</span>
+              {featured.basePriceFcfa > featured.priceFcfa && <s className="whitespace-nowrap text-[15px] opacity-70">{formatFcfa(featured.basePriceFcfa)}</s>}
+            </p>
+            <span className="inline-flex h-[46px] shrink-0 items-center rounded-full bg-white px-[22px] font-semibold text-primary-dark" data-testid="banner-cta">
+              {t("discover")}
+            </span>
+          </div>
+        </Link>
       ) : (
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-[#5a9a14] p-5 text-white sm:p-8" data-testid="banner">
-          <Image src={brand.logo} alt="" width={160} height={160} className="absolute right-0 -top-6 opacity-20" aria-hidden />
-          <p className="max-w-md font-serif text-2xl font-semibold leading-tight sm:text-4xl">{t("heroTitle")}</p>
-          <p className="mt-1 max-w-md text-sm text-white/85">{t("tagline")}</p>
-          <Link href="/boutique" className="btn mt-4 min-h-10 bg-white px-5 text-primary hover:bg-white/90" data-testid="banner-cta">{t("seeProducts")}</Link>
+        <section className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#065a1e_0%,#0a7a2a_55%,#5a9a14_100%)] p-[22px] text-white shadow-[0_18px_40px_rgba(6,90,30,0.28)] md:p-8" data-testid="banner">
+          <Image src={brand.logo} alt="" width={160} height={160} className="absolute -top-6 right-0 hidden opacity-20 sm:block" aria-hidden />
+          <p className="max-w-md font-serif text-[clamp(24px,5.5vw,36px)] font-medium leading-tight">{t("heroTitle")}</p>
+          <p className="mt-1 max-w-md text-[15px] text-white/90">{t("tagline")}</p>
+          <Link href="/boutique" className="mt-4 inline-flex h-[46px] items-center rounded-full bg-white px-[22px] font-semibold text-primary-dark" data-testid="banner-cta">{t("seeProducts")}</Link>
         </section>
       )}
 
       {spaces.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-semibold text-primary">{t("spaces")}</h2>
-          <ul data-scroll-x className="-mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0">
+        <section className="panel">
+          <h2 className="mb-3.5 font-serif text-2xl font-medium tracking-[-0.015em] text-ink">{t("spaces")}</h2>
+          <ul data-scroll-x className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0">
             {spaces.map((s) => (
-              <li key={s.id} className="w-36 shrink-0 snap-start sm:w-auto">
-                <Link href={{ pathname: "/boutique", query: { filtre: s.slug } }} className="card card-lift press block overflow-hidden p-1.5" data-flush data-testid="space-card">
-                  <div className="relative aspect-square overflow-hidden rounded-lg bg-leaf/15">
+              <li key={s.id} className="w-40 shrink-0 snap-start sm:w-auto">
+                <Link href={{ pathname: "/boutique", query: { filtre: s.slug } }} className="card-lift press block overflow-hidden rounded-[20px] border border-primary/10 bg-white" data-flush data-testid="space-card">
+                  <div className="relative aspect-square bg-leaf/15">
                     {s.image
-                      ? <Image src={s.image} alt="" fill sizes="(max-width: 640px) 144px, 20vw" className="object-cover" />
-                      : <Image src={brand.logo} alt="" fill sizes="144px" className="object-contain p-6 opacity-80" />}
+                      ? <Image src={s.image} alt="" fill sizes="(max-width: 640px) 160px, 20vw" className="object-cover" />
+                      : <Image src={brand.logo} alt="" fill sizes="160px" className="object-contain p-6 opacity-80" />}
                   </div>
-                  <p className="mt-1.5 line-clamp-2 px-0.5 text-sm font-semibold leading-snug text-primary">{s.name}</p>
+                  <p className="line-clamp-2 px-3 py-2.5 font-serif text-[17px] font-medium leading-tight text-ink">{s.name}</p>
                 </Link>
               </li>
             ))}
@@ -85,25 +96,23 @@ export default async function HomePage({ params, searchParams }: {
       <ShopBrowser spaces={spaces} products={products} initialFilter={readFilter(q, spaces)} initialSort={readSort(q.tri)} />
 
       {testimonials.length > 0 && (
-        <section className="rounded-3xl bg-primary/5 p-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:p-5" data-testid="home-testimonials">
-          <div className="mb-3 space-y-2 sm:mb-0 sm:self-center sm:pr-2">
-            <h2 className="font-serif text-xl font-semibold text-primary sm:text-2xl">{tt("homeTitle")}</h2>
-            <p className="text-sm leading-relaxed text-ink/75">{tt("homeIntro")}</p>
-            <Link href="/temoignages" className="btn-outline inline-flex min-h-10 px-4 text-sm" data-testid="home-testimonials-all">{tt("homeAll")}</Link>
+        <section className="panel sm:grid sm:grid-cols-3 sm:gap-5" data-testid="home-testimonials">
+          <div className="mb-4 space-y-2.5 sm:mb-0 sm:self-center sm:pr-2">
+            <h2 className="font-serif text-2xl font-medium tracking-[-0.015em] text-ink">{tt("homeTitle")}</h2>
+            <p className="text-[15px] leading-relaxed text-ink/70">{tt("homeIntro")}</p>
+            <Link href="/temoignages" className="inline-flex min-h-10 items-center font-semibold text-primary" data-testid="home-testimonials-all">{tt("homeAll")} →</Link>
           </div>
-          <ul data-scroll-x className={`-mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-1 sm:col-span-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 ${testimonials.length > 1 ? "sm:grid-cols-2" : "sm:max-w-sm sm:grid-cols-1"}`}>
+          <ul data-scroll-x className={`-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:col-span-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 ${testimonials.length > 1 ? "sm:grid-cols-2" : "sm:max-w-sm sm:grid-cols-1"}`}>
             {testimonials.map((x) => <TestimonialCard key={x.id} x={x} showProduct className={`shrink-0 snap-start sm:w-auto ${testimonials.length > 1 ? "w-72" : "w-full"}`} />)}
           </ul>
         </section>
       )}
 
-      <ul className="grid grid-cols-3 gap-2 sm:gap-3" data-testid="trust">
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3" data-testid="trust">
         {trust.map((c) => (
-          <li key={c.text} className="card flex flex-col items-center gap-1.5 px-2 py-2.5 text-center sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{c.icon}</svg>
-            </span>
-            <span className="text-[11px] font-medium leading-tight text-ink/80 sm:text-sm">{c.text}</span>
+          <li key={c.text} className="card flex min-w-0 items-center gap-3 px-4 py-3 sm:block sm:py-3.5">
+            <b className="block shrink-0 font-serif text-2xl font-medium leading-none" aria-hidden>{c.mark}</b>
+            <span className="block text-[15px] leading-snug text-ink/65 sm:mt-1.5">{c.text}</span>
           </li>
         ))}
       </ul>
