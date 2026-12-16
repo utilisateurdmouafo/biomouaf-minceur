@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { requireRole } from "@/lib/auth";
+import { Link } from "@/i18n/navigation";
 import { getAllTestimonials, type Testimonial } from "@/features/temoignages/queries";
 import { ModerationButtons } from "@/features/temoignages/ModerationButtons";
 import { ExampleButtons } from "@/features/temoignages/ExampleButtons";
@@ -22,7 +23,10 @@ export default async function TestimonialsAdmin({ params }: { params: Promise<{ 
   const mode = { entiere: t("privacyFull"), visage_floute: t("privacyBlur"), corps: t("privacyBody") };
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-primary">{t("proTitle")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-bold text-primary">{t("proTitle")}</h1>
+        <Link href="/pro/temoignages/ajouter" className="btn-primary min-h-10 px-4 text-sm" data-testid="add-received">{t("addReceived")}</Link>
+      </div>
       {groups.map(([status, label]) => {
         const items = all.filter((x) => x.status === status);
         return (

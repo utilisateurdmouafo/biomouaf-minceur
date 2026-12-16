@@ -1,5 +1,9 @@
 import sharp from "sharp";
 
+// Serveur gratuit (512 Mo) : pas de cache d'images et un seul fil, pour ne jamais manquer de mémoire
+sharp.cache(false);
+sharp.concurrency(1);
+
 export const PHOTO_SIZE = 1200;
 export const MIN_SOURCE = 800;
 /** En dessous de ce niveau de détail (variance du laplacien), la photo est jugée floue. */

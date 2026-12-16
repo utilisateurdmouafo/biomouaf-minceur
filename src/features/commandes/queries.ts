@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getUserId } from "@/lib/auth";
 
 export type OrderStatus =
   | "paiement_a_verifier" | "paiement_refuse" | "payee" | "preparation" | "pret_a_retirer" | "attribuee"
@@ -31,8 +32,8 @@ export type OrderSummary = Pick<OrderDetail, "id" | "number" | "status" | "mode"
 
 export async function getMyOrders(): Promise<OrderSummary[]> {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return [];
-  const { data } = await supabase.from("orders").select("id, number, status, mode, total_fcfa, created_at").eq("client_id", user.id).order("created_at", { ascending: false });
+  const userId = await getUserId();
+  if (!userId) return [];
+  const { data } = await supabase.from("orders").select("id, number, status, mode, total_fcfa, created_at").eq("client_id", userId).order("created_at", { ascending: false });
   return (data ?? []) as OrderSummary[];
 }

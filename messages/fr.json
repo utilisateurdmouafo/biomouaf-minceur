@@ -200,7 +200,8 @@
       "spaces": "Espaces",
       "testimonials": "Témoignages",
       "livreurView": "Vue livreur",
-      "clientView": "Vue cliente"
+      "clientView": "Vue cliente",
+      "rdvPayments": "Paiements RDV"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -573,7 +574,13 @@
     "consultDays": "Jours de consultation",
     "consultStart": "Début",
     "consultEnd": "Fin",
-    "consultHint": "Sans plage saisie par la diététicienne ce jour-là, ces horaires donnent les créneaux proposés."
+    "consultHint": "Sans plage saisie par la diététicienne ce jour-là, ces horaires donnent les créneaux proposés.",
+    "closedDays": "Jours fermés",
+    "closedDaysHint": "Congés, jours fériés : aucun rendez-vous ces jours-là.",
+    "closedReason": "Motif (facultatif)",
+    "addClosed": "Fermer ce jour",
+    "removeClosed": "Rouvrir",
+    "noClosed": "Aucun jour fermé."
   },
   "legal": {
     "privacyLink": "Confidentialité",
@@ -701,7 +708,13 @@
     "examples": "Exemples (démonstration)",
     "addExamples": "Ajouter 10 exemples",
     "deleteExamples": "Supprimer tous les exemples",
-    "examplesHint": "Pour voir le rendu pendant la construction du site. Chaque carte porte « Exemple – démonstration », avec des illustrations neutres. Ils ne comptent pas dans le nombre de témoignages."
+    "examplesHint": "Pour voir le rendu pendant la construction du site. Chaque carte porte « Exemple – démonstration », avec des illustrations neutres. Ils ne comptent pas dans le nombre de témoignages.",
+    "product": "Produit",
+    "staffSent": "Témoignage publié.",
+    "staffConsent": "La cliente m'a donné son accord pour publier ses photos et son témoignage.",
+    "addReceived": "Ajouter un témoignage reçu",
+    "addReceivedHint": "Une cliente vous a envoyé ses photos (WhatsApp, en boutique) et accepte qu'elles soient publiées : ajoutez-le ici, il est publié tout de suite.",
+    "noEligible": "Aucun produit minceur ou thé pour l'instant."
   },
   "examples": {
     "ribbon": "Exemple – démonstration",
@@ -730,5 +743,10 @@
     "notif2": "Votre rendez-vous de suivi est confirmé pour demain.",
     "notif3": "Votre devis est prêt.",
     "phone": "Téléphone d'exemple"
+  },
+  "pageError": {
+    "title": "Oups, la page n'a pas pu se charger.",
+    "body": "La connexion est peut-être lente. Réessayez, vos données ne sont pas perdues.",
+    "retry": "Réessayer"
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useLinkStatus } from "next/link";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /** Onglets de l'espace pro : défilement horizontal signalé par un fondu et une flèche, onglet actif souligné et ramené en vue. */
@@ -29,6 +30,7 @@ export function ProNav({ links, moreLabel, children }: { links: { href: string; 
             <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined}
               className={`relative shrink-0 whitespace-nowrap px-3 py-2.5 text-sm transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-full after:transition-colors ${on ? "font-semibold text-primary after:bg-primary" : "text-ink/70 after:bg-transparent hover:text-ink"}`}>
               {l.label}
+              <PendingBar />
             </Link>
           );
         })}
@@ -44,4 +46,10 @@ export function ProNav({ links, moreLabel, children }: { links: { href: string; 
       </div>
     </div>
   );
+}
+
+/** Pendant le chargement de l'onglet touché : barre animée tout de suite, même si le serveur est lent. */
+function PendingBar() {
+  const { pending } = useLinkStatus();
+  return pending ? <span aria-hidden data-testid="nav-pending" className="absolute inset-x-2 bottom-0 h-[3px] animate-pulse rounded-full bg-accent" /> : null;
 }

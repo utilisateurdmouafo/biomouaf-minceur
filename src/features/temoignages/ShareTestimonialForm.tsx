@@ -5,11 +5,16 @@ import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/browser";
 import { preparePrivacyPhoto, type Privacy } from "@/lib/privacyPhoto";
 import { toast } from "@/lib/toast";
-import { submitTestimonial } from "./actions";
+import { submitStaffTestimonial, submitTestimonial } from "./actions";
 
 /** Formulaire de témoignage : photos avant/après préparées sur le téléphone (floutées ou recadrées si demandé),
  * envoyées dans l'espace privé, puis le témoignage part « en attente » de validation. */
-export function ShareTestimonialForm({ productId, slug, userId, defaultName }: { productId: string; slug: string; userId: string; defaultName: string }) {
+export function ShareTestimonialForm({ productId, slug, userId, defaultName, products }: {
+  productId: string; slug: string; userId: string; defaultName: string;
+  /** Mode équipe : liste des produits possibles ; le témoignage est publié tout de suite. */
+  products?: { id: string; name: string }[];
+}) {
+  const staff = !!products;
   const t = useTranslations("testimonials");
   const router = useRouter();
   const [files, setFiles] = useState<{ before?: File; after?: File }>({});
@@ -49,21 +54,23 @@ export function ShareTestimonialForm({ productId, slug, userId, defaultName }: {
         const { error: up } = await supabase.storage.from("temoignages").upload(paths[k], blob, { contentType: "image/jpeg" });
         if (up) throw up;
       }
-      const res = await submitTestimonial({
-        product_id: productId,
+      const send = staff ? submitStaffTestimonial : submitTestimonial;
+      const res = await send({
+        product_id: staff ? String(form.get("product_id") ?? "") : productId,
         display_name: String(form.get("display_name") ?? ""),
         city: String(form.get("city") ?? ""),
         duration: String(form.get("duration") ?? ""),
         body: String(form.get("body") ?? ""),
         before_path: paths.before, after_path: paths.after,
         privacy, consent: form.get("consent") === "on",
-      } as Parameters<typeof submitTestimonial>[0]);
+      } as Parameters<typeof submitTestimonial>[0] & Parameters<typeof submitStaffTestimonial>[0]);
       if (!res.ok) {
         await supabase.storage.from("temoignages").remove([paths.before, paths.after]);
         throw new Error("refusé");
       }
-      toast(t("sent"));
-      router.push(`/produit/${slug}`);
+      toast(staff ? t("staffSent") : t("sent"));
+      router.push(staff ? "/pro/temoignages" : `/produit/${slug}`);
+      router.refresh();
     } catch {
       setError(true);
       setBusy(false);
@@ -73,6 +80,13 @@ export function ShareTestimonialForm({ productId, slug, userId, defaultName }: {
   const field = "block space-y-1 text-sm font-medium";
   return (
     <form onSubmit={onSubmit} className="card space-y-3 p-4" data-testid="testimonial-form">
+      {staff && (
+        <label className={field}>{t("product")}
+          <select name="product_id" required className="input" data-testid="testimonial-product">
+            {products!.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
+        </label>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={field}>{t("displayName")}
           <input name="display_name" required maxLength={40} defaultValue={defaultName} placeholder={t("displayNameHint")} className="input" />
@@ -113,7 +127,7 @@ export function ShareTestimonialForm({ productId, slug, userId, defaultName }: {
       </fieldset>
       <label className="flex items-start gap-2 rounded-xl bg-bg p-3 text-sm">
         <input type="checkbox" name="consent" required className="mt-0.5 size-5 shrink-0 accent-[var(--color-primary)]" data-testid="consent" />
-        <span>{t("consent")}</span>
+        <span>{staff ? t("staffConsent") : t("consent")}</span>
       </label>
       {error && <p role="alert" className="text-sm text-red-700">{t("error")}</p>}
       <button type="submit" disabled={busy || !files.before || !files.after} className="btn-primary w-full" data-testid="send-testimonial">

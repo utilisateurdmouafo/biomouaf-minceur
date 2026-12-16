@@ -243,3 +243,19 @@ Plan relu : les 12 tâches sont faites. Ce qui manquait pour que Dario « voie �
 Rulings :
 - Exemples affichés côté page, pas insérés en base — rien à nettoyer, pas de stock ni de paiement faussé — coût si faux : les exemples ne sont pas cliquables.
 - Courbe de poids d'exemple quasi plate (72,0 → 71,9 kg) avec la mention « pas un résultat réel » — pas de promesse de kilos — coût si faux : aucune.
+
+## 16/12 — Espace pro lent + « impossible de gérer » (retours de Dario)
+
+Mesures avant (site en ligne, serveur réveillé, sans connexion) : 0,5 à 2 s par page ; même build en local : 0,05 s. Cause principale : le plan gratuit Render (0,1 processeur, 512 Mo, mise en veille après 15 min).
+Corrections dans le code :
+- connexion vérifiée sur place (getClaims, clés publiques en cache) au lieu d'un aller-retour au serveur d'authentification dans le middleware et dans chaque page ;
+- barre de chargement immédiate sous l'onglet touché (useLinkStatus) ; error.tsx « Réessayer » dans /pro, /compte, /notifications ;
+- sharp sans cache et sur un seul fil (mémoire).
+Gestion :
+- migration 0026 : témoignage « reçu » ajouté par la modération (publié tout de suite, accord de la cliente coché), jours fermés (closed_days, Réglages), plages saisies par le gérant ;
+- onglets du gérant : Agenda (avec annulation), Disponibilités, Paiements RDV.
+Tests : pgTAP gestion (5), e2e gestion.spec.ts mobile + ordinateur, suite complète 101.
+
+Rulings :
+- loading.tsx retirés : avec eux, l'écran ne se mettait pas toujours à jour après une action (6 tests rouges) — remplacés par la barre sous l'onglet — coût si faux : pas de squelette pendant le chargement.
+- NODE_OPTIONS max-old-space-size non retenu : pas de gain mesuré, risque de dépasser 512 Mo.

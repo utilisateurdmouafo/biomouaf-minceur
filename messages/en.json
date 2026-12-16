@@ -200,7 +200,8 @@
       "spaces": "Spaces",
       "testimonials": "Testimonials",
       "livreurView": "Courier view",
-      "clientView": "Client view"
+      "clientView": "Client view",
+      "rdvPayments": "Booking payments"
     },
     "shop": {
       "title": "Shop orders",
@@ -573,7 +574,13 @@
     "consultDays": "Consultation days",
     "consultStart": "Start",
     "consultEnd": "End",
-    "consultHint": "When the dietitian has not entered hours for a day, these hours give the offered slots."
+    "consultHint": "When the dietitian has not entered hours for a day, these hours give the offered slots.",
+    "closedDays": "Closed days",
+    "closedDaysHint": "Holidays, days off: no appointments on these days.",
+    "closedReason": "Reason (optional)",
+    "addClosed": "Close this day",
+    "removeClosed": "Reopen",
+    "noClosed": "No closed day."
   },
   "legal": {
     "privacyLink": "Privacy",
@@ -701,7 +708,13 @@
     "examples": "Examples (demo)",
     "addExamples": "Add 10 examples",
     "deleteExamples": "Delete all examples",
-    "examplesHint": "To preview the layout while the site is being built. Each card says “Example – demo”, with neutral illustrations. They never count as testimonials."
+    "examplesHint": "To preview the layout while the site is being built. Each card says “Example – demo”, with neutral illustrations. They never count as testimonials.",
+    "product": "Product",
+    "staffSent": "Testimonial published.",
+    "staffConsent": "The client agreed to publish her photos and testimonial.",
+    "addReceived": "Add a testimonial you received",
+    "addReceivedHint": "A client sent you her photos (WhatsApp, in shop) and agrees to publish them: add it here, it is published right away.",
+    "noEligible": "No slimming or tea product yet."
   },
   "examples": {
     "ribbon": "Example – demo",
@@ -730,5 +743,10 @@
     "notif2": "Your follow-up appointment is confirmed for tomorrow.",
     "notif3": "Your quote is ready.",
     "phone": "Example phone"
+  },
+  "pageError": {
+    "title": "Oops, the page could not load.",
+    "body": "The connection may be slow. Try again, your data is safe.",
+    "retry": "Try again"
   }
 }

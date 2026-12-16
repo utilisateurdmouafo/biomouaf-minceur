@@ -28,6 +28,22 @@ export async function submitTestimonial(input: z.input<typeof schema>): Promise<
   return { ok: !error };
 }
 
+const staffSchema = schema.extend({ consent: z.literal(true) });
+
+/** La modération ajoute un témoignage reçu d'une cliente (WhatsApp, en boutique), avec son accord : publié tout de suite. */
+export async function submitStaffTestimonial(input: z.input<typeof staffSchema>): Promise<{ ok: boolean }> {
+  const profile = await assertModerator();
+  const i = staffSchema.safeParse(input);
+  if (!i.success) return { ok: false };
+  if (![i.data.before_path, i.data.after_path].every((p) => p.startsWith(`${profile.id}/`))) return { ok: false };
+  const supabase = await createClient();
+  const { error } = await supabase.from("testimonials").insert({
+    ...i.data, client_id: profile.id, added_by_staff: true, status: "valide", reviewed_by: profile.id, reviewed_at: new Date().toISOString(),
+  });
+  revalidatePath("/", "layout");
+  return { ok: !error };
+}
+
 async function assertModerator() {
   const p = await getProfile();
   if (p?.role !== "gerant" && p?.role !== "dieteticienne_principale") throw new Error("réservé à la modération");

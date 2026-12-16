@@ -226,3 +226,21 @@ export async function saveSettings(_: FormState, form: FormData): Promise<FormSt
   const { error } = await supabase.from("settings").update(i.data).eq("id", true);
   return done(error);
 }
+
+// Jours fermés (congés, jours fériés) ------------------------------------------------
+export async function addClosedDay(_: FormState, form: FormData): Promise<FormState> {
+  await assertGerant();
+  const i = z.object({ day: z.iso.date(), reason: z.string().trim().max(80).default("") }).safeParse(Object.fromEntries(form));
+  if (!i.success) return { ok: false, message: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("closed_days").upsert(i.data);
+  return done(error);
+}
+
+export async function removeClosedDay(form: FormData): Promise<void> {
+  await assertGerant();
+  const day = z.iso.date().parse(form.get("remove_day"));
+  const supabase = await createClient();
+  await supabase.from("closed_days").delete().eq("day", day);
+  revalidatePath("/", "layout");
+}

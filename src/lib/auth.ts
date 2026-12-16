@@ -5,15 +5,25 @@ import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { homeForRole, type Profile, type Role } from "@/lib/roles";
 
+/**
+ * Identifiant de l'utilisateur connecté, ou null. getClaims() vérifie la signature du jeton sur place
+ * (clés publiques mises en cache) au lieu d'appeler le serveur d'authentification à chaque page.
+ */
+export const getUserId = cache(async (): Promise<string | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return data?.claims?.sub ?? null;
+});
+
 /** Profil de l'utilisateur connecté, ou null. */
 export const getProfile = cache(async (): Promise<Profile | null> => {
+  const id = await getUserId();
+  if (!id) return null;
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
   const { data } = await supabase
     .from("profiles")
     .select("id, phone, full_name, role, boutique_id, available")
-    .eq("id", user.id)
+    .eq("id", id)
     .single();
   return (data as Profile) ?? null;
 });

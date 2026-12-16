@@ -24,7 +24,8 @@ export async function middleware(request: NextRequest) {
       setAll: (list) => list.forEach(({ name, value, options }) => response.cookies.set(name, value, options)),
     },
   });
-  await supabase.auth.getUser();
+  // getClaims rafraîchit le jeton s'il a expiré, sans appel réseau quand il est encore valide
+  await supabase.auth.getClaims();
   return response;
 }
 

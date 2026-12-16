@@ -2,7 +2,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AdminForm, Field } from "@/features/admin/AdminForm";
-import { saveSettings, saveShowcase } from "@/features/admin/actions";
+import { addClosedDay, removeClosedDay, saveSettings, saveShowcase } from "@/features/admin/actions";
 
 export default async function SettingsAdmin({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -11,9 +11,10 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
   const t = await getTranslations("admin");
   const format = await getFormatter();
   const supabase = await createClient();
-  const [{ data: s }, { data: products }] = await Promise.all([
+  const [{ data: s }, { data: products }, { data: closed }] = await Promise.all([
     supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes, consult_days, consult_start, consult_end, announcement_fr, announcement_en, featured_product_id, show_example_testimonials").single(),
     supabase.from("products").select("id, name_fr, promo_percent").eq("active", true).order("position"),
+    supabase.from("closed_days").select("day, reason").gte("day", new Date().toISOString().slice(0, 10)).order("day"),
   ]);
   return (
     <div className="space-y-3">
@@ -41,6 +42,24 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
           <p className="text-xs text-ink/60">{t("consultHint")}</p>
         </fieldset>
       </AdminForm>
+      <h2 className="pt-2 font-semibold text-primary">{t("closedDays")}</h2>
+      <AdminForm action={addClosedDay} testId="closed-form" submit={t("addClosed")} resetOnSuccess>
+        <p className="text-xs text-ink/60">{t("closedDaysHint")}</p>
+        <div className="grid grid-cols-2 gap-2">
+          <Field label={t("closedDays")}><input name="day" type="date" required className="input" data-testid="closed-day" /></Field>
+          <Field label={t("closedReason")}><input name="reason" maxLength={80} className="input" /></Field>
+        </div>
+      </AdminForm>
+      {(closed ?? []).length === 0 ? <p className="text-sm text-ink/60">{t("noClosed")}</p> : (
+          <ul className="space-y-1.5" data-testid="closed-list">
+            {(closed ?? []).map((c) => (
+              <li key={c.day} className="flex items-center justify-between gap-2 rounded-xl bg-black/5 px-3 py-2 text-sm" data-testid="closed-item">
+                <span className="min-w-0"><span className="font-semibold capitalize">{format.dateTime(new Date(`${c.day}T12:00:00Z`), { weekday: "long", day: "numeric", month: "long" })}</span>{c.reason ? ` · ${c.reason}` : ""}</span>
+                <form action={removeClosedDay} className="shrink-0"><button type="submit" name="remove_day" value={c.day} className="text-xs font-semibold text-red-700 underline">{t("removeClosed")}</button></form>
+              </li>
+            ))}
+          </ul>
+        )}
       <h2 className="pt-2 font-semibold text-primary">{t("showcaseTitle")}</h2>
       <AdminForm action={saveShowcase} testId="showcase-form">
         <Field label={t("announcementFr")}><input name="announcement_fr" maxLength={160} defaultValue={s?.announcement_fr ?? ""} className="input" data-testid="announcement-fr" /></Field>

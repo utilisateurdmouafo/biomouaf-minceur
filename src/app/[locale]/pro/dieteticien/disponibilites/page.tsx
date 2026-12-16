@@ -7,7 +7,7 @@ import { AvailabilityForm, DeleteAvailability } from "@/features/rdv/Availabilit
 export default async function Availability({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const profile = await requireRole(["dieteticien", "dieteticienne_principale"], "/pro/dieteticien/disponibilites");
+  const profile = await requireRole(["dieteticien", "dieteticienne_principale", "gerant"], "/pro/dieteticien/disponibilites");
   const supabase = await createClient();
   const { data } = await supabase.from("availability").select("id, starts_at, ends_at").eq("dieteticien_id", profile.id)
     .gte("ends_at", new Date().toISOString()).order("starts_at");
