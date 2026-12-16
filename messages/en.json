@@ -557,7 +557,8 @@
     "announcementFr": "Announcement bar (French)",
     "announcementEn": "Announcement bar (English)",
     "featured": "Home banner product",
-    "featuredAuto": "Automatic: the biggest deal"
+    "featuredAuto": "Automatic: the biggest deal",
+    "showExamples": "Show example testimonials on the site"
   },
   "legal": {
     "privacyLink": "Privacy",
@@ -680,6 +681,11 @@
     "deleteConfirm": "Delete this testimonial and its photos for good?",
     "none": "No testimonials here.",
     "consentAt": "Consent given on {date}",
-    "privacyLabel": "Photos: {mode}"
+    "privacyLabel": "Photos: {mode}",
+    "exampleRibbon": "Example – demo",
+    "examples": "Examples (demo)",
+    "addExamples": "Add 10 examples",
+    "deleteExamples": "Delete all examples",
+    "examplesHint": "To preview the layout while the site is being built. Each card says “Example – demo”, with neutral illustrations. They never count as testimonials."
   }
 }

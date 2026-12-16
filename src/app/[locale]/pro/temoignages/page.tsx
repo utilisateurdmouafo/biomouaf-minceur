@@ -2,6 +2,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { requireRole } from "@/lib/auth";
 import { getAllTestimonials, type Testimonial } from "@/features/temoignages/queries";
 import { ModerationButtons } from "@/features/temoignages/ModerationButtons";
+import { ExampleButtons } from "@/features/temoignages/ExampleButtons";
 
 export async function generateMetadata() {
   return { title: (await getTranslations("testimonials"))("proTitle") };
@@ -14,7 +15,9 @@ export default async function TestimonialsAdmin({ params }: { params: Promise<{ 
   await requireRole(["gerant", "dieteticienne_principale"], "/pro/temoignages");
   const t = await getTranslations("testimonials");
   const format = await getFormatter();
-  const all = await getAllTestimonials();
+  const everything = await getAllTestimonials();
+  const examples = everything.filter((x) => x.isExample);
+  const all = everything.filter((x) => !x.isExample);
   const groups: [Testimonial["status"], string][] = [["en_attente", t("pending")], ["valide", t("validated")], ["refuse", t("refused")]];
   const mode = { entiere: t("privacyFull"), visage_floute: t("privacyBlur"), corps: t("privacyBody") };
   return (
@@ -50,6 +53,14 @@ export default async function TestimonialsAdmin({ params }: { params: Promise<{ 
           </section>
         );
       })}
+      <section className="card space-y-2 p-4" data-testid="examples">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold">{t("examples")} ({examples.length})</h2>
+          <ExampleButtons count={examples.length} />
+        </div>
+        <p className="text-xs text-ink/60">{t("examplesHint")}</p>
+        {examples.length > 0 && <p className="text-xs text-ink/70">{[...new Set(examples.map((x) => x.productName))].join(" · ")}</p>}
+      </section>
     </div>
   );
 }

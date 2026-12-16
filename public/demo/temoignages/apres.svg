@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebd3"/><stop offset="1" stop-color="#bfdcae"/></linearGradient></defs>
+  <rect width="400" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#3f7a2a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <rect x="110" y="120" width="180" height="140" rx="18"/>
+    <circle cx="200" cy="190" r="34"/>
+    <path d="M150 120l14-22h72l14 22"/>
+  </g>
+  <text x="200" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#3f7a2a">PHOTO APRÈS</text>
+  <text x="200" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#b42318">EXEMPLE – DÉMONSTRATION</text>
+</svg>

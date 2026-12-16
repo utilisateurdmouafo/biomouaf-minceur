@@ -23,7 +23,8 @@ export async function TestimonialsSection({ productId, slug }: { productId: stri
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((x) => (
-          <li key={x.id} className="card space-y-2 p-3" data-testid="testimonial">
+          <li key={x.id} className="card relative space-y-2 p-3" data-testid="testimonial" data-example={x.isExample || undefined}>
+            {x.isExample && <p className="rounded-lg bg-red-700 px-2 py-1 text-center text-xs font-bold uppercase tracking-wide text-white" data-testid="example-ribbon">{t("exampleRibbon")}</p>}
             {x.before && x.after && <BeforeAfter before={x.before} after={x.after} labels={{ before: t("before"), after: t("after"), compare: t("compare") }} />}
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
               <p className="font-semibold">{x.displayName}{x.city ? <span className="font-normal text-ink/60"> · {x.city}</span> : null}</p>

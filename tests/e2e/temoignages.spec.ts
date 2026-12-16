@@ -17,7 +17,8 @@ async function clientWhoBought() {
 }
 
 test.afterEach(async () => {
-  await sql`delete from testimonials where product_id = (select id from products where slug = ${PRODUCT})`;
+  await sql`delete from testimonials where product_id = (select id from products where slug = ${PRODUCT}) or is_example`;
+  await sql`update settings set show_example_testimonials = true`;
   await sql`delete from orders where total_fcfa = 12500 and status = 'retiree' and client_id = (select id from profiles where phone = '+237690000006')`;
 });
 
@@ -109,4 +110,39 @@ test("refuser puis supprimer : le témoignage et ses photos disparaissent", asyn
   await expect(page.getByTestId("moderation-item")).toHaveCount(0);
   const [{ n }] = await sql`select count(*)::int as n from testimonials`;
   expect(n).toBe(0);
+});
+
+test("exemples de démonstration : ajoutés en un clic, marqués « Exemple », masqués par l'interrupteur, retirés en un clic", async ({ page, browser }) => {
+  await login(page, "690000005");
+  await page.goto("/pro/temoignages");
+  await page.getByTestId("add-examples").click();
+  await expect(page.getByTestId("delete-examples")).toBeVisible();
+  const [{ n }] = await sql`select count(*)::int as n from testimonials where is_example`;
+  expect(n).toBeGreaterThan(0);
+  expect(n).toBeLessThanOrEqual(10);
+
+  const visitor = await browser.newPage();
+  await visitor.goto(`/produit/${PRODUCT}`);
+  const card = visitor.getByTestId("testimonial").first();
+  await expect(card.getByTestId("example-ribbon")).toHaveText(/exemple/i);
+  await expect(card.locator("img").first()).toHaveAttribute("src", "/demo/temoignages/avant.svg");
+  await expect(card).not.toContainText(/kg/i);
+  await expectNoHorizontalOverflow(visitor);
+  await visitor.goto("/boutique");
+  await expect(visitor.getByTestId("testimonial-count")).toHaveCount(0); // un exemple ne compte pas
+
+  await page.goto("/pro/gerant/reglages");
+  await page.getByTestId("show-examples").uncheck();
+  await page.getByTestId("showcase-form").getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByTestId("showcase-form").getByRole("status")).toContainText("Enregistré");
+  await visitor.goto(`/produit/${PRODUCT}`);
+  await expect(visitor.getByTestId("testimonial")).toHaveCount(0);
+
+  await page.goto("/pro/temoignages");
+  await page.getByTestId("delete-examples").click();
+  await expect(page.getByTestId("add-examples")).toBeVisible();
+  const [{ m }] = await sql`select count(*)::int as m from testimonials where is_example`;
+  expect(m).toBe(0);
+  await sql`update settings set show_example_testimonials = true`;
+  await visitor.close();
 });

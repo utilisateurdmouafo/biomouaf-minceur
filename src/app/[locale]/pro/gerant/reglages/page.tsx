@@ -11,7 +11,7 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
   const t = await getTranslations("admin");
   const supabase = await createClient();
   const [{ data: s }, { data: products }] = await Promise.all([
-    supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes, announcement_fr, announcement_en, featured_product_id").single(),
+    supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes, announcement_fr, announcement_en, featured_product_id, show_example_testimonials").single(),
     supabase.from("products").select("id, name_fr, promo_percent").eq("active", true).order("position"),
   ]);
   return (
@@ -34,6 +34,10 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
             {(products ?? []).map((p) => <option key={p.id} value={p.id}>{p.name_fr}{p.promo_percent > 0 ? ` (-${p.promo_percent} %)` : ""}</option>)}
           </select>
         </Field>
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" name="show_example_testimonials" defaultChecked={s?.show_example_testimonials ?? true} className="size-5 accent-[var(--color-primary)]" data-testid="show-examples" />
+          {t("showExamples")}
+        </label>
       </AdminForm>
     </div>
   );

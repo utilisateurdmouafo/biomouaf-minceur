@@ -557,7 +557,8 @@
     "announcementFr": "Bandeau d'annonce (français)",
     "announcementEn": "Bandeau d'annonce (anglais)",
     "featured": "Produit de la bannière d'accueil",
-    "featuredAuto": "Automatique : la plus grosse promo"
+    "featuredAuto": "Automatique : la plus grosse promo",
+    "showExamples": "Afficher les témoignages d'exemple sur le site"
   },
   "legal": {
     "privacyLink": "Confidentialité",
@@ -680,6 +681,11 @@
     "deleteConfirm": "Supprimer définitivement ce témoignage et ses photos ?",
     "none": "Aucun témoignage ici.",
     "consentAt": "Consentement donné le {date}",
-    "privacyLabel": "Photos : {mode}"
+    "privacyLabel": "Photos : {mode}",
+    "exampleRibbon": "Exemple – démonstration",
+    "examples": "Exemples (démonstration)",
+    "addExamples": "Ajouter 10 exemples",
+    "deleteExamples": "Supprimer tous les exemples",
+    "examplesHint": "Pour voir le rendu pendant la construction du site. Chaque carte porte « Exemple – démonstration », avec des illustrations neutres. Ils ne comptent pas dans le nombre de témoignages."
   }
 }

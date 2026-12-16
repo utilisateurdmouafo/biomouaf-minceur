@@ -214,3 +214,7 @@ Task 11: complete
 - Modération : /pro/temoignages pour le gérant et la diététicienne principale (valider, refuser, supprimer avec les photos).
 - Ruling: « flouter le visage » = gros pixels sur le tiers haut de la photo, « corps seulement » = tiers haut coupé, faits sur le téléphone avant l'envoi (la photo d'origine ne quitte jamais l'appareil) — pas de détection de visage ; si le visage est plus bas, la modération refuse.
 - Ruling: la section « Leurs résultats » n'existe pas tant qu'aucun témoignage n'est validé ; le bouton « Partager » s'affiche seul pour une acheteuse.
+
+## Témoignages d'exemple (16/12, site en construction)
+- Migration 0024 : testimonials.is_example (jamais validable), settings.show_example_testimonials (activé pour l'instant). Exemples visibles par tous quand l'interrupteur est activé, chaque carte marquée « Exemple – démonstration ».
+- Ruling: Dario demandait un avant/après fabriqué à partir d'une photo de femme — refusé (faux résultat de perte de poids) ; exemples avec illustrations neutres « photo avant / photo après », sans chiffre de poids, jamais comptés dans « N témoignages ».

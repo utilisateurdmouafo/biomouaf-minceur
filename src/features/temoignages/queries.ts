@@ -5,34 +5,36 @@ import { getProfile } from "@/lib/auth";
 export type Testimonial = {
   id: string; productId: string; displayName: string; city: string; duration: string; body: string;
   privacy: "entiere" | "visage_floute" | "corps"; status: "en_attente" | "valide" | "refuse";
-  createdAt: string; consentAt: string; before: string | null; after: string | null; productName?: string;
+  createdAt: string; consentAt: string; before: string | null; after: string | null; productName?: string; isExample: boolean;
 };
 
 type Row = {
   id: string; product_id: string; display_name: string; city: string; duration: string; body: string; privacy: Testimonial["privacy"];
-  status: Testimonial["status"]; created_at: string; consent_at: string; before_path: string; after_path: string; products?: { name_fr: string } | null;
+  status: Testimonial["status"]; created_at: string; consent_at: string; before_path: string; after_path: string; is_example: boolean; products?: { name_fr: string } | null;
 };
 
-const COLS = "id, product_id, display_name, city, duration, body, privacy, status, created_at, consent_at, before_path, after_path";
+const COLS = "id, product_id, display_name, city, duration, body, privacy, status, created_at, consent_at, before_path, after_path, is_example";
 
 /** Photos d'un espace privé : liens signés valables 1 h, que la base n'accorde que pour un témoignage validé (ou à la modération). */
 async function withPhotos(rows: Row[]): Promise<Testimonial[]> {
   if (rows.length === 0) return [];
   const supabase = await createClient();
-  const paths = rows.flatMap((r) => [r.before_path, r.after_path]);
-  const { data } = await supabase.storage.from("temoignages").createSignedUrls(paths, 3600);
-  const url = new Map((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]));
+  // les exemples utilisent des illustrations publiques du site (/demo/…), les vraies photos un lien signé
+  const paths = rows.filter((r) => !r.is_example).flatMap((r) => [r.before_path, r.after_path]);
+  const { data } = paths.length ? await supabase.storage.from("temoignages").createSignedUrls(paths, 3600) : { data: [] };
+  const url = new Map((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl] as [string, string]));
+  rows.filter((r) => r.is_example).forEach((r) => { url.set(r.before_path, r.before_path); url.set(r.after_path, r.after_path); });
   return rows.map((r) => ({
     id: r.id, productId: r.product_id, displayName: r.display_name, city: r.city, duration: r.duration, body: r.body, privacy: r.privacy,
     status: r.status, createdAt: r.created_at, consentAt: r.consent_at, before: url.get(r.before_path) ?? null, after: url.get(r.after_path) ?? null,
-    productName: r.products?.name_fr,
+    productName: r.products?.name_fr, isExample: r.is_example,
   }));
 }
 
 /** Témoignages validés d'un produit, les plus récents d'abord. */
 export async function getPublishedTestimonials(productId: string): Promise<Testimonial[]> {
   const supabase = await createClient();
-  const { data } = await supabase.from("testimonials").select(COLS).eq("product_id", productId).eq("status", "valide").order("created_at", { ascending: false }).limit(30);
+  const { data } = await supabase.from("testimonials").select(COLS).eq("product_id", productId).or("status.eq.valide,is_example.eq.true").order("is_example").order("created_at", { ascending: false }).limit(30);
   return withPhotos((data ?? []) as Row[]);
 }
 

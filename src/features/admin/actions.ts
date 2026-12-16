@@ -205,6 +205,7 @@ export async function saveShowcase(_: FormState, form: FormData): Promise<FormSt
   const i = z.object({
     announcement_fr: text(160), announcement_en: text(160),
     featured_product_id: z.preprocess((v) => (v === "" ? null : v), z.guid().nullable()),
+    show_example_testimonials: bool,
   }).safeParse(Object.fromEntries(form));
   if (!i.success) return { ok: false, message: "invalid" };
   const supabase = await createClient();
