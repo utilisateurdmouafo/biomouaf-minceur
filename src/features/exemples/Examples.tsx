@@ -20,6 +20,7 @@ export async function Examples({ kind, fallback }: { kind: ExampleKind; fallback
   const now = Date.now();
   const when = (days: number, hour: number) => {
     const d = new Date(now + days * DAY);
+    if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1); // pas d'exemple le dimanche (fermé)
     d.setUTCHours(hour - 1, 0, 0, 0); // heure de Douala (UTC+1)
     return format.dateTime(d, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   };
