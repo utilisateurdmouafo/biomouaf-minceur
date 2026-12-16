@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { requireRole } from "@/lib/auth";
 import { formatFcfa } from "@/lib/money";
 import { getShopCounts, getShopOrders, SHOP_FILTERS, type ShopFilter } from "@/features/commandes/shop-queries";
+import { Examples } from "@/features/exemples/Examples";
 
 export default async function ShopOrders({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ statut?: string }> }) {
   const { locale } = await params;
@@ -26,7 +27,7 @@ export default async function ShopOrders({ params, searchParams }: { params: Pro
         ))}
       </div>
       {orders.length === 0 ? (
-        <p className="text-sm text-ink/70">{t("none")}</p>
+        <Examples kind="shopOrders" fallback={<p className="text-sm text-ink/70">{t("none")}</p>} />
       ) : (
         <ul className="space-y-2">
           {orders.map((o) => (

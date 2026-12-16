@@ -5,6 +5,7 @@ import { formatFcfa } from "@/lib/money";
 import { createClient } from "@/lib/supabase/server";
 import { getQuoteRequests } from "@/features/devis/queries";
 import { QuoteResponseForm } from "@/features/devis/QuoteResponseForm";
+import { Examples } from "@/features/exemples/Examples";
 
 const FILTERS = { a_traiter: ["nouvelle"], envoyes: ["devis_envoye"], termines: ["acceptee", "refusee"] } as const;
 type Filter = keyof typeof FILTERS;
@@ -33,7 +34,7 @@ export default async function ProQuotes({ params, searchParams }: { params: Prom
             className={`btn min-h-9 px-2 text-xs ${k === filter ? "bg-primary text-white" : "bg-white ring-1 ring-black/10"}`}>{t(`filters.${k}`)}</Link>
         ))}
       </div>
-      {rows.length === 0 ? <p className="text-sm text-ink/70">{t("proNone")}</p> : (
+      {rows.length === 0 ? <Examples kind="quoteRequests" fallback={<p className="text-sm text-ink/70">{t("proNone")}</p>} /> : (
         <ul className="space-y-2">
           {rows.map((r) => {
             const c = byId.get(r.client_id);

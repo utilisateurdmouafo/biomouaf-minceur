@@ -10,11 +10,12 @@ import { WeightSection } from "@/features/poids/WeightSection";
 import { ClientAppointments, type ClientAppointment } from "@/features/rdv/ClientAppointments";
 import { ClientQuotes } from "@/features/devis/ClientQuotes";
 import { getQuoteRequests, toClientQuote } from "@/features/devis/queries";
+import { Examples } from "@/features/exemples/Examples";
 
 export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const profile = await requireRole(["client"], "/compte");
+  const profile = await requireRole(["client", "gerant"], "/compte");
   const supabase = await createClient();
   const [orders, weights, assessments, { data: appts }, { count: unread }, quoteRows] = await Promise.all([
     getMyOrders(),
@@ -46,12 +47,13 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           <h2 className="font-semibold">{t("appointments")}</h2>
           <Link href="/rendez-vous" className="btn-outline min-h-9 px-3 text-xs">{t("book")}</Link>
         </div>
-        <ClientAppointments list={appointments} />
+        {appointments.length === 0 ? <Examples kind="clientAppointments" fallback={<ClientAppointments list={appointments} />} /> : <ClientAppointments list={appointments} />}
       </section>
 
       <section className="space-y-2">
         <h2 className="font-semibold">{t("weight")}</h2>
         <div className="card p-3"><WeightSection clientId={profile.id} points={weights} /></div>
+        {weights.length === 0 && <Examples kind="weight" fallback={null} />}
       </section>
 
       <section className="space-y-2">
@@ -63,7 +65,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
 
       <section id="commandes" className="scroll-mt-20 space-y-2">
         <h2 className="font-semibold">{t("orders")}</h2>
-        {orders.length === 0 ? <p className="text-sm text-ink/70">{to("none")}</p> : (
+        {orders.length === 0 ? <Examples kind="clientOrders" fallback={<p className="text-sm text-ink/70">{to("none")}</p>} /> : (
           <ul className="space-y-1.5">
             {orders.map((o) => (
               <li key={o.id}>

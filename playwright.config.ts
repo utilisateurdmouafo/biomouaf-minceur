@@ -14,7 +14,7 @@ export default defineConfig({
   projects: [
     { name: "mobile-360", use: { ...devices["Pixel 5"], viewport: { width: 360, height: 740 }, browserName: "chromium" } },
     // Sur ordinateur, seule la visite de toutes les pages (FR et EN) est rejouée
-    { name: "desktop-1280", testMatch: /(tour|calendrier)\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 }, browserName: "chromium" } },
+    { name: "desktop-1280", testMatch: /(tour|calendrier|exemples)\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 }, browserName: "chromium" } },
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined

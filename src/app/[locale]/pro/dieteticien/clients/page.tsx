@@ -2,6 +2,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { Link } from "@/i18n/navigation";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { Examples } from "@/features/exemples/Examples";
 
 export default async function DietClients({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,7 +16,7 @@ export default async function DietClients({ params }: { params: Promise<{ locale
   return (
     <div className="mx-auto max-w-xl space-y-3">
       <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
-      {clients.length === 0 ? <p className="text-sm text-ink/70">{t("none")}</p> : (
+      {clients.length === 0 ? <Examples kind="clients" fallback={<p className="text-sm text-ink/70">{t("none")}</p>} /> : (
         <ul className="space-y-1.5">
           {clients.map((c) => (
             <li key={c.id}>

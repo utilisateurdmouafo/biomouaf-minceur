@@ -198,7 +198,9 @@
       "messages": "Messages",
       "settings": "Réglages",
       "spaces": "Espaces",
-      "testimonials": "Témoignages"
+      "testimonials": "Témoignages",
+      "livreurView": "Vue livreur",
+      "clientView": "Vue cliente"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -700,5 +702,33 @@
     "addExamples": "Ajouter 10 exemples",
     "deleteExamples": "Supprimer tous les exemples",
     "examplesHint": "Pour voir le rendu pendant la construction du site. Chaque carte porte « Exemple – démonstration », avec des illustrations neutres. Ils ne comptent pas dans le nombre de témoignages."
+  },
+  "examples": {
+    "ribbon": "Exemple – démonstration",
+    "note": "Données d'exemple pour voir le rendu. Elles disparaissent quand la case « exemples » est décochée dans Réglages, ou dès qu'il y a de vraies données.",
+    "client": "Cliente exemple {n}",
+    "quarter1": "Odza, près du carrefour",
+    "quarter2": "Bastos, rue 1.839",
+    "quarter3": "Essos, face pharmacie",
+    "items": "{n} articles",
+    "bilan": "Bilan",
+    "suivi": "Suivi",
+    "inShop": "En boutique",
+    "visio": "En visio",
+    "agendaTitle": "Rendez-vous d'exemple",
+    "lastVisit": "Dernier rendez-vous le {date}",
+    "programme": "Programme personnalisé",
+    "gros": "Achat en gros",
+    "quoteDetails1": "Je voudrais un programme sur 3 mois avec suivi chaque mois.",
+    "quoteDetails2": "20 boîtes de thé pour revendre dans mon salon de coiffure.",
+    "weightNote": "Courbe d'exemple : elle montre seulement à quoi ressemble le suivi, ce n'est pas un résultat réel.",
+    "msg1": "Bonjour, je n'arrive pas à boire 1,5 L d'eau par jour, c'est grave ?",
+    "msg2": "Bonjour ! Pas de souci, commencez par un verre au réveil et un à chaque repas, on en reparle au suivi.",
+    "msg3": "D'accord merci, à jeudi.",
+    "dietitian": "Diététicienne",
+    "notif1": "Nouvelle commande n° E1 à vérifier.",
+    "notif2": "Votre rendez-vous de suivi est confirmé pour demain.",
+    "notif3": "Votre devis est prêt.",
+    "phone": "Téléphone d'exemple"
   }
 }

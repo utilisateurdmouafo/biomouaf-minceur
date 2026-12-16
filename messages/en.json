@@ -198,7 +198,9 @@
       "messages": "Messages",
       "settings": "Settings",
       "spaces": "Spaces",
-      "testimonials": "Testimonials"
+      "testimonials": "Testimonials",
+      "livreurView": "Courier view",
+      "clientView": "Client view"
     },
     "shop": {
       "title": "Shop orders",
@@ -700,5 +702,33 @@
     "addExamples": "Add 10 examples",
     "deleteExamples": "Delete all examples",
     "examplesHint": "To preview the layout while the site is being built. Each card says “Example – demo”, with neutral illustrations. They never count as testimonials."
+  },
+  "examples": {
+    "ribbon": "Example – demo",
+    "note": "Example data to preview the layout. It disappears when the “examples” box is unticked in Settings, or as soon as real data exists.",
+    "client": "Example client {n}",
+    "quarter1": "Odza, near the crossroads",
+    "quarter2": "Bastos, street 1.839",
+    "quarter3": "Essos, opposite the pharmacy",
+    "items": "{n} items",
+    "bilan": "Assessment",
+    "suivi": "Follow-up",
+    "inShop": "In shop",
+    "visio": "Video call",
+    "agendaTitle": "Example appointments",
+    "lastVisit": "Last appointment on {date}",
+    "programme": "Personalised programme",
+    "gros": "Bulk purchase",
+    "quoteDetails1": "I would like a 3-month programme with a monthly follow-up.",
+    "quoteDetails2": "20 boxes of tea to resell in my hair salon.",
+    "weightNote": "Example curve: it only shows what tracking looks like, it is not a real result.",
+    "msg1": "Hello, I can't manage to drink 1.5 L of water a day, is that bad?",
+    "msg2": "Hello! No problem, start with a glass when you wake up and one with each meal, we'll talk about it at the follow-up.",
+    "msg3": "OK thanks, see you Thursday.",
+    "dietitian": "Dietitian",
+    "notif1": "New order no. E1 to check.",
+    "notif2": "Your follow-up appointment is confirmed for tomorrow.",
+    "notif3": "Your quote is ready.",
+    "phone": "Example phone"
   }
 }

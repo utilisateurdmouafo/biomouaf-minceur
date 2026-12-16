@@ -6,6 +6,7 @@ import { ROLES } from "@/lib/roles";
 import { createClient } from "@/lib/supabase/server";
 import { notificationText } from "@/features/notifications/text";
 import { MarkRead } from "@/features/notifications/MarkRead";
+import { Examples } from "@/features/exemples/Examples";
 
 export async function generateMetadata() {
   const t = await getTranslations("notifications");
@@ -31,7 +32,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
       <MarkRead unread={unread} />
       <h1 className="text-xl font-bold text-primary">{t("notifications.title")}</h1>
       {rows.length === 0 ? (
-        <p className="text-sm text-ink/70">{t("notifications.none")}</p>
+        <Examples kind="notifications" fallback={<p className="text-sm text-ink/70">{t("notifications.none")}</p>} />
       ) : (
         <ul className="space-y-2">
           {rows.map((r) => {

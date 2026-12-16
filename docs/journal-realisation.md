@@ -230,3 +230,16 @@ Cause : en ligne, aucun compte diététicien(ne) n'existe encore, donc `booking_
 Rulings :
 - Repli sur la diététicienne principale puis le gérant — sinon aucun rendez-vous possible tant que les comptes ne sont pas créés — coût si faux : les rendez-vous arrivent chez le gérant, qui peut les réassigner.
 - Un seul interrupteur « exemples » pour témoignages et créneaux pris — plus simple pour Dario — coût si faux : on sépare plus tard en deux cases.
+
+## 16/12 — Exemples dans les espaces vides + aperçu du gérant (suite du plan)
+
+Plan relu : les 12 tâches sont faites. Ce qui manquait pour que Dario « voie à quoi le site ressemble » : des espaces vides partout (aucune commande, aucun rendez-vous, aucune diététicienne).
+
+- `src/features/exemples/Examples.tsx` : données d'exemple non cliquables, encadré « Exemple – démonstration », affichées seulement si la liste est vide ET si la case « exemples » de Réglages est cochée. Aucune écriture en base.
+- Branché sur : commandes boutique, livreur, agenda diététicienne et boutique, clientes, devis, notifications, espace client (rendez-vous, courbe, commandes), messages.
+- Le gérant ouvre « Vue cliente » (/compte, /compte/messages) et « Vue livreur » (/pro/livreur) et « Clientes ».
+- Test e2e exemples.spec.ts en mobile 360 et ordinateur 1280.
+
+Rulings :
+- Exemples affichés côté page, pas insérés en base — rien à nettoyer, pas de stock ni de paiement faussé — coût si faux : les exemples ne sont pas cliquables.
+- Courbe de poids d'exemple quasi plate (72,0 → 71,9 kg) avec la mention « pas un résultat réel » — pas de promesse de kilos — coût si faux : aucune.
