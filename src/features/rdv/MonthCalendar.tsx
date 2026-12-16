@@ -11,7 +11,7 @@ function addMonths(month: string, n: number) {
   return d.toISOString().slice(0, 10);
 }
 
-/** Calendrier Biomouaf : tout le mois d'un coup, jours libres en vert, jours complets barrés, jours fermés grisés. */
+/** Calendrier du mois : tout le mois d'un coup, jours libres en vert, jours complets barrés, jours fermés grisés. */
 export function MonthCalendar({ boutiqueId, today, selected, onSelect }: {
   boutiqueId: string; today: string; selected: string | null; onSelect: (day: string) => void;
 }) {
