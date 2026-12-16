@@ -309,3 +309,9 @@ Rulings :
 
 ## 16/12 soir : bloc Contact du pied de page (vérification Meta)
 - Dario : ne garder que l'essentiel pour Meta, avec contact@biomouafsolution.com. Le bloc Contact affiche maintenant BIOMOUAF SOLUTION, Yaoundé, Cameroun, +237 6 94 25 37 17 et contact@biomouafsolution.com (lien Facebook retiré). brand.contact.email = contact@ partout (pages légales comprises). Les boutiques restent dans leur colonne.
+
+## 16/12 nuit : rapidité (comparaison avec shop.tecdaut.be)
+- Mesure : shop.tecdaut.be répond en ~0,2 s (HTML simple + un seul JS). biomouafsolution.com : 0,6 à 2,3 s par page publique, car chaque page est calculée par Render (0,1 CPU, s'endort) et même les fichiers JS passaient par Render (cf-cache-status DYNAMIC : le relais ne gardait rien).
+- Relais Cloudflare : copie des fichiers statiques (1 an pour /_next/static, 1 jour pour le reste) et des pages publiques pour les visiteurs non connectés (fraîche 60 s, puis servie aussitôt pendant la mise à jour en arrière-plan, 7 jours max). Espace pro, compte, panier, API, POST et visiteurs connectés : toujours en direct.
+- Mesuré en local (wrangler dev → Render réel) : accueil 2,3 s → 0,006 s à la 2e visite ; JS 0,16 s → 0,004 s.
+- Ruling : un changement de prix ou de stock peut mettre jusqu'à ~1 min (et une visite) à apparaître sur les pages publiques. Le paiement et la commande relisent toujours la base. Coût si gênant : baisser FRESH_SECONDS.
