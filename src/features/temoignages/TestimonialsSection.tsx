@@ -13,7 +13,17 @@ export async function TestimonialsSection({ productId, slug }: { productId: stri
   const share = access.canShare && (
     <Link href={`/produit/${slug}/temoignage`} className="btn-outline min-h-10 w-full sm:w-auto" data-testid="share-testimonial">{t("share")}</Link>
   );
-  if (items.length === 0) return share ? <div className="md:col-span-2">{share}</div> : null;
+  if (items.length === 0)
+    return (
+      <section className="card space-y-2 p-4 md:col-span-2" data-testid="product-testimonials-empty">
+        <h2 className="font-serif text-xl font-semibold text-primary">{t("title")}</h2>
+        <p className="text-sm text-ink/70">{t("productEmpty")}</p>
+        <div className="flex flex-wrap gap-2">
+          {share}
+          <Link href="/temoignages" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary underline">{t("homeAll")}</Link>
+        </div>
+      </section>
+    );
   return (
     <section className="space-y-3 md:col-span-2" data-testid="testimonials">
       <div className="flex flex-wrap items-center justify-between gap-2">

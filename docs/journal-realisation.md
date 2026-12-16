@@ -285,3 +285,7 @@ Rulings :
 - « Leurs résultats » : bloc teinté avec présentation + bouton à gauche, 1 ou 2 témoignages à droite, au lieu d'une carte seule perdue dans le vide.
 - Barres de défilement masquées sur les bandes horizontales (espaces, filtres, témoignages).
 - Bandeau promo : les « * » de la description deviennent des « · ».
+
+## 16/12 — Fiche produit et numéros de paiement
+- Fiche produit : les témoignages du produit sont sous la description ; sans témoignage, un encart « Leurs résultats : pas encore de témoignage » + lien vers tous les témoignages (plus de vide).
+- Dario confirme : MTN Mobile Money +237 674 13 20 43 est le numéro définitif (plus provisoire). Orange Money définitif : +237 642 04 02 21.

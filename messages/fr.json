@@ -730,7 +730,8 @@
     "pageShareHint": "Après votre achat, ouvrez la fiche du produit et touchez « Partager mon témoignage ». Vous choisissez si votre visage est flouté.",
     "homeTitle": "Leurs résultats",
     "homeAll": "Voir tous les témoignages",
-    "homeIntro": "Des clientes racontent leur parcours avec nos produits. Chaque témoignage est relu par notre équipe."
+    "homeIntro": "Des clientes racontent leur parcours avec nos produits. Chaque témoignage est relu par notre équipe.",
+    "productEmpty": "Pas encore de témoignage pour ce produit. Les avis de nos clientes apparaîtront ici dès qu'ils auront été relus."
   },
   "examples": {
     "ribbon": "Exemple – démonstration",

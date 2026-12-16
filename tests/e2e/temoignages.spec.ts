@@ -27,6 +27,7 @@ test("témoignage : la cliente qui a acheté partage avant/après, caché jusqu'
   await login(page, "690000006");
   await page.goto(`/produit/${PRODUCT}`);
   await expect(page.getByTestId("testimonials")).toHaveCount(0); // aucun témoignage inventé : rien tant que rien n'est validé
+  await expect(page.getByTestId("product-testimonials-empty")).toBeVisible(); // juste un encart « pas encore de témoignage »
   await page.getByTestId("share-testimonial").click();
   await expect(page).toHaveURL(/temoignage$/);
   await expectNoHorizontalOverflow(page);
