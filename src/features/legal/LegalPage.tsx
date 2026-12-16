@@ -19,7 +19,7 @@ export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   const sections = t.raw(`${kind}.sections`) as Section[];
   return (
     <article className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-bold text-primary">{t(`${kind}.title`)}</h1>
+      <h1 className="page-title">{t(`${kind}.title`)}</h1>
       <p className="text-xs text-ink/70">{t("updated")}</p>
       <p>{fill(t.raw(`${kind}.intro`) as string)}</p>
       {sections.map((s) => (

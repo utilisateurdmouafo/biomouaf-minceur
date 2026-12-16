@@ -30,7 +30,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <MarkRead unread={unread} />
-      <h1 className="text-xl font-bold text-primary">{t("notifications.title")}</h1>
+      <h1 className="page-title">{t("notifications.title")}</h1>
       {rows.length === 0 ? (
         <Examples kind="notifications" fallback={<p className="text-sm text-ink/70">{t("notifications.none")}</p>} />
       ) : (

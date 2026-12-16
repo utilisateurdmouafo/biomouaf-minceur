@@ -298,3 +298,4 @@ Rulings :
 - 16/12 (suite) : zones de Douala créées sur le modèle de Yaoundé (migration 0029) : Proche Bonamoussadi 1 000, Centre 1 500, Est/sud/Bonabéri 2 000 FCFA, livreurs de la boutique de Douala ; Douala retirée de l'envoi par agence. Téléphone boutique Douala +237 673 79 12 34.
 - Ruling : répartition des quartiers de Douala par distance à Bonamoussadi, faite par Claude ; Dario peut la corriger dans « Zones ».
 - 16/12 : Meta a refusé la vérification (« raison sociale absente du site »). Pied de page : « © BIOMOUAF SOLUTION · Entreprise individuelle · RCCM RC/YAO/2022/A/311 » sur toutes les pages (test legal.spec), puis nouvelle demande dans Meta.
+- 16/12 : style tecdaut étendu aux autres pages publiques : utilitaires `page-title` / `section-title` (titres serif 28 à 40 px), fiche produit (photo en carte arrondie, titre 26 à 36 px, bouton 50 px, description en carte, témoignages en carte). 112 tests OK.

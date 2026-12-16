@@ -19,7 +19,7 @@ export default async function WelcomePage({ params, searchParams }: {
   const t = await getTranslations("login");
   return (
     <div className="mx-auto max-w-sm space-y-4 pt-4">
-      <h1 className="text-2xl font-bold text-primary">{t("welcome")}</h1>
+      <h1 className="page-title">{t("welcome")}</h1>
       <NameForm next={target} />
     </div>
   );

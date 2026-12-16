@@ -73,7 +73,7 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   if (items.length === 0) {
     return (
       <div className="space-y-3 pt-4 text-center">
-        <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
+        <h1 className="page-title">{t("title")}</h1>
         <p className="text-sm text-ink/70">{t("empty")}</p>
         <Link href="/" className="btn-primary">{t("seeProducts")}</Link>
       </div>
@@ -94,7 +94,7 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
 
   return (
     <div className="mx-auto max-w-xl space-y-4">
-      <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <ol className="flex gap-2 text-xs text-ink/70">
         {(["cart", "delivery", "payment"] as Step[]).map((s, i) => (
           <li key={s} className={s === step ? "font-bold text-primary" : ""}>{t(`step${i + 1}` as "step1")}</li>

@@ -12,7 +12,7 @@ export default async function ClientMessages({ params }: { params: Promise<{ loc
   const t = await getTranslations("account");
   return (
     <div className="mx-auto max-w-xl space-y-3">
-      <h1 className="text-xl font-bold text-primary">{t("messages")}</h1>
+      <h1 className="page-title">{t("messages")}</h1>
       {messages.length === 0 && <Examples kind="messages" fallback={null} />}
       <Thread clientId={profile.id} me={profile.id} messages={messages} />
     </div>

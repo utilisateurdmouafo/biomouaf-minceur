@@ -19,7 +19,7 @@ export default async function RendezVous({ params }: { params: Promise<{ locale:
   const t = await getTranslations("rdv");
   return (
     <div className="mx-auto max-w-xl space-y-3">
-      <h1 className="text-xl font-bold text-primary">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-sm text-ink/70">{t("intro")}</p>
       <BookingForm
         boutiques={((boutiques ?? []) as { id: string; name: string; orange_money_number: string | null; mtn_money_number: string | null }[]).map((b) => ({ id: b.id, name: b.name, orange: b.orange_money_number, mtn: b.mtn_money_number }))}

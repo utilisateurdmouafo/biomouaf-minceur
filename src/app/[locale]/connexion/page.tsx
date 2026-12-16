@@ -25,7 +25,7 @@ export default async function LoginPage({
   const safe = safeNext(next);
   return (
     <div className="mx-auto max-w-sm space-y-4 pt-4">
-      <h1 className="text-2xl font-bold text-primary">{t("title")}</h1>
+      <h1 className="page-title">{t("title")}</h1>
       <p className="text-sm text-ink/80">{t("googleIntro")}</p>
       {erreur && <p role="alert" className="text-sm text-red-700">{t("googleError")}</p>}
       <GoogleButton next={safe} />

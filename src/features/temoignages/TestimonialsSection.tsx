@@ -16,7 +16,7 @@ export async function TestimonialsSection({ productId, slug }: { productId: stri
   if (items.length === 0)
     return (
       <section className="card space-y-2 p-4 md:col-span-2" data-testid="product-testimonials-empty">
-        <h2 className="font-serif text-xl font-semibold text-primary">{t("title")}</h2>
+        <h2 className="section-title">{t("title")}</h2>
         <p className="text-sm text-ink/70">{t("productEmpty")}</p>
         <div className="flex flex-wrap gap-2">
           {share}
@@ -25,9 +25,9 @@ export async function TestimonialsSection({ productId, slug }: { productId: stri
       </section>
     );
   return (
-    <section className="space-y-3 md:col-span-2" data-testid="testimonials">
+    <section className="panel space-y-3 md:col-span-2" data-testid="testimonials">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-serif text-xl font-semibold text-primary">{t("title")}</h2>
+        <h2 className="section-title">{t("title")}</h2>
         {share}
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

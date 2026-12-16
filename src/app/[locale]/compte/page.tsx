@@ -38,7 +38,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-xl font-bold text-primary">{t("hello", { name: profile.full_name || profile.phone || "" })}</h1>
+        <h1 className="page-title">{t("hello", { name: profile.full_name || profile.phone || "" })}</h1>
         <form action={logout}><button className="text-xs text-ink/70 underline">{tn("logout")}</button></form>
       </div>
 

@@ -19,7 +19,7 @@ export default async function TestimonialsPage({ params }: { params: Promise<{ l
   return (
     <div className="space-y-4" data-testid="testimonials-page">
       <div className="space-y-1">
-        <h1 className="font-serif text-2xl font-semibold text-primary">{t("title")}</h1>
+        <h1 className="page-title">{t("title")}</h1>
         <p className="text-sm text-ink/75">{t("pageIntro")}</p>
         {real > 0 && <p className="text-xs font-medium text-ink/60">{t("count", { n: real })}</p>}
       </div>

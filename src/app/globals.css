@@ -104,3 +104,11 @@ video {
 /* Bandes qui défilent à l'horizontale : pas de barre de défilement visible. */
 [data-scroll-x] { scrollbar-width: none; }
 [data-scroll-x]::-webkit-scrollbar { display: none; }
+
+/* Grand titre de page (pages publiques), façon shop.tecdaut.be */
+@utility page-title {
+  @apply font-serif text-[clamp(28px,6.5vw,40px)] font-medium leading-[1.12] tracking-[-0.015em] text-ink;
+}
+@utility section-title {
+  @apply font-serif text-2xl font-medium tracking-[-0.015em] text-ink;
+}
