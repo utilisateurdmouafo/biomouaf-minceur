@@ -1,11 +1,25 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLinkStatus } from "next/link";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 /** Onglets de l'espace pro : défilement horizontal signalé par un fondu et une flèche, onglet actif souligné et ramené en vue. */
 export function ProNav({ links, moreLabel, children }: { links: { href: string; label: string }[]; moreLabel: string; children?: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  // Précharge tous les onglets en arrière-plan, un par un, pour que le clic soit instantané
+  useEffect(() => {
+    let i = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      if (i >= links.length) return;
+      router.prefetch(links[i++].href, { kind: "full" } as never);
+      timer = setTimeout(next, 400);
+    };
+    timer = setTimeout(next, 800);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une fois par chargement de l'espace pro
+  }, []);
   const ref = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ left: false, right: false });
   const active = links.filter((l) => pathname === l.href || pathname.startsWith(`${l.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
@@ -27,7 +41,7 @@ export function ProNav({ links, moreLabel, children }: { links: { href: string; 
         {links.map((l) => {
           const on = l.href === active;
           return (
-            <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined}
+            <Link key={l.href} href={l.href} prefetch aria-current={on ? "page" : undefined}
               className={`relative shrink-0 whitespace-nowrap px-3 py-2.5 text-sm transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-full after:transition-colors ${on ? "font-semibold text-primary after:bg-primary" : "text-ink/70 after:bg-transparent hover:text-ink"}`}>
               {l.label}
               <PendingBar />

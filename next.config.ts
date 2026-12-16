@@ -6,6 +6,9 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.
 const nextConfig: NextConfig = {
   // photos produits envoyées par le gérant (préparées ensuite en WebP 1200 px)
   experimental: {
+    // Les pages déjà ouvertes (ou préchargées) s'affichent tout de suite pendant 1 min ;
+    // chaque enregistrement (revalidatePath) vide ce cache, donc on ne voit jamais d'ancienne donnée après une action.
+    staleTimes: { dynamic: 60, static: 300 },
     serverActions: {
       bodySizeLimit: "12mb",
       // formulaires envoyés depuis le domaine public, relayé par Cloudflare jusqu'à Render
