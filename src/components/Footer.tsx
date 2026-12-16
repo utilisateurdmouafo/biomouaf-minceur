@@ -21,7 +21,9 @@ export async function Footer() {
           <Link href="/confidentialite" className="underline">{tl("privacyLink")}</Link>
           <Link href="/conditions" className="underline">{tl("termsLink")}</Link>
         </p>
-        <p className="text-xs">© {new Date().getFullYear()} {brand.name}. {t("rights")}</p>
+        <p className="text-xs" data-testid="legal-name">
+          © {new Date().getFullYear()} {brand.legal.name} · {brand.legal.form} · RCCM {brand.legal.rccm}. {t("rights")}
+        </p>
       </div>
     </footer>
   );

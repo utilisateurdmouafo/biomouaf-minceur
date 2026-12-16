@@ -15,3 +15,11 @@ test("liens vers les pages légales en bas de l'accueil", async ({ page }) => {
   await page.getByRole("link", { name: "Confidentialité" }).click();
   await expect(page).toHaveURL(/\/confidentialite$/);
 });
+
+test("la raison sociale exacte BIOMOUAF SOLUTION figure en bas de chaque page (vérification Meta)", async ({ page }) => {
+  for (const path of ["/", "/boutique", "/conditions"]) {
+    await page.goto(path);
+    await expect(page.getByTestId("legal-name")).toContainText("BIOMOUAF SOLUTION");
+    await expect(page.getByTestId("legal-name")).toContainText("RCCM RC/YAO/2022/A/311");
+  }
+});

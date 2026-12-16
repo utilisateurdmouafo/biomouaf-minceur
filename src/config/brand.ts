@@ -17,6 +17,8 @@ export const brand = {
     background: "#fbfaf5",
     text: "#1f2a1a",
   },
+  /** Raison sociale exacte (exigée par Meta pour la vérification de l'entreprise) */
+  legal: { name: "BIOMOUAF SOLUTION", form: "Entreprise individuelle", rccm: "RC/YAO/2022/A/311" },
   contact: {
     address: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant, Yaoundé · Bonamoussadi, à côté de l'hôtel St James, Douala",
     /** Une ligne par boutique (pied de page) */
