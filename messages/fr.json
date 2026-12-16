@@ -197,7 +197,8 @@
       "zones": "Zones de livraison",
       "messages": "Messages",
       "settings": "Réglages",
-      "spaces": "Espaces"
+      "spaces": "Espaces",
+      "testimonials": "Témoignages"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -638,5 +639,47 @@
         }
       ]
     }
+  },
+  "testimonials": {
+    "title": "Leurs résultats",
+    "share": "Partager mon témoignage",
+    "disclaimer": "Résultats individuels, ils varient d'une personne à l'autre.",
+    "before": "Avant",
+    "after": "Après",
+    "compare": "Glisser pour comparer avant et après",
+    "usedFor": "Utilisé pendant {duration}",
+    "count": "{n, plural, one {# témoignage} other {# témoignages}}",
+    "formTitle": "Mon témoignage",
+    "formIntro": "Votre témoignage sera relu par notre équipe avant d'être publié.",
+    "displayName": "Prénom ou initiales",
+    "displayNameHint": "Ex. : Aïcha M. ou A. M.",
+    "city": "Ville",
+    "duration": "Durée d'utilisation",
+    "durationHint": "Ex. : 3 semaines",
+    "body": "Votre expérience",
+    "bodyHint": "Quelques phrases (10 à 600 caractères)",
+    "photoBefore": "Photo avant",
+    "photoAfter": "Photo après",
+    "privacy": "Confidentialité des photos",
+    "privacyFull": "Photo entière",
+    "privacyBlur": "Flouter le visage (haut de la photo)",
+    "privacyBody": "Corps seulement (haut de la photo coupé)",
+    "consent": "J'accepte que mes photos et mon témoignage soient publiés sur le site.",
+    "send": "Envoyer mon témoignage",
+    "sending": "Envoi…",
+    "sent": "Merci ! Votre témoignage sera publié après validation.",
+    "error": "L'envoi n'a pas abouti. Réessayez.",
+    "preview": "Aperçu de ce qui sera publié",
+    "proTitle": "Témoignages",
+    "pending": "À valider",
+    "validated": "Publiés",
+    "refused": "Refusés",
+    "approve": "Valider",
+    "refuse": "Refuser",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer définitivement ce témoignage et ses photos ?",
+    "none": "Aucun témoignage ici.",
+    "consentAt": "Consentement donné le {date}",
+    "privacyLabel": "Photos : {mode}"
   }
 }

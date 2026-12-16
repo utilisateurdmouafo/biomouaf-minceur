@@ -1,0 +1,55 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+import { getProfile } from "@/lib/auth";
+
+export type Testimonial = {
+  id: string; productId: string; displayName: string; city: string; duration: string; body: string;
+  privacy: "entiere" | "visage_floute" | "corps"; status: "en_attente" | "valide" | "refuse";
+  createdAt: string; consentAt: string; before: string | null; after: string | null; productName?: string;
+};
+
+type Row = {
+  id: string; product_id: string; display_name: string; city: string; duration: string; body: string; privacy: Testimonial["privacy"];
+  status: Testimonial["status"]; created_at: string; consent_at: string; before_path: string; after_path: string; products?: { name_fr: string } | null;
+};
+
+const COLS = "id, product_id, display_name, city, duration, body, privacy, status, created_at, consent_at, before_path, after_path";
+
+/** Photos d'un espace privé : liens signés valables 1 h, que la base n'accorde que pour un témoignage validé (ou à la modération). */
+async function withPhotos(rows: Row[]): Promise<Testimonial[]> {
+  if (rows.length === 0) return [];
+  const supabase = await createClient();
+  const paths = rows.flatMap((r) => [r.before_path, r.after_path]);
+  const { data } = await supabase.storage.from("temoignages").createSignedUrls(paths, 3600);
+  const url = new Map((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]));
+  return rows.map((r) => ({
+    id: r.id, productId: r.product_id, displayName: r.display_name, city: r.city, duration: r.duration, body: r.body, privacy: r.privacy,
+    status: r.status, createdAt: r.created_at, consentAt: r.consent_at, before: url.get(r.before_path) ?? null, after: url.get(r.after_path) ?? null,
+    productName: r.products?.name_fr,
+  }));
+}
+
+/** Témoignages validés d'un produit, les plus récents d'abord. */
+export async function getPublishedTestimonials(productId: string): Promise<Testimonial[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("testimonials").select(COLS).eq("product_id", productId).eq("status", "valide").order("created_at", { ascending: false }).limit(30);
+  return withPhotos((data ?? []) as Row[]);
+}
+
+/** Tous les témoignages, pour la modération (la base ne les montre qu'au gérant et à la diététicienne principale). */
+export async function getAllTestimonials(): Promise<Testimonial[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("testimonials").select(`${COLS}, products(name_fr)`).order("created_at", { ascending: false }).limit(200);
+  return withPhotos((data ?? []) as unknown as Row[]);
+}
+
+/** Le produit accepte-t-il les témoignages, et la personne connectée peut-elle en écrire un (cliente qui l'a acheté) ? */
+export async function testimonialAccess(productId: string): Promise<{ allowed: boolean; canShare: boolean }> {
+  const supabase = await createClient();
+  const { data: allowed } = await supabase.rpc("testimonials_allowed", { p_product: productId });
+  if (!allowed) return { allowed: false, canShare: false };
+  const profile = await getProfile();
+  if (profile?.role !== "client") return { allowed: true, canShare: false };
+  const { data: bought } = await supabase.rpc("has_bought", { p_product: productId });
+  return { allowed: true, canShare: !!bought };
+}

@@ -6,7 +6,7 @@ import type { Locale } from "@/config/brand";
 export type Badge = "promo" | "new" | "top";
 export type ProductCard = {
   id: string; slug: string; name: string; priceFcfa: number; basePriceFcfa: number; promoPercent: number;
-  isNew: boolean; isTop: boolean; fresh: boolean; badge: Badge | null; createdAt: string; position: number; images: string[]; spaceId: string | null;
+  isNew: boolean; isTop: boolean; fresh: boolean; badge: Badge | null; testimonials: number; createdAt: string; position: number; images: string[]; spaceId: string | null;
 };
 export type ProductDetail = ProductCard & { description: string };
 
@@ -29,12 +29,13 @@ export function pickBadge(p: { promoPercent: number; isNew: boolean; isTop: bool
   return null;
 }
 
-function toCard(r: Row, locale: Locale, topIds = new Set<string>()): ProductCard {
+function toCard(r: Row, locale: Locale, topIds = new Set<string>(), counts = new Map<string, number>()): ProductCard {
   const base = { promoPercent: r.promo_percent, isNew: r.is_new, isTop: r.is_top, createdAt: r.created_at };
   return {
     ...base,
     badge: pickBadge(base, topIds, r.id),
     fresh: isFresh(base),
+    testimonials: counts.get(r.id) ?? 0,
     position: r.position,
     id: r.id,
     slug: r.slug,
@@ -47,6 +48,13 @@ function toCard(r: Row, locale: Locale, topIds = new Set<string>()): ProductCard
 }
 
 const COLS = "id, slug, name_fr, name_en, desc_fr, desc_en, price_fcfa, sale_price_fcfa, promo_percent, is_new, is_top, created_at, position, category_id, product_images(url, position)";
+
+/** Nombre de témoignages validés par produit. */
+async function testimonialCounts(): Promise<Map<string, number>> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("testimonial_counts");
+  return new Map(((data ?? []) as { product_id: string; n: number }[]).map((r) => [r.product_id, Number(r.n)]));
+}
 
 /** Les 4 plus vendus (commandes payées), pour le badge « Top vente ». */
 async function topSellerIds(): Promise<Set<string>> {
@@ -78,9 +86,9 @@ export async function getProducts(locale: Locale, spaceId?: string): Promise<Pro
   const supabase = await createClient();
   let q = supabase.from("products").select(COLS).eq("active", true);
   if (spaceId) q = q.eq("category_id", spaceId);
-  const [{ data, error }, top] = await Promise.all([q.order("position").order("name_fr"), topSellerIds()]);
+  const [{ data, error }, top, counts] = await Promise.all([q.order("position").order("name_fr"), topSellerIds(), testimonialCounts()]);
   if (error) throw error;
-  return (data as Row[]).map((r) => toCard(r, locale, top));
+  return (data as Row[]).map((r) => toCard(r, locale, top, counts));
 }
 
 export async function getProduct(slug: string, locale: Locale): Promise<ProductDetail | null> {

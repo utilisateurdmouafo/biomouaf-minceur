@@ -4,7 +4,7 @@ import type { ProductCard } from "@/features/catalogue/queries";
 
 const card = (o: Partial<ProductCard>): ProductCard => ({
   id: "x", slug: "x", name: "x", priceFcfa: 1000, basePriceFcfa: 1000, promoPercent: 0, isNew: false, isTop: false, fresh: false,
-  badge: null, createdAt: "2026-10-01T00:00:00Z", position: 0, images: [], spaceId: null, ...o,
+  badge: null, testimonials: 0, createdAt: "2026-10-01T00:00:00Z", position: 0, images: [], spaceId: null, ...o,
 });
 const spaces = [{ id: "s1", slug: "minceur" }, { id: "s2", slug: "sante" }];
 const list = [

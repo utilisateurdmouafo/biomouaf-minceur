@@ -206,3 +206,11 @@ Task 11: complete
 - Ruling: le menu « 3 barres » existe aussi sur ordinateur, pour la langue et l'espace pro retirés de la barre.
 - Simulation locale pour vérifier le rendu : tests/demo/simulation.sql (jamais en production).
 - Dario ne veut plus de captures : il vérifie lui-même en ligne.
+
+## Badges et témoignages avant/après (16/12, demande de Dario)
+- Badge Nouveau rouge #E3262E, majuscules, ombre, pulsation 3 fois au chargement (coupée si l'appareil demande moins d'animations). Badge promo ~1,3x, prix en promo plus gros, ancien prix barré à côté (sans « FCFA » sur la carte pour tenir à 360 px).
+- Migration 0023 : table testimonials (consentement obligatoire en base, statut en_attente/valide/refuse), bucket PRIVÉ « temoignages » (lecture : la cliente, la modération, ou une photo d'un témoignage validé ; servie par liens signés 1 h).
+- Témoignages acceptés sur l'espace Minceur et les thés/tisanes (nom contenant thé, tisane, tea). Seule une cliente ayant un achat payé du produit peut en proposer un.
+- Modération : /pro/temoignages pour le gérant et la diététicienne principale (valider, refuser, supprimer avec les photos).
+- Ruling: « flouter le visage » = gros pixels sur le tiers haut de la photo, « corps seulement » = tiers haut coupé, faits sur le téléphone avant l'envoi (la photo d'origine ne quitte jamais l'appareil) — pas de détection de visage ; si le visage est plus bas, la modération refuse.
+- Ruling: la section « Leurs résultats » n'existe pas tant qu'aucun témoignage n'est validé ; le bouton « Partager » s'affiche seul pour une acheteuse.

@@ -197,7 +197,8 @@
       "zones": "Delivery zones",
       "messages": "Messages",
       "settings": "Settings",
-      "spaces": "Spaces"
+      "spaces": "Spaces",
+      "testimonials": "Testimonials"
     },
     "shop": {
       "title": "Shop orders",
@@ -638,5 +639,47 @@
         }
       ]
     }
+  },
+  "testimonials": {
+    "title": "Their results",
+    "share": "Share my testimonial",
+    "disclaimer": "Individual results, they vary from one person to another.",
+    "before": "Before",
+    "after": "After",
+    "compare": "Slide to compare before and after",
+    "usedFor": "Used for {duration}",
+    "count": "{n, plural, one {# testimonial} other {# testimonials}}",
+    "formTitle": "My testimonial",
+    "formIntro": "Our team will review your testimonial before it is published.",
+    "displayName": "First name or initials",
+    "displayNameHint": "E.g. Aïcha M. or A. M.",
+    "city": "City",
+    "duration": "How long you used it",
+    "durationHint": "E.g. 3 weeks",
+    "body": "Your experience",
+    "bodyHint": "A few sentences (10 to 600 characters)",
+    "photoBefore": "Before photo",
+    "photoAfter": "After photo",
+    "privacy": "Photo privacy",
+    "privacyFull": "Whole photo",
+    "privacyBlur": "Blur the face (top of the photo)",
+    "privacyBody": "Body only (top of the photo cropped)",
+    "consent": "I agree that my photos and testimonial are published on the website.",
+    "send": "Send my testimonial",
+    "sending": "Sending…",
+    "sent": "Thank you! Your testimonial will be published once approved.",
+    "error": "Sending failed. Please try again.",
+    "preview": "Preview of what will be published",
+    "proTitle": "Testimonials",
+    "pending": "To review",
+    "validated": "Published",
+    "refused": "Refused",
+    "approve": "Approve",
+    "refuse": "Refuse",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this testimonial and its photos for good?",
+    "none": "No testimonials here.",
+    "consentAt": "Consent given on {date}",
+    "privacyLabel": "Photos: {mode}"
   }
 }

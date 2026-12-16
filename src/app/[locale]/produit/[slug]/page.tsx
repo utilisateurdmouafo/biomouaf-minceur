@@ -5,6 +5,7 @@ import type { Locale } from "@/config/brand";
 import { PriceTag, ProductBadge } from "@/features/catalogue/PriceTag";
 import { getProduct } from "@/features/catalogue/queries";
 import { Gallery } from "@/features/catalogue/Gallery";
+import { TestimonialsSection } from "@/features/temoignages/TestimonialsSection";
 import { AddToCartButton } from "@/features/catalogue/AddToCartButton";
 
 type Params = { params: Promise<{ locale: Locale; slug: string }> };
@@ -36,6 +37,7 @@ export default async function ProductPage({ params }: Params) {
         <div className="whitespace-pre-line text-sm leading-relaxed text-ink/90">{product.description}</div>
         <p className="text-xs text-ink/70">{t("disclaimer")}</p>
       </div>
+      <TestimonialsSection productId={product.id} slug={product.slug} />
     </article>
   );
 }
