@@ -281,6 +281,7 @@ Rulings :
 
 ## 16/12 — Page d'accueil retravaillée (retour de Dario : « ça ressemble à rien »)
 - En-tête ordinateur : les onglets se coupaient au milieu des mots (« Accue/il », « Résulta/ts ») avec le nom de marque et le badge promo. Onglet « Accueil » retiré (le logo y mène), texte des onglets sur une ligne. Test e2e à 1024/1280/1440.
+- (puis, à la demande de Dario) témoignages déplacés après les produits, et les 3 cartes Livré/Suivi/Paiement tout en bas.
 - « Leurs résultats » : bloc teinté avec présentation + bouton à gauche, 1 ou 2 témoignages à droite, au lieu d'une carte seule perdue dans le vide.
 - Barres de défilement masquées sur les bandes horizontales (espaces, filtres, témoignages).
 - Bandeau promo : les « * » de la description deviennent des « · ».

@@ -62,17 +62,6 @@ export default async function HomePage({ params, searchParams }: {
         </section>
       )}
 
-      <ul className="grid grid-cols-3 gap-2 sm:gap-3" data-testid="trust">
-        {trust.map((c) => (
-          <li key={c.text} className="card flex flex-col items-center gap-1.5 px-2 py-2.5 text-center sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{c.icon}</svg>
-            </span>
-            <span className="text-[11px] font-medium leading-tight text-ink/80 sm:text-sm">{c.text}</span>
-          </li>
-        ))}
-      </ul>
-
       {spaces.length > 0 && (
         <section className="space-y-2">
           <h2 className="font-serif text-xl font-semibold text-primary">{t("spaces")}</h2>
@@ -93,6 +82,8 @@ export default async function HomePage({ params, searchParams }: {
         </section>
       )}
 
+      <ShopBrowser spaces={spaces} products={products} initialFilter={readFilter(q, spaces)} initialSort={readSort(q.tri)} />
+
       {testimonials.length > 0 && (
         <section className="rounded-3xl bg-primary/5 p-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:p-5" data-testid="home-testimonials">
           <div className="mb-3 space-y-2 sm:mb-0 sm:self-center sm:pr-2">
@@ -106,7 +97,16 @@ export default async function HomePage({ params, searchParams }: {
         </section>
       )}
 
-      <ShopBrowser spaces={spaces} products={products} initialFilter={readFilter(q, spaces)} initialSort={readSort(q.tri)} />
+      <ul className="grid grid-cols-3 gap-2 sm:gap-3" data-testid="trust">
+        {trust.map((c) => (
+          <li key={c.text} className="card flex flex-col items-center gap-1.5 px-2 py-2.5 text-center sm:flex-row sm:gap-3 sm:px-4 sm:py-3 sm:text-left">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{c.icon}</svg>
+            </span>
+            <span className="text-[11px] font-medium leading-tight text-ink/80 sm:text-sm">{c.text}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
