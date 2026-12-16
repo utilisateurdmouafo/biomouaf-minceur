@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { sql } from "./db";
 import { expectNoHorizontalOverflow, expectSignedIn, login, openMenu } from "./helpers";
 
 test("accueil à 360 px sans débordement, en FR puis en EN", async ({ page }) => {
@@ -18,10 +19,29 @@ test("accueil à 360 px sans débordement, en FR puis en EN", async ({ page }) =
   await expectNoHorizontalOverflow(page);
 });
 
-test("connexion par numéro : un nouveau numéro devient un compte client", async ({ page }) => {
-  await login(page, "6 90 00 00 09");
+test("connexion par numéro : un nouveau numéro devient un compte client, son nom est demandé une seule fois", async ({ page, context }) => {
+  await sql`update profiles set full_name = '' where phone = '+237690000009'`;
+  await page.goto("/connexion");
+  await page.locator('input[name="phone"]').fill("6 90 00 00 09");
+  await page.getByRole("button", { name: /recevoir le code/i }).click();
+  await page.locator('input[name="code"]').fill("123456");
+  await page.getByRole("button", { name: /valider/i }).click();
+  await expect(page).toHaveURL(/\/bienvenue/);
+  await expectNoHorizontalOverflow(page);
+  await page.locator('input[name="full_name"]').fill("Aïcha Mballa");
+  await page.getByRole("button", { name: "Enregistrer" }).click();
   await expect(page).toHaveURL(/\/compte/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Aïcha Mballa");
   await expectSignedIn(page);
+  // seconde connexion : plus de question
+  await context.clearCookies();
+  await page.waitForTimeout(6_000);
+  await page.goto("/connexion");
+  await page.locator('input[name="phone"]').fill("690000009");
+  await page.getByRole("button", { name: /recevoir le code/i }).click();
+  await page.locator('input[name="code"]').fill("123456");
+  await page.getByRole("button", { name: /valider/i }).click();
+  await expect(page).toHaveURL(/\/compte/);
 });
 
 test("le même numéro écrit autrement retrouve le même compte", async ({ page, context }) => {

@@ -35,6 +35,12 @@ export async function login(page: Page, phone: string) {
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: /valider|confirm/i }).click();
   await page.waitForURL((url) => !url.pathname.includes("connexion"));
+  // Première connexion sans nom : écran « Comment vous appelez-vous ? »
+  if (page.url().includes("/bienvenue")) {
+    await page.locator('input[name="full_name"]').fill("Cliente Test");
+    await page.getByRole("button", { name: /enregistrer|save/i }).click();
+    await page.waitForURL((url) => !url.pathname.includes("bienvenue"));
+  }
 }
 
 /** Aucune carte n'a son texte collé au bord : marge intérieure d'au moins 8 px (sauf cartes photo marquées data-flush). */

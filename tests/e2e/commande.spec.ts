@@ -18,6 +18,12 @@ test("commande en livraison jusqu'au statut « paiement à vérifier »", async 
   await page.getByRole("button", { name: "Recevoir le code" }).click();
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: "Valider" }).click();
+  // première connexion : le nom est demandé, puis retour au panier
+  await page.waitForURL(/\/bienvenue|\/panier/);
+  if (page.url().includes("/bienvenue")) {
+    await page.locator('input[name="full_name"]').fill("Cliente Test");
+    await page.getByRole("button", { name: "Enregistrer" }).click();
+  }
   await page.waitForURL(/\/panier/);
   await expect(page.getByTestId("cart-item")).toHaveCount(1); // panier conservé après connexion
 

@@ -77,7 +77,11 @@
     "googleIntro": "Un clic avec votre compte Google, sans mot de passe.",
     "googleError": "La connexion avec Google n'a pas abouti. Réessayez.",
     "orPhone": "ou avec votre numéro WhatsApp",
-    "phoneSoon": "La connexion par numéro WhatsApp arrive très bientôt. En attendant, touchez « Continuer avec Google » ci-dessus : c'est immédiat."
+    "phoneSoon": "La connexion par numéro WhatsApp arrive très bientôt. En attendant, touchez « Continuer avec Google » ci-dessus : c'est immédiat.",
+    "welcome": "Bienvenue !",
+    "nameHint": "Votre nom permet à la boutique et à la diététicienne de vous reconnaître.",
+    "namePlaceholder": "Ex. : Aïcha Mballa",
+    "nameError": "Entrez votre nom (2 lettres au moins)."
   },
   "footer": {
     "contact": "Contact",

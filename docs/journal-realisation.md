@@ -263,3 +263,7 @@ Rulings :
 ## 16/12 — Champ numéro visible avant WhatsApp (demande de Dario)
 - Le champ « Numéro WhatsApp » est toujours affiché sur /connexion. Tant que NEXT_PUBLIC_PHONE_LOGIN ≠ 1 (Meta pas encore activé), le bouton affiche un message clair (« arrive très bientôt, utilisez Google ») au lieu d'une erreur ; aucun appel à Supabase.
 - Vérifié à 360 px et 1280 px avec un build NEXT_PUBLIC_PHONE_LOGIN=0. Ruling : pas de test e2e permanent (la suite tourne avec l'envoi actif) — coût si faux : régression non détectée automatiquement.
+
+## 16/12 — Nom demandé à la première connexion (demande de Dario)
+- Connexion par numéro (ou compte Google sans nom) : écran /bienvenue « Comment vous appelez-vous ? », une seule fois, puis retour vers la page prévue (panier, compte…).
+- Tests : socle (nom demandé une fois, pas à la 2e connexion), commande (panier conservé après le nom), suite complète.

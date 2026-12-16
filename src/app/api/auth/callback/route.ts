@@ -19,11 +19,10 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error && data.user) {
-      let target = safe;
-      if (!target) {
-        const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
-        target = profile ? homeForRole(profile.role as Role) : "/";
-      }
+      const { data: profile } = await supabase.from("profiles").select("role, full_name").eq("id", data.user.id).single();
+      let target = safe ?? (profile ? homeForRole(profile.role as Role) : "/");
+      // Compte Google sans nom : on le demande une fois
+      if (profile && !profile.full_name?.trim()) target = `/bienvenue?next=${encodeURIComponent(target)}`;
       return NextResponse.redirect(new URL(`${prefix}${target === "/" && prefix ? "" : target}`, origin));
     }
   }
