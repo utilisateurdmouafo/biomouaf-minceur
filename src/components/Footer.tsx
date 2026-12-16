@@ -31,11 +31,13 @@ export async function Footer() {
           </ul>
         </div>
 
-        <div className="space-y-2">
+        <address className="space-y-1 not-italic" data-testid="footer-contact">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/50">{t("contact")}</p>
-          <p><a href={`mailto:${brand.contact.email}`} className="inline-flex min-h-9 items-center hover:text-primary">{brand.contact.email}</a></p>
-          <p><a href={brand.contact.facebook} className="inline-flex min-h-9 items-center hover:text-primary" target="_blank" rel="noopener">{t("follow")}</a></p>
-        </div>
+          <p className="pt-1 font-semibold text-ink">{brand.legal.name}</p>
+          <p>{brand.legal.city}</p>
+          <p><a href={`tel:${brand.legal.phone}`} className="inline-flex min-h-9 items-center font-semibold text-primary">{formatPhone(brand.legal.phone)}</a></p>
+          <p><a href={`mailto:${brand.contact.email}`} className="inline-flex min-h-9 items-center break-all hover:text-primary">{brand.contact.email}</a></p>
+        </address>
       </div>
       <div className="border-t border-primary/10">
         <div className="mx-auto flex max-w-[1080px] flex-col gap-2 px-4 py-4 text-xs text-ink/55 sm:px-6 md:flex-row md:items-center md:justify-between">

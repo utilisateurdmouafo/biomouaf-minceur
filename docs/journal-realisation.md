@@ -306,3 +306,6 @@ Rulings :
 - Dario : « c'est quoi ce truc 10… supprime ça et embellis la page ». Le bloc « Exemples (démonstration) · Ajouter 10 exemples » est retiré, ainsi que l'action de création d'exemples (ExampleButtons, createExampleTestimonials, deleteExampleTestimonials).
 - Ruling : les exemples déjà en base restent gérés par l'interrupteur Réglages ; ils ne s'affichent jamais dans la modération. Coût si faux : aucun, la base de prod n'en a pas.
 - Nouvelle mise en page : titre Fraunces + intro, pastilles À valider / Publiés / Refusés avec compteur, sections en panel, cartes avec photos Avant/Après étiquetées, citation, puces confidentialité/consentement, boutons 44 px.
+
+## 16/12 soir : bloc Contact du pied de page (vérification Meta)
+- Dario : ne garder que l'essentiel pour Meta, avec contact@biomouafsolution.com. Le bloc Contact affiche maintenant BIOMOUAF SOLUTION, Yaoundé, Cameroun, +237 6 94 25 37 17 et contact@biomouafsolution.com (lien Facebook retiré). brand.contact.email = contact@ partout (pages légales comprises). Les boutiques restent dans leur colonne.

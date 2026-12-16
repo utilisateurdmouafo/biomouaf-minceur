@@ -5,7 +5,7 @@ for (const [path, title] of [["/confidentialite", "Politique de confidentialité
   test(`page publique ${path}`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-    await expect(page.getByText("biomouafm@gmail.com").first()).toBeVisible();
+    await expect(page.getByText("contact@biomouafsolution.com").first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
   });
 }
@@ -32,4 +32,15 @@ test("le pied de page donne les deux boutiques avec leur numéro", async ({ page
   await expect(shops.nth(0).getByRole("link")).toHaveAttribute("href", "tel:+237674132043");
   await expect(shops.nth(1)).toContainText("Bonamoussadi");
   await expect(shops.nth(1).getByRole("link")).toHaveAttribute("href", "tel:+237673791234");
+});
+
+test("le bloc Contact du pied de page donne ce que Meta vérifie : nom légal, ville, téléphone, e-mail du domaine", async ({ page }) => {
+  await page.goto("/");
+  const c = page.getByTestId("footer-contact");
+  await expect(c).toContainText("BIOMOUAF SOLUTION");
+  await expect(c).toContainText("Yaoundé");
+  await expect(c.getByRole("link", { name: /6 94 25 37 17/ })).toHaveAttribute("href", "tel:+237694253717");
+  await expect(c.getByRole("link", { name: "contact@biomouafsolution.com" })).toHaveAttribute("href", "mailto:contact@biomouafsolution.com");
+  await expect(c).not.toContainText("gmail");
+  await expectNoHorizontalOverflow(page);
 });

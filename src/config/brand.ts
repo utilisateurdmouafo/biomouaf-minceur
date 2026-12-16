@@ -18,7 +18,7 @@ export const brand = {
     text: "#1f2a1a",
   },
   /** Raison sociale exacte (exigée par Meta pour la vérification de l'entreprise) */
-  legal: { name: "BIOMOUAF SOLUTION", form: "Entreprise individuelle", rccm: "RC/YAO/2022/A/311" },
+  legal: { name: "BIOMOUAF SOLUTION", form: "Entreprise individuelle", rccm: "RC/YAO/2022/A/311", city: "Yaoundé, Cameroun", phone: "+237694253717" },
   contact: {
     address: "Odza, entrée Koweït, en face de l'hôtel Le Flamboyant, Yaoundé · Bonamoussadi, à côté de l'hôtel St James, Douala",
     /** Une ligne par boutique (pied de page) */
@@ -27,7 +27,7 @@ export const brand = {
       { city: "Douala", label: "Bonamoussadi, à côté de l'hôtel St James", phone: "+237673791234" },
     ],
     phone: "+237674132043",
-    email: "biomouafm@gmail.com",
+    email: "contact@biomouafsolution.com",
     facebook: "https://www.facebook.com/people/Biomouaf-Solution/61596337195611/",
   },
   country: {
