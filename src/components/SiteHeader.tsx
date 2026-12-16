@@ -41,7 +41,6 @@ export function SiteHeader(p: Props) {
 
   const filtre = search.get("filtre");
   const tabs = [
-    { href: "/", label: t.home, active: pathname === "/" },
     { href: "/boutique", label: t.shop, active: pathname === "/boutique" && filtre !== "promos" },
     { href: PROMOS, label: t.promos, active: pathname === "/boutique" && filtre === "promos", count: p.promoCount },
     { href: "/rendez-vous", label: t.appointment, active: pathname.startsWith("/rendez-vous") },
@@ -63,13 +62,13 @@ export function SiteHeader(p: Props) {
             <span className="hidden font-serif text-lg font-semibold text-primary xl:inline">{p.brandName}</span>
           </Link>
 
-          <nav aria-label={t.mainNav} className="ml-4 hidden items-center gap-1 lg:flex">
+          <nav aria-label={t.mainNav} className="ml-3 hidden items-center gap-0.5 lg:flex">
             {tabs.map((tab) => (
               <Link
                 key={tab.label}
                 href={tab.href}
                 aria-current={tab.active ? "page" : undefined}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 ${tab.active ? "bg-primary text-white" : "text-ink/80 hover:bg-primary/10 hover:text-primary"}`}
+                className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors duration-200 ${tab.active ? "bg-primary text-white" : "text-ink/80 hover:bg-primary/10 hover:text-primary"}`}
               >
                 {tab.label}
                 {!!tab.count && <Count n={tab.count} inverted={tab.active} />}

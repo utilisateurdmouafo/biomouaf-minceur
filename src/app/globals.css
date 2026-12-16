@@ -89,3 +89,7 @@ video {
   animation: badge-pulse 0.9s ease-in-out 0.3s 3;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
+
+/* Bandes qui défilent à l'horizontale : pas de barre de défilement visible. */
+[data-scroll-x] { scrollbar-width: none; }
+[data-scroll-x]::-webkit-scrollbar { display: none; }

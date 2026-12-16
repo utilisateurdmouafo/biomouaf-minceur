@@ -278,3 +278,9 @@ Rulings :
 - Carte partagée TestimonialCard (fiche produit, page, accueil).
 - Ruling: l'aperçu de l'accueil est placé entre les espaces et la grille de produits — visible sans trop repousser les produits — si faux, le descendre sous la grille.
 - Tests : resultats.spec.ts en 360 et 1280.
+
+## 16/12 — Page d'accueil retravaillée (retour de Dario : « ça ressemble à rien »)
+- En-tête ordinateur : les onglets se coupaient au milieu des mots (« Accue/il », « Résulta/ts ») avec le nom de marque et le badge promo. Onglet « Accueil » retiré (le logo y mène), texte des onglets sur une ligne. Test e2e à 1024/1280/1440.
+- « Leurs résultats » : bloc teinté avec présentation + bouton à gauche, 1 ou 2 témoignages à droite, au lieu d'une carte seule perdue dans le vide.
+- Barres de défilement masquées sur les bandes horizontales (espaces, filtres, témoignages).
+- Bandeau promo : les « * » de la description deviennent des « · ».

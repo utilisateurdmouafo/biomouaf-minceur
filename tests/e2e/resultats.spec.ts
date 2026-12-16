@@ -41,3 +41,22 @@ test("le menu mène à « Résultats »", async ({ page }, info) => {
   await page.getByTestId("menu-results").click();
   await expect(page).toHaveURL(/\/temoignages$/);
 });
+
+test("en-tête ordinateur : chaque onglet tient sur une seule ligne", async ({ page }, info) => {
+  test.skip(!info.project.name.includes("desktop"), "onglets visibles seulement sur ordinateur");
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const tabs = page.getByRole("navigation", { name: /./ }).first().getByRole("link");
+    const n = await tabs.count();
+    expect(n).toBeGreaterThan(3);
+    for (let i = 0; i < n; i++) {
+      const box = await tabs.nth(i).boundingBox();
+      expect(box!.height, `onglet ${i} à ${width}px`).toBeLessThanOrEqual(40);
+      expect(await tabs.nth(i).evaluate((a) => getComputedStyle(a).whiteSpace), "le texte d'un onglet ne se coupe jamais").toBe("nowrap");
+    }
+    await expectNoHorizontalOverflow(page);
+    const row = page.getByTestId("site-header").locator("> div").first();
+    expect(await row.evaluate((d) => d.scrollWidth <= d.clientWidth), `en-tête sans débordement à ${width}px`).toBe(true);
+  }
+});

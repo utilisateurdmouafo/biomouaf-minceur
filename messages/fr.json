@@ -729,7 +729,8 @@
     "pageShareTitle": "Vous aussi, partagez votre expérience",
     "pageShareHint": "Après votre achat, ouvrez la fiche du produit et touchez « Partager mon témoignage ». Vous choisissez si votre visage est flouté.",
     "homeTitle": "Leurs résultats",
-    "homeAll": "Voir tous les témoignages"
+    "homeAll": "Voir tous les témoignages",
+    "homeIntro": "Des clientes racontent leur parcours avec nos produits. Chaque témoignage est relu par notre équipe."
   },
   "examples": {
     "ribbon": "Exemple – démonstration",

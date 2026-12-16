@@ -17,7 +17,7 @@ export default async function HomePage({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const tt = await getTranslations("testimonials");
-  const [products, spaces, testimonials] = await Promise.all([getProducts(locale), getSpaces(locale), getPublicTestimonials(locale, 3)]);
+  const [products, spaces, testimonials] = await Promise.all([getProducts(locale), getSpaces(locale), getPublicTestimonials(locale, 2)]);
   const featured = await getFeatured(locale, products);
   const trust = [
     { text: t("trustDelivery"), icon: <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01" /> },
@@ -40,7 +40,7 @@ export default async function HomePage({ params, searchParams }: {
                 {featured.promoPercent > 0 ? t("onSale") : t("spotlight")}
               </p>
               <h2 className="line-clamp-2 font-serif text-lg font-semibold leading-tight sm:text-3xl">{featured.name}</h2>
-              <p className="line-clamp-2 text-xs text-white/85 sm:text-sm">{featured.description}</p>
+              <p className="line-clamp-2 text-xs text-white/85 sm:text-sm">{featured.description.replace(/\s*\*\s+/g, " · ").replace(/^ · /, "")}</p>
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-3">
@@ -94,13 +94,14 @@ export default async function HomePage({ params, searchParams }: {
       )}
 
       {testimonials.length > 0 && (
-        <section className="space-y-2" data-testid="home-testimonials">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-serif text-xl font-semibold text-primary">{tt("homeTitle")}</h2>
-            <Link href="/temoignages" className="shrink-0 text-sm font-semibold text-primary underline" data-testid="home-testimonials-all">{tt("homeAll")}</Link>
+        <section className="rounded-3xl bg-primary/5 p-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:p-5" data-testid="home-testimonials">
+          <div className="mb-3 space-y-2 sm:mb-0 sm:self-center sm:pr-2">
+            <h2 className="font-serif text-xl font-semibold text-primary sm:text-2xl">{tt("homeTitle")}</h2>
+            <p className="text-sm leading-relaxed text-ink/75">{tt("homeIntro")}</p>
+            <Link href="/temoignages" className="btn-outline inline-flex min-h-10 px-4 text-sm" data-testid="home-testimonials-all">{tt("homeAll")}</Link>
           </div>
-          <ul data-scroll-x className="-mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-            {testimonials.map((x) => <TestimonialCard key={x.id} x={x} showProduct className="w-72 shrink-0 snap-start sm:w-auto" />)}
+          <ul data-scroll-x className={`-mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-1 sm:col-span-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 ${testimonials.length > 1 ? "sm:grid-cols-2" : "sm:max-w-sm sm:grid-cols-1"}`}>
+            {testimonials.map((x) => <TestimonialCard key={x.id} x={x} showProduct className={`shrink-0 snap-start sm:w-auto ${testimonials.length > 1 ? "w-72" : "w-full"}`} />)}
           </ul>
         </section>
       )}

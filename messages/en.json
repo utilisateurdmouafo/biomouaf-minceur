@@ -729,7 +729,8 @@
     "pageShareTitle": "Share your experience too",
     "pageShareHint": "After your purchase, open the product page and tap \"Share my testimonial\". You choose whether your face is blurred.",
     "homeTitle": "Their results",
-    "homeAll": "See all testimonials"
+    "homeAll": "See all testimonials",
+    "homeIntro": "Customers share their journey with our products. Every testimonial is reviewed by our team."
   },
   "examples": {
     "ribbon": "Example – demo",
