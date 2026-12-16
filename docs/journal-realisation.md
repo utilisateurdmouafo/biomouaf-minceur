@@ -295,3 +295,5 @@ Rulings :
 - Ruling : le bouton « Ajouter au panier » reste sur la carte (vente directe, contrairement à tecdaut) mais devient « 🛒 Ajouter » (nom accessible complet) pour tenir sur une ligne à 360 px.
 - Ruling : les 3 cartes de confiance passent en lignes pleine largeur sur mobile (à 3 colonnes, « diététicienne » se coupait).
 - Boutique Douala (Bonamoussadi, à côté de l'hôtel St James) : migration 0028 (mêmes numéros que Odza, point de retrait, bandeau). Zones de livraison de Douala à fixer par Dario.
+- 16/12 (suite) : zones de Douala créées sur le modèle de Yaoundé (migration 0029) : Proche Bonamoussadi 1 000, Centre 1 500, Est/sud/Bonabéri 2 000 FCFA, livreurs de la boutique de Douala ; Douala retirée de l'envoi par agence. Téléphone boutique Douala +237 673 79 12 34.
+- Ruling : répartition des quartiers de Douala par distance à Bonamoussadi, faite par Claude ; Dario peut la corriger dans « Zones ».
