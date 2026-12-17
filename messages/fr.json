@@ -175,7 +175,11 @@
       "unavailable": "Un produit ou un lieu n'est plus disponible.",
       "unknown": "Une erreur est survenue. Réessayez."
     },
-    "fee": "Frais : {fee}"
+    "fee": "Frais : {fee}",
+    "shortTitle": "Pas assez de stock à {shop} :",
+    "shortNone": "{name} : plus en stock ici.",
+    "shortSome": "{name} : il n'en reste que {n} ici.",
+    "shortElsewhere": "Disponible à {shop} : choisissez cette ville ou ce point de retrait."
   },
   "orders": {
     "title": "Commande n° {number}",
@@ -621,7 +625,8 @@
     "closedReason": "Motif (facultatif)",
     "addClosed": "Fermer ce jour",
     "removeClosed": "Rouvrir",
-    "noClosed": "Aucun jour fermé."
+    "noClosed": "Aucun jour fermé.",
+    "stockLabel": "Stock :"
   },
   "legal": {
     "privacyLink": "Confidentialité",

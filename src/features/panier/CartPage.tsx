@@ -38,7 +38,13 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   const fee = mode === "livraison" ? (zone?.feeFcfa ?? 0) : 0;
   const total = subtotal + fee;
 
-  const deliveryValid =
+  const boutiqueId = mode === "livraison" ? zone?.boutiqueId : pickup?.boutiqueId;
+  // Articles que la boutique choisie n'a pas en quantité suffisante (vérifié avant de commander)
+  const short = boutiqueId ? items.filter((i) => (data.stock[`${i.productId}|${boutiqueId}`] ?? 0) < i.qty) : [];
+  const otherShop = (productId: string, qty: number) =>
+    Object.keys(data.boutiques).find((b) => b !== boutiqueId && (data.stock[`${productId}|${b}`] ?? 0) >= qty);
+
+  const deliveryValid = short.length === 0 &&
     name.trim().length >= 2 && phone.trim().length >= 9 && (mode === "livraison" ? !!zone && address.trim().length >= 3 : !!pickup);
 
   async function submit(e: React.FormEvent) {
@@ -192,6 +198,23 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
             <span className="text-sm font-medium">{t("phone")}</span>
             <input name="contactPhone" type="tel" className="input" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" required />
           </label>
+          {short.length > 0 && boutiqueId && (
+            <div role="alert" className="space-y-1 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800" data-testid="stock-short">
+              <p className="font-semibold">{t("shortTitle", { shop: data.boutiques[boutiqueId] ?? "" })}</p>
+              <ul className="list-disc space-y-0.5 pl-5">
+                {short.map((i) => {
+                  const left = data.stock[`${i.productId}|${boutiqueId}`] ?? 0;
+                  const other = otherShop(i.productId, i.qty);
+                  return (
+                    <li key={i.productId}>
+                      {left > 0 ? t("shortSome", { name: i.name, n: left }) : t("shortNone", { name: i.name })}
+                      {other && <> {t("shortElsewhere", { shop: data.boutiques[other] })}</>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           {Totals}
           <div className="flex gap-2">
             <button type="button" className="btn-outline flex-1" onClick={() => setStep("cart")}>{t("back")}</button>

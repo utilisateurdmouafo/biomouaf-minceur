@@ -327,3 +327,4 @@ Rulings :
 - Migration 0031 : le gérant est prévenu des nouvelles commandes ; boutique et gérant prévenus quand le livreur livre.
 - Migration 0032 : `order_items.available` + RPC `set_item_availability` ; la boutique coche chaque article, la cliente est prévenue si un article manque.
 - Ruling : les commandes restent groupées par numéro (Dario s'est corrigé).
+- 17/12 : Dario change le numéro Orange Money de paiement : +237 692 63 44 74 (migration 0039), pour toutes les boutiques.

@@ -175,7 +175,11 @@
       "unavailable": "A product or location is no longer available.",
       "unknown": "Something went wrong. Please try again."
     },
-    "fee": "Fee: {fee}"
+    "fee": "Fee: {fee}",
+    "shortTitle": "Not enough stock at {shop}:",
+    "shortNone": "{name}: out of stock here.",
+    "shortSome": "{name}: only {n} left here.",
+    "shortElsewhere": "Available at {shop}: choose that city or pick-up point."
   },
   "orders": {
     "title": "Order no. {number}",
@@ -621,7 +625,8 @@
     "closedReason": "Reason (optional)",
     "addClosed": "Close this day",
     "removeClosed": "Reopen",
-    "noClosed": "No closed day."
+    "noClosed": "No closed day.",
+    "stockLabel": "Stock:"
   },
   "legal": {
     "privacyLink": "Privacy",

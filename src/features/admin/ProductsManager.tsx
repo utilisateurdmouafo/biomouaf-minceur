@@ -11,7 +11,7 @@ import { saveProduct } from "./actions";
 import { sendPhotos } from "./sendPhotos";
 import { PromoFields } from "./PromoFields";
 
-export type AdminProduct = { id: string; name: string; price: number; salePrice: number; promoPercent: number; isNew: boolean; active: boolean; example: boolean; img: string | null; spaceId: string | null; spaceName: string | null; stock: number };
+export type AdminProduct = { id: string; name: string; price: number; salePrice: number; promoPercent: number; isNew: boolean; active: boolean; example: boolean; img: string | null; spaceId: string | null; spaceName: string | null; stock: number; stocks: { shop: string; qty: number }[] };
 
 /** Liste des produits du gérant : recherche, filtre par espace, pastille visible/caché, stock, et ajout dans un panneau. */
 export function ProductsManager({ products, spaces }: { products: AdminProduct[]; spaces: { id: string; name: string }[] }) {
@@ -71,7 +71,12 @@ export function ProductsManager({ products, spaces }: { products: AdminProduct[]
                     {p.isNew && <span className="rounded-full bg-primary px-1.5 text-[11px] font-bold text-white">{t("markNew")}</span>}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink/60">
-                    <span className={p.stock === 0 ? "font-medium text-red-700" : undefined}>{t("stockShort", { n: p.stock })}</span>
+                    <span data-testid="product-stocks">
+                      {t("stockLabel")}{" "}
+                      {p.stocks.map((s, k) => (
+                        <span key={s.shop} className={s.qty === 0 ? "font-semibold text-red-700" : undefined}>{k > 0 && " · "}{s.shop} {s.qty}</span>
+                      ))}
+                    </span>
                     <span aria-hidden>·</span>
                     <span>{p.spaceName ?? t("noSpace")}</span>
                     {p.example && <span className="rounded-full bg-accent/15 px-2 py-0.5 font-medium text-accent">{t("example")}</span>}

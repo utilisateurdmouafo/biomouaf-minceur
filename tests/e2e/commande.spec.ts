@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { expectNoHorizontalOverflow, login } from "./helpers";
+import { sql } from "./db";
 
 async function addFirstProducts(page: Page, n: number) {
   await page.goto("/");
@@ -117,4 +118,37 @@ test("un code qui n'a pas la bonne forme est signalé tout de suite", async ({ p
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Annuler la commande" }).click();
   await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "annulee");
+});
+
+test("stock seulement dans l'autre boutique : le panier le dit avant de commander", async ({ page }) => {
+  const P = "00000000-0000-0000-0000-0000000000f1";
+  const ODZA = "00000000-0000-0000-0000-0000000000b1";
+  const [{ qty: before }] = await sql`select qty from stock where product_id = ${P} and boutique_id = ${ODZA}`;
+  await sql`update stock set qty = 0 where product_id = ${P} and boutique_id = ${ODZA}`;
+  try {
+    await login(page, "690000006");
+    await page.goto("/produit/produit-demo-1");
+    await page.getByRole("button", { name: "Ajouter au panier" }).first().click();
+    await page.goto("/panier");
+    await page.getByRole("button", { name: "Commander" }).click();
+    await page.getByLabel("Retrait en boutique ou point de retrait").check();
+    await page.locator('select[name="pickupCity"]').selectOption("Yaoundé");
+    const v = await page.locator('select[name="pickupPoint"] option').nth(1).getAttribute("value");
+    await page.locator('select[name="pickupPoint"]').selectOption(v!);
+    await page.locator('input[name="name"]').fill("Client Stock");
+    const warn = page.getByTestId("stock-short");
+    await expect(warn).toContainText("Pas assez de stock à Boutique Yaoundé (Odza)");
+    await expect(warn).toContainText("plus en stock ici");
+    await expect(warn).toContainText("Disponible à Boutique Douala");
+    await expect(page.getByRole("button", { name: "Continuer" })).toBeDisabled();
+    await expectNoHorizontalOverflow(page);
+    // à Douala, c'est bon
+    await page.locator('select[name="pickupCity"]').selectOption("Douala");
+    const d = await page.locator('select[name="pickupPoint"] option').nth(1).getAttribute("value");
+    await page.locator('select[name="pickupPoint"]').selectOption(d!);
+    await expect(warn).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Continuer" })).toBeEnabled();
+  } finally {
+    await sql`update stock set qty = ${before} where product_id = ${P} and boutique_id = ${ODZA}`;
+  }
 });
