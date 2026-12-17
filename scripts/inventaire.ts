@@ -59,6 +59,6 @@ console.log("\n=== RDV");
 for (const a of await all("appointments", "starts_at,status,client_id,created_at")) console.log(`${a.created_at.slice(0, 16)} rdv ${a.starts_at.slice(0, 16)} ${a.status} par ${who.get(a.client_id)}`);
 console.log("\n=== RÉGLAGES", JSON.stringify(await all("settings")));
 console.log("\n=== IMAGES PRODUITS EXTERNES (Unsplash)");
-for (const i of await all("product_images", "product_id,path")) if (/unsplash|demo\//.test(i.path)) console.log(`${pname.get(i.product_id)} ${i.path.slice(0, 60)}`);
+for (const i of await all("product_images", "product_id,url")) if (/unsplash|demo\//.test(i.url)) console.log(`${pname.get(i.product_id)} ${i.url.slice(0, 60)}`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
