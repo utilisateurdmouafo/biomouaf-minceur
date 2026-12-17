@@ -55,9 +55,9 @@ services:
         sync: false
       - key: SEND_SMS_HOOK_SECRET
         sync: false
-      # passer à "1" une fois WhatsApp prêt chez Meta : affiche la connexion par numéro
+      # "1" depuis le 17/12 : connexion par numéro WhatsApp active (la cliente écrit « Code »)
       - key: NEXT_PUBLIC_PHONE_LOGIN
-        value: "0"
+        value: "1"
       - key: SITE_URL
         value: https://biomouafsolution.com
       # domaines publics servis par le relais Cloudflare (cloudflare/worker.js)
