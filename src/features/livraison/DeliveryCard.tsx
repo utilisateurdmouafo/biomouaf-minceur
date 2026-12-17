@@ -1,7 +1,6 @@
 "use client";
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { brand } from "@/config/brand";
 import { waLink } from "@/lib/whatsapp";
 import { markDelivered, markEnRoute } from "./actions";
@@ -9,11 +8,10 @@ import type { LivreurDelivery } from "./queries";
 
 export function DeliveryCard({ d }: { d: LivreurDelivery }) {
   const t = useTranslations("pro.livreur");
-  const router = useRouter();
   const [pending, start] = useTransition();
   const o = d.orders;
   const where = [o.address, o.quarter, o.city].filter(Boolean).join(", ");
-  const act = (fn: () => Promise<unknown>) => start(async () => { await fn(); router.refresh(); });
+  const act = (fn: () => Promise<unknown>) => start(async () => { await fn(); });
   return (
     <li className="card space-y-2 p-3 text-sm" data-testid="delivery" data-status={d.status}>
       <p className="font-semibold">{t("order", { number: o.number })} · {o.contact_name}</p>
@@ -28,8 +26,8 @@ export function DeliveryCard({ d }: { d: LivreurDelivery }) {
              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${where}, ${brand.country.code}`)}`}>{t("map")}</a>
         </div>
       )}
-      {d.status === "attribuee" && <button className="btn-accent w-full" disabled={pending} onClick={() => act(() => markEnRoute(d.order_id))}>{t("enRoute")}</button>}
-      {d.status === "en_route" && <button className="btn-primary w-full" disabled={pending} onClick={() => act(() => markDelivered(d.order_id))}>{t("delivered")}</button>}
+      {d.status === "attribuee" && <button className="btn-accent w-full" disabled={pending} aria-busy={pending} onClick={() => act(() => markEnRoute(d.order_id))}>{t("enRoute")}</button>}
+      {d.status === "en_route" && <button className="btn-primary w-full" disabled={pending} aria-busy={pending} onClick={() => act(() => markDelivered(d.order_id))}>{t("delivered")}</button>}
     </li>
   );
 }

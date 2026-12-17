@@ -1,14 +1,12 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { sendQuote } from "./actions";
 
 export function QuoteResponseForm({ requestId, boutiques, initial }: {
   requestId: string; boutiques: { id: string; name: string }[]; initial: { amount: number; content: string; boutiqueId: string } | null;
 }) {
   const t = useTranslations("quotes");
-  const router = useRouter();
   const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
   const [content, setContent] = useState(initial?.content ?? "");
   const [boutiqueId, setBoutiqueId] = useState(initial?.boutiqueId ?? boutiques[0]?.id ?? "");
@@ -20,7 +18,6 @@ export function QuoteResponseForm({ requestId, boutiques, initial }: {
       start(async () => {
         const r = await sendQuote(requestId, Number(amount.replace(/\s/g, "")), content, boutiqueId);
         setError(r.ok ? null : r.message);
-        router.refresh();
       });
     }}>
       <label className="block space-y-1"><span>{t("amountLabel")}</span>

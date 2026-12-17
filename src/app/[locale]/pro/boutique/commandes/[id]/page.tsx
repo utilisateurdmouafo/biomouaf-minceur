@@ -5,6 +5,7 @@ import { getOrder } from "@/features/commandes/queries";
 import { getAvailableLivreurs } from "@/features/commandes/shop-queries";
 import { OrderView } from "@/features/commandes/OrderView";
 import { ShopOrderActions } from "@/features/commandes/ShopOrderActions";
+import { ItemsCheck } from "@/features/commandes/ItemsCheck";
 
 export default async function ShopOrderPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -16,6 +17,7 @@ export default async function ShopOrderPage({ params }: { params: Promise<{ loca
   return (
     <div className="mx-auto max-w-xl space-y-4">
       <ShopOrderActions order={order} livreurs={livreurs} />
+      {!["livree", "retiree", "annulee"].includes(order.status) && <ItemsCheck order={order} />}
       <OrderView order={order} />
     </div>
   );

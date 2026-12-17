@@ -2,7 +2,6 @@
 import dynamic from "next/dynamic";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { localDay } from "@/lib/dates";
 import { addWeight } from "./actions";
 import type { WeightPoint } from "./queries";
@@ -12,7 +11,6 @@ const WeightChart = dynamic(() => import("./WeightChart"), { ssr: false, loading
 
 export function WeightSection({ clientId, points }: { clientId: string; points: WeightPoint[] }) {
   const t = useTranslations("weight");
-  const router = useRouter();
   const [kg, setKg] = useState("");
   const [date, setDate] = useState(localDay(0));
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +27,6 @@ export function WeightSection({ clientId, points }: { clientId: string; points: 
           if (!r.ok) return setError(t("invalid"));
           setError(null);
           setKg("");
-          router.refresh();
         });
       }}>
         <label className="min-w-0 space-y-1 text-sm font-medium text-ink/80"><span className="whitespace-nowrap">{t("kg")}</span>

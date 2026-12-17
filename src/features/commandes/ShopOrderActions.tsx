@@ -1,7 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { formatFcfa } from "@/lib/money";
 import { waLink } from "@/lib/whatsapp";
 import * as A from "./boutique-actions";
@@ -10,7 +9,6 @@ import type { OrderDetail } from "./queries";
 export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livreurs: { id: string; full_name: string; phone: string }[] }) {
   const t = useTranslations("pro.shop");
   const tc = useTranslations("cart");
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState(false);
@@ -24,7 +22,6 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
       setError(null);
       const res = await fn();
       if (!res.ok) setError(t("error", { message: res.message ?? "" }));
-      router.refresh();
     });
 
   const s = order.status;
@@ -48,8 +45,8 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
           </p>
           {!rejecting ? (
             <div className="grid gap-2 sm:grid-cols-2">
-              <button className="btn-primary" disabled={pending} onClick={() => run(() => A.validatePayment(order.id))}>{t("validate")}</button>
-              <button className="btn-outline" disabled={pending} onClick={() => setRejecting(true)}>{t("reject")}</button>
+              <button className="btn-primary" disabled={pending} aria-busy={pending} onClick={() => run(() => A.validatePayment(order.id))}>{t("validate")}</button>
+              <button className="btn-outline" disabled={pending} aria-busy={pending} onClick={() => setRejecting(true)}>{t("reject")}</button>
             </div>
           ) : (
             <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); run(() => A.rejectPayment(order.id, reason)); }}>
@@ -57,14 +54,14 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
                 <span>{t("rejectReason")}</span>
                 <input name="reason" className="input" placeholder={t("rejectPlaceholder")} value={reason} onChange={(e) => setReason(e.target.value)} required />
               </label>
-              <button className="btn-accent w-full" disabled={pending}>{t("confirmReject")}</button>
+              <button className="btn-accent w-full" disabled={pending} aria-busy={pending}>{t("confirmReject")}</button>
             </form>
           )}
         </>
       )}
 
       {s === "payee" && (
-        <button className="btn-outline w-full" disabled={pending} onClick={() => run(() => A.markPreparing(order.id))}>{t("prepare")}</button>
+        <button className="btn-outline w-full" disabled={pending} aria-busy={pending} onClick={() => run(() => A.markPreparing(order.id))}>{t("prepare")}</button>
       )}
 
       {isLivreur && (s === "payee" || s === "preparation" || s === "attribuee") && (
@@ -77,7 +74,7 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
                 <option value="">{t("chooseLivreur")}</option>
                 {livreurs.map((l) => <option key={l.id} value={l.id}>{l.full_name || l.phone}</option>)}
               </select>
-              <button className="btn-primary w-full" disabled={pending || !livreur}>{t("assign")}</button>
+              <button className="btn-primary w-full" disabled={pending || !livreur} aria-busy={pending}>{t("assign")}</button>
             </>
           )}
         </form>
@@ -87,15 +84,15 @@ export function ShopOrderActions({ order, livreurs }: { order: OrderDetail; livr
         <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); run(() => A.markShipped(order.id, agency, shipment)); }}>
           <input name="agency" className="input" placeholder={t("agency")} value={agency} onChange={(e) => setAgency(e.target.value)} required />
           <input name="shipment" className="input" placeholder={t("shipment")} value={shipment} onChange={(e) => setShipment(e.target.value)} required />
-          <button className="btn-primary w-full" disabled={pending}>{t("ship")}</button>
+          <button className="btn-primary w-full" disabled={pending} aria-busy={pending}>{t("ship")}</button>
         </form>
       )}
 
       {(order.mode === "retrait" || order.mode === "devis") && (s === "payee" || s === "preparation") && (
-        <button className="btn-primary w-full" disabled={pending} onClick={() => run(() => A.markReadyForPickup(order.id))}>{t("ready")}</button>
+        <button className="btn-primary w-full" disabled={pending} aria-busy={pending} onClick={() => run(() => A.markReadyForPickup(order.id))}>{t("ready")}</button>
       )}
       {s === "pret_a_retirer" && (
-        <button className="btn-primary w-full" disabled={pending} onClick={() => run(() => A.markPickedUp(order.id))}>{t("pickedUp")}</button>
+        <button className="btn-primary w-full" disabled={pending} aria-busy={pending} onClick={() => run(() => A.markPickedUp(order.id))}>{t("pickedUp")}</button>
       )}
 
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}

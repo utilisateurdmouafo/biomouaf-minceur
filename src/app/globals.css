@@ -112,3 +112,20 @@ video {
 @utility section-title {
   @apply font-serif text-2xl font-medium tracking-[-0.015em] text-ink;
 }
+
+/* Alertes vivantes : cloche qui sonne, pastille qui clignote, bandeau qui flashe (coupés si l'appareil demande moins d'animations) */
+@keyframes bell-ring { 0%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40%, 60% { transform: rotate(-14deg); } 70% { transform: rotate(0); } }
+@keyframes badge-blink { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.55; } }
+@keyframes alert-flash { 0%, 100% { background-color: #fff; } 50% { background-color: #ffe7d1; } }
+.bell-ring { transform-origin: 50% 10%; animation: bell-ring 1.4s ease-in-out infinite; display: inline-block; }
+.badge-blink { animation: badge-blink 1.2s ease-in-out infinite; }
+.alert-flash { animation: alert-flash 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bell-ring, .badge-blink, .alert-flash { animation: none; } }
+
+/* Bouton en cours d'envoi : petit rond qui tourne tout de suite, pour montrer que le clic est pris en compte */
+@keyframes spin-busy { to { transform: rotate(360deg); } }
+button[aria-busy="true"] { position: relative; cursor: progress; }
+button[aria-busy="true"]::after {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-left: 0.5em; vertical-align: -0.15em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 9999px; animation: spin-busy 0.7s linear infinite;
+}

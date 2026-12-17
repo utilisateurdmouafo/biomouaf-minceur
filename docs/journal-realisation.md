@@ -320,3 +320,10 @@ Rulings :
 ## 16/12 nuit : connexion Google et accueil personnalisé
 - Faux message « La connexion avec Google n'a pas abouti » (présent depuis le début, d'après Dario) : le retour de Google arrive parfois deux fois ; le 2e échange de code échoue alors que la session est déjà ouverte. Le callback regarde maintenant si la personne est connectée avant de conclure à l'échec, et /connexion renvoie une personne déjà connectée vers son espace (ou `next`) sans message.
 - Accueil : « 🌿 Bonjour <prénom> et bienvenue » pour la personne connectée (premier mot du nom). Les visiteurs connectés ne passent pas par la copie Cloudflare, donc pas de prénom servi à quelqu'un d'autre.
+
+## 17/12 — Boutons plus rapides, alertes vivantes, « J'ai / Je n'ai pas »
+- Plus de `router.refresh()` après les actions serveur (elles font déjà `revalidatePath`) : un aller-retour en moins par clic, roue `aria-busy` instantanée.
+- `LiveBell` : vérifie les notifications toutes les 15 s, son + vibration, cloche qui sonne, badge qui clignote, bandeau « Voir / Fermer ».
+- Migration 0031 : le gérant est prévenu des nouvelles commandes ; boutique et gérant prévenus quand le livreur livre.
+- Migration 0032 : `order_items.available` + RPC `set_item_availability` ; la boutique coche chaque article, la cliente est prévenue si un article manque.
+- Ruling : les commandes restent groupées par numéro (Dario s'est corrigé).

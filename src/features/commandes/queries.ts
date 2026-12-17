@@ -13,13 +13,13 @@ export type OrderDetail = {
   payment_rejection_reason: string | null; agency_name: string | null; shipment_number: string | null; delivery_method: "livreur" | "agence" | null;
   boutique_id: string; client_id: string;
   pickup_points: { name: string; address: string } | null;
-  order_items: { product_id: string; name: string; unit_price_fcfa: number; qty: number }[];
+  order_items: { product_id: string; name: string; unit_price_fcfa: number; qty: number; available: boolean | null }[];
   order_events: { status: OrderStatus; note: string | null; created_at: string }[];
 };
 
 const DETAIL = `id, number, status, mode, created_at, city, quarter, address, contact_name, contact_phone, subtotal_fcfa, delivery_fee_fcfa,
   total_fcfa, payment_operator, payment_code, payment_rejection_reason, agency_name, shipment_number, delivery_method, boutique_id, client_id,
-  pickup_points(name, address), order_items(product_id, name, unit_price_fcfa, qty), order_events(status, note, created_at)`;
+  pickup_points(name, address), order_items(product_id, name, unit_price_fcfa, qty, available), order_events(status, note, created_at)`;
 
 /** Une commande lisible par l'utilisateur connecté (la RLS décide), ou null. */
 export async function getOrder(id: string): Promise<OrderDetail | null> {

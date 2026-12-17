@@ -2,7 +2,6 @@
 import Image from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { toast } from "@/lib/toast";
 import { deletePhoto, movePhoto } from "./actions";
 import { sendPhotos } from "./sendPhotos";
@@ -38,7 +37,6 @@ export function PhotoManager({ productId, images }: { productId: string; images:
 /** Envoi des photos une par une, réduites dans le navigateur, avec la progression et les erreurs lisibles. */
 function PhotoUploader({ productId }: { productId: string }) {
   const t = useTranslations("admin");
-  const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -55,7 +53,6 @@ function PhotoUploader({ productId }: { productId: string }) {
       toast(t("photosAdded", { n: added }));
       if (input.current) input.current.value = "";
       if (warnings.length) setMsg({ ok: true, text: t("photoWarning", { list: warnings.join(" · ") }) });
-      router.refresh();
     }
   }
 

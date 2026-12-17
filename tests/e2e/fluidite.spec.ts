@@ -6,7 +6,8 @@ test("changer d'espace dans la boutique est instantané : aucune page rechargée
   const [{ id }] = await sql`select id from categories where slug = 'sante'`;
   await sql`update products set category_id = ${id} where slug = 'produit-demo-2'`;
   await page.goto("/boutique");
-  await expect(page.getByTestId("product-card")).toHaveCount(4);
+  const [{ n: all }] = await sql`select count(*)::int as n from products where active`;
+  await expect(page.getByTestId("product-card")).toHaveCount(all);
   const documents: string[] = [];
   page.on("request", (r) => { if (r.url().includes("/boutique") && (r.resourceType() === "document" || r.headers()["rsc"])) documents.push(r.url()); }); // les préchargements des autres pages sont voulus
   await page.getByTestId("shop-filter").filter({ hasText: "Biomouaf Santé" }).click();
@@ -14,7 +15,7 @@ test("changer d'espace dans la boutique est instantané : aucune page rechargée
   await expect(page.locator("[data-testid=shop-filter][aria-current=page]")).toHaveText("Biomouaf Santé");
   await expect(page).toHaveURL(/filtre=sante/);
   await page.getByRole("link", { name: "Tous", exact: true }).click();
-  await expect(page.getByTestId("product-card")).toHaveCount(4);
+  await expect(page.getByTestId("product-card")).toHaveCount(all);
   expect(documents).toEqual([]);
   await sql`update products set category_id = (select id from categories where slug = 'minceur') where slug = 'produit-demo-2'`;
 });

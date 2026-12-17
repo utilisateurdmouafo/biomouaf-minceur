@@ -22,7 +22,10 @@ export async function OrderView({ order }: { order: OrderDetail }) {
         <ul className="space-y-1">
           {order.order_items.map((i) => (
             <li key={i.product_id} className="flex justify-between gap-2">
-              <span className="min-w-0">{i.qty} × {i.name}</span>
+              <span className="min-w-0">
+                {i.qty} × {i.name}
+                {i.available === false && <span className="ml-2 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700" data-testid="item-unavailable">{t("itemUnavailable")}</span>}
+              </span>
               <span className="shrink-0">{formatFcfa(i.qty * i.unit_price_fcfa)}</span>
             </li>
           ))}

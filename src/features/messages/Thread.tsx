@@ -44,7 +44,7 @@ export function Thread({ clientId, me, messages }: { clientId: string; me: strin
       <form className="flex gap-2" onSubmit={(e) => {
         e.preventDefault();
         if (!body.trim()) return;
-        start(async () => { const r = await sendMessage(clientId, body); if (r.ok) setBody(""); router.refresh(); });
+        start(async () => { const r = await sendMessage(clientId, body); if (r.ok) setBody(""); });
       }}>
         <textarea name="body" rows={2} className="input min-h-12 py-2" placeholder={t("placeholder")} aria-label={t("placeholder")} value={body} onChange={(e) => setBody(e.target.value)} />
         <button className="btn-primary shrink-0 self-end" disabled={pending || !body.trim()}>{t("send")}</button>

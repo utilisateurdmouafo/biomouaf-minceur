@@ -1,13 +1,11 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { cancelMyOrder, resubmitPayment } from "./client-actions";
 
 export function ClientOrderActions({ orderId, status, reason }: { orderId: string; status: string; reason: string | null }) {
   const t = useTranslations("orders");
   const tc = useTranslations("cart");
-  const router = useRouter();
   const [operator, setOperator] = useState<"orange" | "mtn">("orange");
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +23,6 @@ export function ClientOrderActions({ orderId, status, reason }: { orderId: strin
             const res = await resubmitPayment(orderId, operator, code);
             setBusy(false);
             if (!res.ok) return setError(tc(`errors.${res.error}`));
-            router.refresh();
           }}
         >
           <p role="alert" className="text-sm text-red-700">{t("rejected", { reason: reason ?? "" })}</p>
@@ -47,7 +44,6 @@ export function ClientOrderActions({ orderId, status, reason }: { orderId: strin
         onClick={async () => {
           if (!window.confirm(t("cancelConfirm"))) return;
           await cancelMyOrder(orderId);
-          router.refresh();
         }}
       >
         {t("cancel")}

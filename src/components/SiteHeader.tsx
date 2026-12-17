@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { CartLink } from "./CartLink";
 import { logout } from "@/features/auth/actions";
 import { SpaceIcon } from "./SpaceIcon";
+import { LiveBell } from "@/features/notifications/LiveBell";
 
 type Labels = Record<
   | "home" | "shop" | "promos" | "appointment" | "quote" | "results" | "account" | "login" | "cart" | "pro" | "menu" | "closeMenu"
@@ -17,7 +18,7 @@ type Labels = Record<
 
 type Props = {
   logo: string; brandName: string; phone: string; loggedIn: boolean; accountHref: string; proHref: string | null;
-  unread: number; promoCount: number; spaces: { slug: string; name: string }[]; labels: Labels;
+  unread: number; role?: string; promoCount: number; spaces: { slug: string; name: string }[]; labels: Labels;
 };
 
 const PROMOS = { pathname: "/boutique", query: { filtre: "promos" } } as const;
@@ -78,17 +79,21 @@ export function SiteHeader(p: Props) {
 
           <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
             <CartLink label={t.cart} />
+            {p.loggedIn ? (
+              <LiveBell initial={p.unread} label={t.bell} role={p.role ?? "client"} />
+            ) : (
             <Link href="/notifications" className="relative inline-flex size-10 items-center justify-center rounded-full hover:bg-black/5" aria-label={t.bell} data-testid="bell">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-              </svg>
-              {p.unread > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 min-w-5 rounded-full bg-accent px-1 text-center text-[11px] font-bold leading-5 text-white" data-testid="bell-count">
-                  {p.unread > 99 ? "99+" : p.unread}
-                </span>
-              )}
-            </Link>
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                </svg>
+                {p.unread > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 min-w-5 rounded-full bg-accent px-1 text-center text-[11px] font-bold leading-5 text-white" data-testid="bell-count">
+                    {p.unread > 99 ? "99+" : p.unread}
+                  </span>
+                )}
+              </Link>
+            )}
             {p.loggedIn ? (
               <Link href={p.proHref ?? p.accountHref} className="btn ml-1 hidden min-h-11 whitespace-nowrap border border-primary/15 bg-white px-4 text-ink shadow-sm hover:bg-primary/5 lg:inline-flex" data-testid="account-link">
                 <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM5 21a7 7 0 0 1 14 0" /></svg>

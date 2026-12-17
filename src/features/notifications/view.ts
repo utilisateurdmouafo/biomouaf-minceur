@@ -12,6 +12,10 @@ export function notificationView(n: NotificationRow, role: string = "client"): N
       return { key: n.kind, values: { number: Number(p.number), total: Number(p.total) }, href: `/pro/boutique/commandes/${str(p.order_id)}` };
     case "commande_statut":
       return { key: n.kind, values: { number: Number(p.number), status: str(p.status) }, href: `/compte/commandes/${str(p.order_id)}` };
+    case "article_indisponible":
+      return { key: n.kind, values: { number: Number(p.number), name: str(p.name) }, href: `/compte/commandes/${str(p.order_id)}` };
+    case "commande_livree":
+      return { key: n.kind, values: { number: Number(p.number) }, href: `/pro/boutique/commandes/${str(p.order_id)}` };
     case "livraison_attribuee":
       return { key: n.kind, values: { number: Number(p.number) }, href: "/pro/livreur" };
     case "rdv_confirme":

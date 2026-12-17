@@ -195,7 +195,8 @@
     "cancelConfirm": "Cancel this order?",
     "rejected": "The shop could not confirm your payment: {reason}",
     "resubmit": "Send a new code",
-    "paidWith": "Paid with {operator}, code {code}"
+    "paidWith": "Paid with {operator}, code {code}",
+    "itemUnavailable": "Not available"
   },
   "pro": {
     "nav": {
@@ -250,7 +251,13 @@
       "saved": "Saved",
       "error": "Action failed: {message}",
       "order": "Order no. {number}",
-      "clientContact": "Client"
+      "clientContact": "Client",
+      "checkTitle": "Check the items",
+      "checkHint": "Tap “I have it” or “I don't” for each item. If an item is missing, the customer is notified.",
+      "have": "I have it",
+      "haveNot": "I don't",
+      "allThere": "Everything is here ✓",
+      "missing": "{n, plural, one {# item missing} other {# items missing}}"
     },
     "livreur": {
       "title": "My deliveries",
@@ -472,10 +479,13 @@
     "bell": "Notifications ({count} unread)",
     "none": "No notifications yet.",
     "markRead": "Mark all as read",
+    "open": "Open",
+    "dismiss": "Close",
     "kinds": {
       "commande_nouvelle": "New order no. {number} ({total}): payment to check.",
       "commande_statut": "Order no. {number}: {status}.",
       "livraison_attribuee": "A delivery is assigned to you: order no. {number}.",
+      "commande_livree": "Order no. {number} delivered by the courier.",
       "rdv_confirme": "Appointment confirmed on {startsAt}.",
       "rdv_annule": "Appointment on {startsAt} cancelled.",
       "rdv_rappel": "Reminder: appointment tomorrow, {startsAt}.",
@@ -483,7 +493,8 @@
       "rdv_lien": "The link for your video consultation on {startsAt} is ready.",
       "devis_recu": "Your quote is ready: {amount}.",
       "message": "New message about your follow-up.",
-      "autre": "New notification."
+      "autre": "New notification.",
+      "article_indisponible": "Order no. {number}: “{name}” is not available. The shop will contact you."
     },
     "payment": {
       "payee": "approved",

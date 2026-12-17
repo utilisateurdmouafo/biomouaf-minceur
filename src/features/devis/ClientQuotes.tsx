@@ -35,7 +35,7 @@ function QuoteCard({ q }: { q: ClientQuote }) {
       {q.status === "devis_envoye" && q.quote && !open && (
         <div className="grid grid-cols-2 gap-2">
           <button className="btn-primary" onClick={() => setOpen(true)}>{t("accept")}</button>
-          <button className="btn-outline" disabled={pending} onClick={() => start(async () => { await refuseQuote(q.quote!.id); router.refresh(); })}>{t("refuse")}</button>
+          <button className="btn-outline" disabled={pending} onClick={() => start(async () => { await refuseQuote(q.quote!.id); })}>{t("refuse")}</button>
         </div>
       )}
       {open && q.quote && (

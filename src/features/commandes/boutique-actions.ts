@@ -37,6 +37,10 @@ export async function markShipped(orderId: string, agency: string, shipment: str
   return call("mark_shipped", { p_order: id.parse(orderId), p_agency: text.parse(agency), p_shipment: text.parse(shipment) });
 }
 
+export async function setItemAvailability(orderId: string, productId: string, available: boolean) {
+  return call("set_item_availability", { p_order: id.parse(orderId), p_product: id.parse(productId), p_available: z.boolean().parse(available) });
+}
+
 /** Met à jour la quantité en stock d'un produit pour la boutique de l'utilisateur (la RLS limite à sa boutique). */
 export async function setStock(productId: string, boutiqueId: string, qty: number): Promise<Result> {
   const input = z.object({ p: id, b: id, q: z.number().int().min(0).max(100000) }).parse({ p: productId, b: boutiqueId, q: qty });

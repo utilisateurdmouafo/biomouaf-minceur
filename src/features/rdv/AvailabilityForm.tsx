@@ -1,7 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { localDay } from "@/lib/dates";
 import { addAvailability, deleteAvailability } from "./actions";
 
@@ -10,7 +9,6 @@ const OFFSET = "+01:00";
 
 export function AvailabilityForm() {
   const t = useTranslations("pro.diet");
-  const router = useRouter();
   const [date, setDate] = useState(localDay(1));
   const [from, setFrom] = useState("09:00");
   const [to, setTo] = useState("12:00");
@@ -22,7 +20,6 @@ export function AvailabilityForm() {
       start(async () => {
         const r = await addAvailability(`${date}T${from}:00${OFFSET}`, `${date}T${to}:00${OFFSET}`);
         setError(r.ok ? null : r.message);
-        router.refresh();
       });
     }}>
       <label className="col-span-2 space-y-1 text-sm font-medium text-ink/80"><span>{t("date")}</span>
@@ -39,7 +36,6 @@ export function AvailabilityForm() {
 
 export function DeleteAvailability({ id }: { id: string }) {
   const t = useTranslations("pro.diet");
-  const router = useRouter();
   const [pending, start] = useTransition();
-  return <button className="text-xs text-red-700 underline" disabled={pending} onClick={() => start(async () => { await deleteAvailability(id); router.refresh(); })}>{t("delete")}</button>;
+  return <button className="text-xs text-red-700 underline" disabled={pending} onClick={() => start(async () => { await deleteAvailability(id); })}>{t("delete")}</button>;
 }

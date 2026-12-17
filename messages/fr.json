@@ -195,7 +195,8 @@
     "cancelConfirm": "Annuler cette commande ?",
     "rejected": "La boutique n'a pas pu valider votre paiement : {reason}",
     "resubmit": "Envoyer un nouveau code",
-    "paidWith": "Payé par {operator}, code {code}"
+    "paidWith": "Payé par {operator}, code {code}",
+    "itemUnavailable": "Pas disponible"
   },
   "pro": {
     "nav": {
@@ -250,7 +251,13 @@
       "saved": "Enregistré",
       "error": "Action impossible : {message}",
       "order": "Commande n° {number}",
-      "clientContact": "Client"
+      "clientContact": "Client",
+      "checkTitle": "Vérifier les articles",
+      "checkHint": "Touchez « J'ai » ou « Je n'ai pas » pour chaque article. Si un article manque, la cliente est prévenue.",
+      "have": "J'ai",
+      "haveNot": "Je n'ai pas",
+      "allThere": "Tout est là ✓",
+      "missing": "{n, plural, one {# article manque} other {# articles manquent}}"
     },
     "livreur": {
       "title": "Mes livraisons",
@@ -472,10 +479,13 @@
     "bell": "Notifications ({count} non lues)",
     "none": "Aucune notification pour l'instant.",
     "markRead": "Tout marquer comme lu",
+    "open": "Voir",
+    "dismiss": "Fermer",
     "kinds": {
       "commande_nouvelle": "Nouvelle commande n° {number} ({total}) : paiement à vérifier.",
       "commande_statut": "Commande n° {number} : {status}.",
       "livraison_attribuee": "Une livraison vous est confiée : commande n° {number}.",
+      "commande_livree": "Commande n° {number} livrée par le livreur.",
       "rdv_confirme": "Rendez-vous confirmé le {startsAt}.",
       "rdv_annule": "Rendez-vous du {startsAt} annulé.",
       "rdv_rappel": "Rappel : rendez-vous demain, le {startsAt}.",
@@ -483,7 +493,8 @@
       "rdv_lien": "Le lien de votre consultation en visio du {startsAt} est disponible.",
       "devis_recu": "Votre devis est prêt : {amount}.",
       "message": "Nouveau message de votre suivi.",
-      "autre": "Nouvelle notification."
+      "autre": "Nouvelle notification.",
+      "article_indisponible": "Commande n° {number} : « {name} » n'est pas disponible. La boutique vous contacte."
     },
     "payment": {
       "payee": "validé",

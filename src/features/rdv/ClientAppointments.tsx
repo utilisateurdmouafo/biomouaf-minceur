@@ -1,7 +1,6 @@
 "use client";
 import { useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { brand } from "@/config/brand";
 import { localDay } from "@/lib/dates";
 import { cancelAppointment } from "./actions";
@@ -14,7 +13,6 @@ export type ClientAppointment = {
 export function ClientAppointments({ list }: { list: ClientAppointment[] }) {
   const t = useTranslations("rdv");
   const format = useFormatter();
-  const router = useRouter();
   const [pending, start] = useTransition();
   const today = localDay(0);
   if (list.length === 0) return <p className="text-sm text-ink/70">{t("none")}</p>;
@@ -34,7 +32,7 @@ export function ClientAppointments({ list }: { list: ClientAppointment[] }) {
             )}
             {canCancel && (
               <button className="text-xs text-red-700 underline" disabled={pending}
-                onClick={() => start(async () => { await cancelAppointment(a.id); router.refresh(); })}>{t("cancel")}</button>
+                onClick={() => start(async () => { await cancelAppointment(a.id); })}>{t("cancel")}</button>
             )}
           </li>
         );

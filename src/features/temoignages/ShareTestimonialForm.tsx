@@ -70,7 +70,6 @@ export function ShareTestimonialForm({ productId, slug, userId, defaultName, pro
       }
       toast(staff ? t("staffSent") : t("sent"));
       router.push(staff ? "/pro/temoignages" : `/produit/${slug}`);
-      router.refresh();
     } catch {
       setError(true);
       setBusy(false);
