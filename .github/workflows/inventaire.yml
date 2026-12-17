@@ -1,6 +1,10 @@
 # Lecture seule : sauvegarde complète des données (téléchargeable 30 jours dans l'onglet Actions) + inventaire exemples / ajouts manuels.
 name: Sauvegarde et inventaire
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [realisation]
+    paths: [".github/workflows/inventaire.yml", "scripts/inventaire.ts"]
 
 jobs:
   inventaire:
