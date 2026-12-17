@@ -23,9 +23,11 @@ export function notificationView(n: NotificationRow, role: string = "client"): N
     case "rdv_rappel":
     case "rdv_paiement":
     case "rdv_lien":
+    case "rdv_absence":
+    case "rdv_rembourse":
       return {
         key: n.kind,
-        values: { startsAt: str(p.starts_at), paymentStatus: str(p.payment_status) },
+        values: { startsAt: str(p.starts_at), paymentStatus: str(p.payment_status), amount: Number(p.refund ?? 0) },
         href: staff ? "/pro/dieteticien" : "/compte",
       };
     case "devis_recu":

@@ -38,19 +38,19 @@ select throws_ok($$ select book_appointment('00000000-0000-0000-0000-0000000007b
   'P0001', 'créneau indisponible', 'le client 2 ne peut pas prendre le même créneau');
 select throws_ok($$ select book_appointment('00000000-0000-0000-0000-0000000007b1', (select s9 from t7) + interval '5 hours', 'suivi', 'boutique', null, 'sur_place', null, null) $$,
   'P0001', 'créneau indisponible', 'hors des disponibilités : refusé');
-select throws_ok($$ select book_appointment('00000000-0000-0000-0000-0000000007b1', (select s930 from t7), 'suivi', 'visio', 'whatsapp', 'sur_place', null, null) $$,
-  'P0001', 'paiement Mobile Money requis en visio', 'en visio, paiement par Mobile Money obligatoire');
-select is((select count(*)::int from appointments), 0, 'le client 2 ne voit pas le rendez-vous du client 1');
+select lives_ok($$ select book_appointment('00000000-0000-0000-0000-0000000007b1', (select s930 from t7), 'suivi', 'visio', 'whatsapp', 'mobile_money', null, null) $$,
+  'sans code : le créneau est réservé, à payer ensuite');
+select is((select string_agg(payment_status, ',') from appointments), 'attente', 'le client 2 ne voit que son rendez-vous, en attente de paiement');
 
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000007c1","role":"authenticated"}';
-select lives_ok($$ select cancel_appointment((select id from appointments limit 1)) $$, 'le client 1 annule (la veille au plus tard)');
+select lives_ok($$ select cancel_appointment((select id from appointments where client_id = auth.uid() limit 1)) $$, 'le client 1 annule (la veille au plus tard)');
 select is((select taken from get_free_slots('00000000-0000-0000-0000-0000000007b1', (now() at time zone 'Africa/Douala')::date + 2) where starts_at = (select s9 from t7)), false,
   'après annulation, le créneau redevient libre');
 
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000007c2","role":"authenticated"}';
 select lives_ok($$ select book_appointment('00000000-0000-0000-0000-0000000007b1', (select s9 from t7), 'suivi', 'visio', 'meet', 'mobile_money', 'orange', 'RDV-7-1') $$,
   'le client 2 peut alors le réserver, en visio avec un code');
-select is((select payment_status from appointments where client_id = auth.uid()), 'a_verifier', 'paiement à vérifier par la boutique');
+select is((select payment_status from appointments where client_id = auth.uid() and starts_at = (select s9 from t7) and status = 'confirme'), 'a_verifier', 'paiement à vérifier par la boutique');
 
 select * from finish();
 rollback;

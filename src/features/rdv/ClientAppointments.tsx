@@ -3,11 +3,14 @@ import { useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { brand } from "@/config/brand";
 import { localDay } from "@/lib/dates";
+import { Link } from "@/i18n/navigation";
+import { formatFcfa } from "@/lib/money";
 import { cancelAppointment } from "./actions";
 
 export type ClientAppointment = {
   id: string; type: "bilan" | "suivi"; mode: "boutique" | "visio"; starts_at: string; status: "confirme" | "annule";
-  visio_link: string | null; visio_channel: "whatsapp" | "meet" | null; payment_status: "sur_place" | "a_verifier" | "payee" | "refuse"; boutique: string;
+  visio_link: string | null; visio_channel: "whatsapp" | "meet" | null; payment_status: "sur_place" | "attente" | "a_verifier" | "payee" | "refuse"; boutique: string;
+  refund_status?: "a_rembourser" | "rembourse" | null; refund_fcfa?: number | null;
 };
 
 export function ClientAppointments({ list }: { list: ClientAppointment[] }) {
@@ -24,8 +27,12 @@ export function ClientAppointments({ list }: { list: ClientAppointment[] }) {
         return (
           <li key={a.id} className={`card space-y-1 p-3 text-sm ${a.status === "annule" ? "opacity-60" : ""}`} data-testid="my-appointment">
             <p className="font-semibold">{format.dateTime(new Date(a.starts_at), { dateStyle: "full", timeStyle: "short", timeZone: brand.timezone })}</p>
-            <p>{t(a.type)} · {a.mode === "visio" ? t("visio") : `${t("inShop")} · ${a.boutique}`}</p>
+            <p>{t(a.type)} · {a.mode === "visio" ? t("visio") : `${t("onSite")} · ${a.boutique}`}</p>
             <p className="text-xs text-ink/70">{a.status === "annule" ? t("cancelled") : t(`paymentStatus.${a.payment_status}`)}</p>
+            {a.status === "confirme" && (a.payment_status === "attente" || a.payment_status === "refuse") && (
+              <Link href={`/compte/rendez-vous/${a.id}`} className="btn-primary w-full" data-testid="pay-appointment">{t("payNowLink")}</Link>
+            )}
+            {a.refund_status && <p className="text-xs font-semibold text-accent">{t(a.refund_status === "a_rembourser" ? "refundToDo" : "refundDone", { amount: formatFcfa(a.refund_fcfa ?? 0) })}</p>}
             {a.status === "confirme" && a.mode === "visio" && (
               a.visio_link?.startsWith("http") ? <a className="btn-primary w-full" href={a.visio_link} target="_blank" rel="noopener">{t("join")}</a>
                 : <p className="text-xs">{a.visio_link || t("linkSoon")}</p>

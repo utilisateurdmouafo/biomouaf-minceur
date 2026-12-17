@@ -330,3 +330,11 @@ Rulings :
 - 17/12 : Dario change le numéro Orange Money de paiement : +237 692 63 44 74 (migration 0039), pour toutes les boutiques.
 - 17/12 10:10 : numéro Orange Money corrigé : +237 692 63 84 74 (migration 0040), toutes les boutiques.
 - 17/12 : frais de retrait Mobile Money ajoutés au total (choix de Dario : 1,5 %, minimum 50 F, arrondi aux 50 F), réglables dans Réglages (migration 0041). Le seed les coupe pour les anciens tests ; tests dédiés les activent.
+
+## 17/12 — Rendez-vous payés à l'avance
+
+- Demandes de Dario : deux types « Consultation » (premier rendez-vous) et « Suivi » (rendez-vous suivants) ; tous les rendez-vous payés avant ; moitié remboursée en cas d'absence ; « En ligne » ou « En présentiel », la ville (Yaoundé / Douala) demandée seulement en présentiel.
+- Migration 0042 : statut de paiement « attente », frais de retrait Mobile Money comme pour les commandes, créneau non payé libéré après 2 h (ou 1 h avant le début), RPC pay_appointment, mark_appointment_absent (remboursement = prix / 2), mark_appointment_refunded, notifications rdv_absence / rdv_rembourse.
+- Page /compte/rendez-vous/[id] avec le même panneau de paiement que les commandes. Agenda diététicien : bloc « Rendez-vous passés à traiter » (absente / remboursé).
+- Ruling : en ligne, le rendez-vous est rattaché à la boutique de Yaoundé (siège), sinon la première ; Yaoundé est la ville proposée par défaut en présentiel.
+- Test notifications WhatsApp rendu robuste (traitement par lots de 50).

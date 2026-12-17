@@ -5,30 +5,32 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { brand } from "@/config/brand";
 import { localDay } from "@/lib/dates";
 import { formatFcfa } from "@/lib/money";
-import { formatPhone } from "@/lib/phone";
 import { bookAppointment, getFreeSlots, type Slot } from "./actions";
 import { MonthCalendar } from "./MonthCalendar";
+import { cashoutFee, type CashoutFeeSettings } from "@/features/commandes/cashout-fee";
 
-type Boutique = { id: string; name: string; orange: string | null; mtn: string | null };
+const HQ_CITY = "Yaoundé";
+type Boutique = { id: string; name: string; city: string; orange: string | null; mtn: string | null };
 
-export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutique[]; prices: { bilan: number; suivi: number }; loggedIn: boolean }) {
+export function BookingForm({ boutiques, prices, loggedIn, cashout }: { boutiques: Boutique[]; prices: { bilan: number; suivi: number }; loggedIn: boolean; cashout: CashoutFeeSettings }) {
   const t = useTranslations("rdv");
-  const tc = useTranslations("cart");
   const format = useFormatter();
   const router = useRouter();
   const today = useMemo(() => localDay(0), []);
-  const [boutiqueId, setBoutiqueId] = useState(boutiques[0]?.id ?? "");
+  // Yaoundé (siège, Odza) en premier
+  const cities = useMemo(() => [...new Set(boutiques.map((b) => b.city))].sort((a, b) => Number(b === HQ_CITY) - Number(a === HQ_CITY)), [boutiques]);
+  const [city, setCity] = useState(cities[0] ?? "");
   const [type, setType] = useState<"bilan" | "suivi">("bilan");
   const [mode, setMode] = useState<"boutique" | "visio">("boutique");
   const [day, setDay] = useState<string | null>(null);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [slot, setSlot] = useState<string | null>(null);
   const [channel, setChannel] = useState<"whatsapp" | "meet">("whatsapp");
-  const [payChoice, setPayChoice] = useState<"sur_place" | "mobile_money">("sur_place");
-  const [operator, setOperator] = useState<"orange" | "mtn">("orange");
-  const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // En présentiel : la boutique de la ville choisie. En ligne : la boutique du siège (pas de ville à choisir).
+  const boutiqueId = (mode === "boutique" ? boutiques.find((b) => b.city === city) : boutiques.find((b) => b.city === HQ_CITY) ?? boutiques[0])?.id ?? "";
 
   useEffect(() => {
     let cancelled = false;
@@ -38,10 +40,8 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
     return () => { cancelled = true; };
   }, [boutiqueId, day]);
 
-  const pay = mode === "visio" ? "mobile_money" : payChoice;
-  const boutique = boutiques.find((b) => b.id === boutiqueId);
-  const number = boutique?.[operator] ?? null;
   const price = prices[type];
+  const fee = cashoutFee(price, cashout);
   const time = (iso: string) => format.dateTime(new Date(iso), { hour: "2-digit", minute: "2-digit", timeZone: brand.timezone });
 
   async function submit(e: React.FormEvent) {
@@ -51,10 +51,10 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
     setError(null);
     const res = await bookAppointment({
       boutiqueId, startsAt: slot, type, mode, visioChannel: mode === "visio" ? channel : null,
-      paymentChoice: pay, operator: pay === "mobile_money" ? operator : null, paymentCode: pay === "mobile_money" ? code : null,
+      paymentChoice: "mobile_money", operator: null, paymentCode: null,
     });
     setBusy(false);
-    if (res.ok) return router.push(`/compte?rdv=${res.id}`);
+    if (res.ok) return router.push(`/compte/rendez-vous/${res.id}`);
     if (res.error === "taken") {
       setSlot(null);
       if (day) getFreeSlots(boutiqueId, day).then(setSlots);
@@ -62,26 +62,20 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
     setError(t(`errors.${res.error === "login" ? "unknown" : res.error}`));
   }
 
-  const Choice = <T extends string>({ name, value, current, set, label }: { name: string; value: T; current: T; set: (v: T) => void; label: string }) => (
+  const Choice = <T extends string>({ name, value, current, set, label, hint }: { name: string; value: T; current: T; set: (v: T) => void; label: string; hint?: string }) => (
     <label className={`card press flex cursor-pointer items-center gap-2 p-2.5 text-sm ${current === value ? "ring-2 ring-primary" : ""}`}>
       <input type="radio" name={name} value={value} checked={current === value} onChange={() => set(value)} className="accent-[var(--brand-primary)]" />
-      <span className="min-w-0">{label}</span>
+      <span className="min-w-0">{label}{hint && <span className="block text-xs text-ink/60">{hint}</span>}</span>
     </label>
   );
 
   return (
     <form className="space-y-4" onSubmit={submit}>
       <fieldset className="space-y-1.5">
-        <legend className="mb-1 text-sm font-semibold">{t("boutique")}</legend>
-        <div className="grid gap-1.5 sm:grid-cols-2">
-          {boutiques.map((b) => <Choice key={b.id} name="boutique" value={b.id} current={boutiqueId} set={setBoutiqueId} label={b.name} />)}
-        </div>
-      </fieldset>
-      <fieldset className="space-y-1.5">
         <legend className="mb-1 text-sm font-semibold">{t("type")}</legend>
         <div className="grid grid-cols-2 gap-1.5">
-          <Choice name="type" value="bilan" current={type} set={setType} label={`${t("bilan")} · ${formatFcfa(prices.bilan)}`} />
-          <Choice name="type" value="suivi" current={type} set={setType} label={`${t("suivi")} · ${formatFcfa(prices.suivi)}`} />
+          <Choice name="type" value="bilan" current={type} set={setType} label={`${t("bilan")} · ${formatFcfa(prices.bilan)}`} hint={t("bilanHint")} />
+          <Choice name="type" value="suivi" current={type} set={setType} label={`${t("suivi")} · ${formatFcfa(prices.suivi)}`} hint={t("suiviHint")} />
         </div>
       </fieldset>
       <fieldset className="space-y-1.5">
@@ -91,6 +85,14 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
           <Choice name="mode" value="visio" current={mode} set={setMode} label={t("visio")} />
         </div>
       </fieldset>
+      {mode === "boutique" && cities.length > 0 && (
+        <fieldset className="space-y-1.5" data-testid="rdv-city">
+          <legend className="mb-1 text-sm font-semibold">{t("city")}</legend>
+          <div className="grid grid-cols-2 gap-1.5">
+            {cities.map((c) => <Choice key={c} name="city" value={c} current={city} set={setCity} label={c} />)}
+          </div>
+        </fieldset>
+      )}
 
       <fieldset>
         <legend className="mb-1 text-sm font-semibold">{t("day")}</legend>
@@ -132,35 +134,15 @@ export function BookingForm({ boutiques, prices, loggedIn }: { boutiques: Boutiq
               </div>
             </fieldset>
           )}
-          <fieldset className="space-y-1.5">
-            <legend className="mb-1 text-sm font-semibold">{t("payment")} · {formatFcfa(price)}</legend>
-            {mode === "visio" ? (
-              <p className="text-sm text-ink/70">{t("visioPay")}</p>
-            ) : (
-              <div className="grid gap-1.5 sm:grid-cols-2">
-                <Choice name="pay" value="sur_place" current={payChoice} set={setPayChoice} label={t("payOnSite")} />
-                <Choice name="pay" value="mobile_money" current={payChoice} set={setPayChoice} label={t("payNow")} />
-              </div>
-            )}
-          </fieldset>
-          {pay === "mobile_money" && (
-            <div className="space-y-2">
-              <div className="grid grid-cols-2 gap-1.5">
-                <Choice name="operator" value="orange" current={operator} set={setOperator} label={tc("orange")} />
-                <Choice name="operator" value="mtn" current={operator} set={setOperator} label={tc("mtn")} />
-              </div>
-              {number ? (
-                <p className="text-sm">{t("payInstructions", { amount: formatFcfa(price), number: formatPhone(number), operator: tc(operator) })}</p>
-              ) : (
-                <p className="text-sm text-red-700">{tc("noNumber")}</p>
-              )}
-              <input name="paymentCode" className="input" placeholder={t("code")} aria-label={t("code")} value={code} onChange={(e) => setCode(e.target.value)} required minLength={4} />
-            </div>
-          )}
+          <div className="space-y-1 rounded-xl border border-accent/40 bg-accent/10 p-3 text-sm" role="note" data-testid="rdv-prepaid">
+            <p className="font-semibold">{t("payment")} · {formatFcfa(price + fee)}</p>
+            <p>{t("prepaid", { amount: formatFcfa(price + fee), fee: formatFcfa(fee) })}</p>
+            <p>{t("absenceRule")}</p>
+          </div>
           <p className="text-xs text-ink/70">{t("cancelRule")}</p>
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           {loggedIn ? (
-            <button className="btn-primary w-full" disabled={busy || (pay === "mobile_money" && (!number || code.trim().length < 4))}>{t("confirm")}</button>
+            <button className="btn-primary w-full" disabled={busy} data-testid="book-and-pay">{t("bookAndPay")}</button>
           ) : (
             <Link href={{ pathname: "/connexion", query: { next: "/rendez-vous" } }} className="btn-primary w-full">{t("login")}</Link>
           )}

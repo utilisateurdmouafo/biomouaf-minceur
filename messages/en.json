@@ -311,7 +311,9 @@
       "paymentToCheck": "Appointment payments to check",
       "paid": "Payment received",
       "refused": "Reject",
-      "nothingToCheck": "No payment to check."
+      "nothingToCheck": "No payment to check.",
+      "followUp": "Past appointments to handle",
+      "followUpHint": "Mark the client absent if she did not come: half the price is refunded. Then mark the refund as done."
     },
     "team": {
       "title": "Team",
@@ -346,14 +348,14 @@
   },
   "rdv": {
     "title": "Book an appointment",
-    "intro": "Weight-loss assessment or follow-up with a dietitian, at the shop or by video.",
+    "intro": "Consultation (first appointment) or follow-up with a dietitian, in shop or by video.",
     "boutique": "Shop",
     "type": "Appointment type",
-    "bilan": "Assessment",
+    "bilan": "Consultation",
     "suivi": "Follow-up",
     "mode": "Where?",
-    "inShop": "At the shop",
-    "visio": "By video",
+    "inShop": "In person",
+    "visio": "Online",
     "day": "Day",
     "slots": "Time slots",
     "noSlots": "No slots that day. Try another day.",
@@ -385,7 +387,8 @@
       "sur_place": "To pay at the shop",
       "a_verifier": "Payment being checked",
       "payee": "Paid",
-      "refuse": "Payment rejected"
+      "refuse": "Payment rejected",
+      "attente": "To pay (slot held 2 h)"
     },
     "join": "Join the call",
     "linkSoon": "The link or call will be sent to you before the appointment.",
@@ -397,7 +400,21 @@
     "freeCount": "{n, plural, one {# free slot} other {# free slots}}",
     "chooseDay": "Pick a green day",
     "slotsOf": "Slots on {date}",
-    "calendar": "Appointment calendar"
+    "calendar": "Appointment calendar",
+    "bilanHint": "First appointment",
+    "suiviHint": "Next appointments",
+    "onSite": "In person",
+    "city": "City",
+    "prepaid": "Appointments are paid in advance by Orange Money or MTN: {amount}, including {fee} withdrawal fee. The slot is held for 2 h while you pay.",
+    "absenceRule": "If you don't come, half the appointment price is refunded.",
+    "bookAndPay": "Book and pay",
+    "payNowLink": "Pay now",
+    "refundToDo": "Absent: {amount} to refund",
+    "refundDone": "Absent: {amount} refunded",
+    "markAbsent": "Client absent (refund half)",
+    "absentConfirm": "Mark the client absent? {amount} will be refunded.",
+    "markRefunded": "I refunded {amount}",
+    "detailTitle": "My appointment"
   },
   "account": {
     "hello": "Hello {name}",
@@ -509,7 +526,9 @@
       "devis_recu": "Your quote is ready: {amount}.",
       "message": "New message about your follow-up.",
       "autre": "New notification.",
-      "article_indisponible": "Order no. {number}: “{name}” is not available. The shop will contact you."
+      "article_indisponible": "Order no. {number}: “{name}” is not available. The shop will contact you.",
+      "rdv_absence": "You missed your appointment on {startsAt}: {amount} will be refunded.",
+      "rdv_rembourse": "Refund of {amount} sent for the appointment on {startsAt}."
     },
     "payment": {
       "payee": "approved",
@@ -579,7 +598,7 @@
     "quarters": "Neighbourhoods",
     "served": "Served",
     "settingsTitle": "Settings",
-    "priceBilan": "Assessment price (FCFA)",
+    "priceBilan": "Consultation price (FCFA)",
     "priceSuivi": "Follow-up price (FCFA)",
     "slotMinutes": "Slot length (minutes)",
     "spacesTitle": "Shop spaces",
@@ -702,7 +721,7 @@
         },
         {
           "title": "Appointments",
-          "body": "A booked slot is reserved for you. You can cancel until the day before. Video consultations are paid in advance by Mobile Money."
+          "body": "Consultation (first appointment) or follow-up, online or in person in Yaoundé or Douala. All appointments are paid in advance by Orange Money or MTN, withdrawal fee included; the slot is held 2 h while you pay. If you do not come, half the price is refunded."
         },
         {
           "title": "Advice and health",
@@ -789,10 +808,10 @@
     "quarter2": "Bastos, street 1.839",
     "quarter3": "Essos, opposite the pharmacy",
     "items": "{n} items",
-    "bilan": "Assessment",
+    "bilan": "Consultation",
     "suivi": "Follow-up",
-    "inShop": "In shop",
-    "visio": "Video call",
+    "inShop": "In person",
+    "visio": "Online",
     "agendaTitle": "Example appointments",
     "lastVisit": "Last appointment on {date}",
     "programme": "Personalised programme",
@@ -921,7 +940,7 @@
       "settings": {
         "title": "Site settings",
         "steps": [
-          "Assessment and follow-up prices, slot length, consultation days and hours.",
+          "Consultation and follow-up prices, slot length, consultation days and hours.",
           "Announcement bar and home banner product.",
           "\"Show examples\": keep it on during construction, turn it off at launch."
         ],
@@ -965,6 +984,7 @@
     "send": "I've paid: send the code",
     "confirmTitle": "Check and confirm",
     "confirm": "Confirm my order and pay",
-    "confirmHint": "Your order is saved right away and your products reserved for 24 h. You pay at the next step, nothing is lost if you leave the page."
+    "confirmHint": "Your order is saved right away and your products reserved for 24 h. You pay at the next step, nothing is lost if you leave the page.",
+    "reservedRdv": "Your slot is held for 2 h. Pay now to confirm it. If you don't come, half is refunded."
   }
 }

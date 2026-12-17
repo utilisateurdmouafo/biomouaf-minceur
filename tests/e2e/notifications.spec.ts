@@ -26,9 +26,11 @@ test("l'envoi WhatsApp exige le secret ; sans jeton Meta il marque les notificat
   const secret = readFileSync(".env.local", "utf8").match(/^CRON_SECRET=(.+)$/m)![1].trim();
   expect((await request.post("/api/notifications/whatsapp")).status()).toBe(401);
   const order = await createOrder({ mode: "retrait" });
-  const res = await request.post("/api/notifications/whatsapp", { headers: { Authorization: `Bearer ${secret}` } });
-  expect(res.status()).toBe(200);
-  expect((await res.json()).traitees).toBeGreaterThan(0);
-  const [{ n }] = await sql`select count(*)::int as n from notifications where wa_status is null and payload ->> 'order_id' = ${order.id}`;
-  expect(n).toBe(0);
+  // l'envoi traite 50 notifications à la fois, les plus anciennes d'abord : on appelle jusqu'à atteindre celles de la commande
+  await expect.poll(async () => {
+    const res = await request.post("/api/notifications/whatsapp", { headers: { Authorization: `Bearer ${secret}` } });
+    expect(res.status()).toBe(200);
+    const [{ n }] = await sql`select count(*)::int as n from notifications where wa_status is null and payload ->> 'order_id' = ${order.id}`;
+    return n;
+  }, { timeout: 20_000 }).toBe(0);
 });

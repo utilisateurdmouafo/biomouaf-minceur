@@ -19,7 +19,7 @@ const bookSchema = z.object({
   type: z.enum(["bilan", "suivi"]),
   mode: z.enum(["boutique", "visio"]),
   visioChannel: z.enum(["whatsapp", "meet"]).nullable(),
-  paymentChoice: z.enum(["sur_place", "mobile_money"]),
+  paymentChoice: z.enum(["mobile_money"]).default("mobile_money"),
   operator: z.enum(["orange", "mtn"]).nullable(),
   paymentCode: z.string().trim().max(60).nullable(),
 });
@@ -45,6 +45,31 @@ export async function bookAppointment(input: z.input<typeof bookSchema>): Promis
     return { ok: false, error: "unknown" };
   }
   return { ok: true, id: data as string };
+}
+
+/** La cliente envoie le code de paiement de son rendez-vous (réservé avant, payé ensuite). */
+export async function payAppointment(id: string, operator: string, code: string) {
+  const input = z.object({ id: z.guid(), operator: z.enum(["orange", "mtn"]), code: z.string().trim().min(4).max(60) }).safeParse({ id, operator, code });
+  if (!input.success) return { ok: false as const, error: "invalid" as const };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("pay_appointment", { p_id: input.data.id, p_operator: input.data.operator, p_payment_code: input.data.code });
+  revalidatePath("/", "layout");
+  if (error) return { ok: false as const, error: error.code === "23505" ? ("duplicate_code" as const) : ("unknown" as const) };
+  return { ok: true as const };
+}
+
+export async function markAbsent(id: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("mark_appointment_absent", { p_id: z.guid().parse(id) });
+  revalidatePath("/", "layout");
+  return { ok: !error };
+}
+
+export async function markRefunded(id: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("mark_appointment_refunded", { p_id: z.guid().parse(id) });
+  revalidatePath("/", "layout");
+  return { ok: !error };
 }
 
 export async function cancelAppointment(id: string) {

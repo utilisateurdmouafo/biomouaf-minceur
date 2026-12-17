@@ -4,9 +4,10 @@ import { useTranslations } from "next-intl";
 import { formatFcfa } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 import { resubmitPayment } from "./client-actions";
+import { payAppointment } from "@/features/rdv/actions";
 import { extractPaymentCode, looksLikePaymentCode, USSD_MENU, type Operator } from "./payment-code";
 
-type Props = { orderId: string; total: number; numbers: { orange: string | null; mtn: string | null }; refusedReason: string | null };
+type Props = { kind?: "order" | "rdv"; orderId: string; total: number; numbers: { orange: string | null; mtn: string | null }; refusedReason: string | null };
 
 function CopyButton({ value, label, testId }: { value: string; label: string; testId: string }) {
   const t = useTranslations("pay");
@@ -24,7 +25,7 @@ function CopyButton({ value, label, testId }: { value: string; label: string; te
 }
 
 /** Paiement d'une commande déjà enregistrée : copier numéro et montant, ouvrir le menu de l'opérateur, coller le SMS. */
-export function PaymentPanel({ orderId, total, numbers, refusedReason }: Props) {
+export function PaymentPanel({ kind = "order", orderId, total, numbers, refusedReason }: Props) {
   const t = useTranslations("pay");
   const tc = useTranslations("cart");
   const [operator, setOperator] = useState<Operator>(numbers.orange ? "orange" : "mtn");
@@ -41,13 +42,13 @@ export function PaymentPanel({ orderId, total, numbers, refusedReason }: Props) 
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true); setError(null);
-        const res = await resubmitPayment(orderId, operator, code);
+        const res = kind === "rdv" ? await payAppointment(orderId, operator, code) : await resubmitPayment(orderId, operator, code);
         setBusy(false);
         if (!res.ok) setError(tc(`errors.${res.error}`));
       }}>
       {refusedReason !== null
         ? <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{t("refused", { reason: refusedReason })}</p>
-        : <p className="rounded-xl bg-primary/10 p-3 text-sm" data-testid="reserved">{t("reserved")}</p>}
+        : <p className="rounded-xl bg-primary/10 p-3 text-sm" data-testid="reserved">{t(kind === "rdv" ? "reservedRdv" : "reserved")}</p>}
 
       <fieldset className="grid grid-cols-2 gap-2">
         <legend className="mb-1 text-sm font-medium">{tc("operator")}</legend>

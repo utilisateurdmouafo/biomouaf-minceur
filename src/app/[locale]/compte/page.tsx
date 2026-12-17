@@ -21,7 +21,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
     getMyOrders(),
     getWeights(profile.id),
     getAssessments(profile.id),
-    supabase.from("appointments").select("id, type, mode, starts_at, status, visio_link, visio_channel, payment_status, boutiques(name)")
+    supabase.from("appointments").select("id, type, mode, starts_at, status, visio_link, visio_channel, payment_status, refund_status, refund_fcfa, boutiques(name)")
       .eq("client_id", profile.id).order("starts_at", { ascending: false }).limit(20),
     supabase.from("messages").select("id", { count: "exact", head: true }).eq("client_id", profile.id).neq("sender_id", profile.id).is("read_at", null),
     getQuoteRequests({ clientId: profile.id }),

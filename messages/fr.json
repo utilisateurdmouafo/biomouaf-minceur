@@ -311,7 +311,9 @@
       "paymentToCheck": "Paiements de rendez-vous à vérifier",
       "paid": "Paiement reçu",
       "refused": "Refuser",
-      "nothingToCheck": "Aucun paiement à vérifier."
+      "nothingToCheck": "Aucun paiement à vérifier.",
+      "followUp": "Rendez-vous passés à traiter",
+      "followUpHint": "Notez si la cliente est absente : la moitié du prix lui est remboursée. Marquez ensuite le remboursement comme fait."
     },
     "team": {
       "title": "Équipe",
@@ -346,14 +348,14 @@
   },
   "rdv": {
     "title": "Prendre rendez-vous",
-    "intro": "Bilan ou suivi de perte de poids avec un diététicien, en boutique ou en visio.",
+    "intro": "Consultation (premier rendez-vous) ou suivi avec un diététicien, en ligne ou en présentiel, payé à l'avance.",
     "boutique": "Boutique",
     "type": "Type de rendez-vous",
-    "bilan": "Bilan",
+    "bilan": "Consultation",
     "suivi": "Suivi",
-    "mode": "Où ?",
-    "inShop": "En boutique",
-    "visio": "En visio",
+    "mode": "Comment ?",
+    "inShop": "En présentiel",
+    "visio": "En ligne",
     "day": "Jour",
     "slots": "Créneaux",
     "noSlots": "Aucun créneau ce jour-là. Essayez un autre jour.",
@@ -385,7 +387,8 @@
       "sur_place": "À payer sur place",
       "a_verifier": "Paiement en vérification",
       "payee": "Payé",
-      "refuse": "Paiement refusé"
+      "refuse": "Paiement refusé",
+      "attente": "À payer (créneau réservé 2 h)"
     },
     "join": "Rejoindre l'appel",
     "linkSoon": "Le lien ou l'appel vous sera envoyé avant le rendez-vous.",
@@ -397,7 +400,21 @@
     "freeCount": "{n, plural, one {# créneau libre} other {# créneaux libres}}",
     "chooseDay": "Choisissez un jour en vert",
     "slotsOf": "Créneaux du {date}",
-    "calendar": "Calendrier des rendez-vous"
+    "calendar": "Calendrier des rendez-vous",
+    "bilanHint": "Premier rendez-vous",
+    "suiviHint": "Rendez-vous suivants",
+    "onSite": "En présentiel",
+    "city": "Ville",
+    "prepaid": "Le rendez-vous se paie à l'avance par Orange Money ou MTN : {amount}, dont {fee} de frais de retrait. Le créneau vous est réservé 2 h, le temps de payer.",
+    "absenceRule": "Si vous ne venez pas, la moitié du prix du rendez-vous vous est remboursée.",
+    "bookAndPay": "Réserver et payer",
+    "payNowLink": "Payer maintenant",
+    "refundToDo": "Absente : {amount} à rembourser",
+    "refundDone": "Absente : {amount} remboursés",
+    "markAbsent": "Cliente absente (rembourser la moitié)",
+    "absentConfirm": "Marquer la cliente absente ? {amount} lui seront à rembourser.",
+    "markRefunded": "J'ai remboursé {amount}",
+    "detailTitle": "Mon rendez-vous"
   },
   "account": {
     "hello": "Bonjour {name}",
@@ -505,11 +522,13 @@
       "rdv_annule": "Rendez-vous du {startsAt} annulé.",
       "rdv_rappel": "Rappel : rendez-vous demain, le {startsAt}.",
       "rdv_paiement": "Rendez-vous du {startsAt} : paiement {paymentStatus}.",
-      "rdv_lien": "Le lien de votre consultation en visio du {startsAt} est disponible.",
+      "rdv_lien": "Le lien de votre rendez-vous en ligne du {startsAt} est disponible.",
       "devis_recu": "Votre devis est prêt : {amount}.",
       "message": "Nouveau message de votre suivi.",
       "autre": "Nouvelle notification.",
-      "article_indisponible": "Commande n° {number} : « {name} » n'est pas disponible. La boutique vous contacte."
+      "article_indisponible": "Commande n° {number} : « {name} » n'est pas disponible. La boutique vous contacte.",
+      "rdv_absence": "Vous n'êtes pas venue au rendez-vous du {startsAt} : {amount} vont vous être remboursés.",
+      "rdv_rembourse": "Remboursement de {amount} effectué pour le rendez-vous du {startsAt}."
     },
     "payment": {
       "payee": "validé",
@@ -579,7 +598,7 @@
     "quarters": "Quartiers",
     "served": "Desservie",
     "settingsTitle": "Réglages",
-    "priceBilan": "Prix du bilan (FCFA)",
+    "priceBilan": "Prix de la consultation (FCFA)",
     "priceSuivi": "Prix du suivi (FCFA)",
     "slotMinutes": "Durée d'un créneau (minutes)",
     "spacesTitle": "Espaces de la boutique",
@@ -702,7 +721,7 @@
         },
         {
           "title": "Rendez-vous",
-          "body": "Un créneau réservé est bloqué pour vous. Vous pouvez annuler jusqu'à la veille. Les consultations en visio se paient à l'avance par Mobile Money."
+          "body": "Consultation (premier rendez-vous) ou suivi, en ligne ou en présentiel à Yaoundé ou Douala. Tous les rendez-vous se paient à l'avance par Orange Money ou MTN, frais de retrait compris ; le créneau est réservé 2 h le temps de payer. Si vous ne venez pas, la moitié du prix vous est remboursée."
         },
         {
           "title": "Conseils et santé",
@@ -789,10 +808,10 @@
     "quarter2": "Bastos, rue 1.839",
     "quarter3": "Essos, face pharmacie",
     "items": "{n} articles",
-    "bilan": "Bilan",
+    "bilan": "Consultation",
     "suivi": "Suivi",
-    "inShop": "En boutique",
-    "visio": "En visio",
+    "inShop": "En présentiel",
+    "visio": "En ligne",
     "agendaTitle": "Rendez-vous d'exemple",
     "lastVisit": "Dernier rendez-vous le {date}",
     "programme": "Programme personnalisé",
@@ -921,7 +940,7 @@
       "settings": {
         "title": "Réglages du site",
         "steps": [
-          "Prix du bilan et du suivi, durée d'un créneau, jours et horaires de consultation.",
+          "Prix de la consultation et du suivi, durée d'un créneau, jours et horaires de consultation.",
           "Bandeau d'annonce en haut du site et produit de la bannière d'accueil.",
           "« Afficher les exemples sur le site » : laissez coché pendant la construction, décochez au lancement pour ne montrer que le réel."
         ],
@@ -965,6 +984,7 @@
     "send": "J'ai payé : envoyer le code",
     "confirmTitle": "Vérifiez et validez",
     "confirm": "Valider ma commande et payer",
-    "confirmHint": "Votre commande est enregistrée tout de suite et vos produits réservés 24 h. Vous payez à l'étape suivante, sans rien perdre si vous quittez la page."
+    "confirmHint": "Votre commande est enregistrée tout de suite et vos produits réservés 24 h. Vous payez à l'étape suivante, sans rien perdre si vous quittez la page.",
+    "reservedRdv": "Votre créneau est réservé pendant 2 h. Payez maintenant pour le confirmer. Si vous ne venez pas, la moitié vous est remboursée."
   }
 }

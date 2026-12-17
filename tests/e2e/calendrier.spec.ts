@@ -21,7 +21,8 @@ test("calendrier du mois : navigation, jours complets d'exemple et réservation 
 
   await login(page, "690000006");
   await page.goto("/rendez-vous");
-  await page.getByLabel("Boutique Yaoundé (Odza)").check();
+  await page.getByLabel("En présentiel").check();
+  await page.getByTestId("rdv-city").getByLabel("Yaoundé").check();
   const cal = page.getByTestId("calendar");
   await expect(cal).toBeVisible();
   await expect(page.getByTestId("month-title")).not.toBeEmpty();
@@ -44,7 +45,8 @@ test("calendrier du mois : navigation, jours complets d'exemple et réservation 
 
   // J+20 : aucune plage saisie par la diététicienne, ce sont les horaires de la semaine qui comptent
   await page.reload();
-  await page.getByLabel("Boutique Yaoundé (Odza)").check();
+  await page.getByLabel("En présentiel").check();
+  await page.getByTestId("rdv-city").getByLabel("Yaoundé").check();
   let offset = 20;
   for (;; offset++) {
     const d = new Date(Date.now() + 3600_000 + offset * 86400_000);
@@ -58,8 +60,8 @@ test("calendrier du mois : navigation, jours complets d'exemple et réservation 
   await expect(free.first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await free.first().click();
-  await page.getByRole("button", { name: "Confirmer le rendez-vous" }).click();
-  await page.waitForURL(/\/compte/);
+  await page.getByTestId("book-and-pay").click();
+  await page.waitForURL(/\/compte\/rendez-vous\//);
   const rows = await sql`select status from appointments where boutique_id = ${BOUTIQUE}`;
   expect(rows).toHaveLength(1);
   expect(rows[0].status).toBe("confirme");
