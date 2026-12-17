@@ -97,7 +97,8 @@
     "nameError": "Entrez votre nom (2 lettres au moins).",
     "waStep": "Dernière étape : touchez le bouton, WhatsApp s'ouvre avec « Code » déjà écrit. Envoyez-le depuis le {phone} : votre code arrive aussitôt.",
     "waOpen": "Ouvrir WhatsApp et envoyer « Code »",
-    "waMessage": "Code"
+    "waMessage": "Code",
+    "country": "Pays"
   },
   "footer": {
     "contact": "Contact",
