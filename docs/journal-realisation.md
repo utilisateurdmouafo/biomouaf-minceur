@@ -346,3 +346,9 @@ Rulings :
 - Demande de Dario : proposer l'installation à la personne connectée qui n'a pas encore installé l'application.
 - InstallPrompt (src/features/install) : Android/Chrome via beforeinstallprompt (bouton « Installer »), iPhone/iPad : explication Partager > « Sur l'écran d'accueil ». Rien si déjà installée (mode standalone ou appinstalled) ; « Plus tard » / « J'ai compris » = plus rien pendant 14 jours. Manifest complété (id, scope, description, lang) + appleWebApp.
 - Tests e2e adaptés à « l'accueil s'ouvre après chaque connexion » (autre fil) ; le menu se ferme maintenant au clic sur « Se déconnecter » (restait ouvert quand on se déconnecte depuis l'accueil).
+
+## 17/12 — Équipe : ajout par numéro avec un nom
+
+- Demande de Dario : Admin > Équipe > Ajouter une personne par son numéro (ex. un livreur), avec un nom retenu sur le site.
+- Migration 0044 : table staff_phone_invites (numéro +2376XXXXXXXX, nom, rôle, boutique), RPC invite_staff_phone / remove_phone_invite, normalize_cm_phone. Le rôle et le nom s'appliquent quand le numéro est prouvé (code saisi, déclencheur zz_on_auth_user_phone_invite), tout de suite si le compte existe. On ne se fie jamais au numéro tapé dans un profil. Invitation Google : nom facultatif aussi (invite_staff_named, staff_invites.full_name).
+- Formulaire : « Avec son numéro (code WhatsApp) » par défaut, ou « Avec Google (Gmail) » ; nom obligatoire.

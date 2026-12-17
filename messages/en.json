@@ -342,8 +342,18 @@
         "lastManager": "At least one manager must remain.",
         "needBoutique": "Choose the shop.",
         "badEmail": "Invalid address.",
-        "unknown": "Something went wrong. Please try again."
-      }
+        "unknown": "Something went wrong. Please try again.",
+        "badPhone": "Invalid number: 9 digits starting with 6.",
+        "needName": "Enter their name."
+      },
+      "loginBy": "How does this person sign in?",
+      "byPhone": "With their number (WhatsApp code)",
+      "byEmail": "With Google (Gmail)",
+      "inviteHelpPhone": "Enter their name and number. They get this role and name as soon as they sign in with this number (right away if they already have an account).",
+      "name": "Name shown on the site",
+      "namePlaceholder": "E.g. Paul (Odza driver)",
+      "phone": "Phone number",
+      "invitedPhone": "Added. Role and name apply when they sign in with this number."
     }
   },
   "rdv": {

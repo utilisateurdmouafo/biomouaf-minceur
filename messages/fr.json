@@ -342,8 +342,18 @@
         "lastManager": "Il faut garder au moins un gérant.",
         "needBoutique": "Choisissez la boutique.",
         "badEmail": "Adresse invalide.",
-        "unknown": "Une erreur est survenue. Réessayez."
-      }
+        "unknown": "Une erreur est survenue. Réessayez.",
+        "badPhone": "Numéro invalide : 9 chiffres commençant par 6.",
+        "needName": "Entrez son nom."
+      },
+      "loginBy": "Comment se connecte-t-elle ?",
+      "byPhone": "Avec son numéro (code WhatsApp)",
+      "byEmail": "Avec Google (Gmail)",
+      "inviteHelpPhone": "Entrez son nom et son numéro. Elle aura ce rôle et ce nom dès qu'elle se connecte avec ce numéro (tout de suite si elle a déjà un compte).",
+      "name": "Nom affiché sur le site",
+      "namePlaceholder": "Ex. Paul (livreur Odza)",
+      "phone": "Numéro de téléphone",
+      "invitedPhone": "Ajouté. Le rôle et le nom s'appliquent dès sa connexion avec ce numéro."
     }
   },
   "rdv": {
