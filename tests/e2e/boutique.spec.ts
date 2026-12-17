@@ -7,7 +7,7 @@ test("la boutique valide un paiement puis attribue un livreur", async ({ page })
   const order = await createOrder();
   await sql`update profiles set available = true where id = ${SEED.livreur}`;
   await login(page, "690000003");
-  await expect(page).toHaveURL(/\/pro\/boutique/);
+  await page.goto("/pro/boutique");
   await page.getByTestId("shop-order").filter({ hasText: `n° ${order.number} ` }).click();
   await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "paiement_a_verifier");
   await expectNoHorizontalOverflow(page);

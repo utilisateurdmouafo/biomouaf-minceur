@@ -78,7 +78,7 @@ test("en ligne : pas de ville, paiement obligatoire, validé par la boutique pui
 
   await page.context().clearCookies();
   await login(page, "690000002"); // diététicien
-  await expect(page).toHaveURL(/\/pro\/dieteticien/);
+  await page.goto("/pro/dieteticien");
   const card = page.getByTestId("appointment").first();
   await card.getByLabel("Lien de visio (Meet) ou note").fill("https://meet.google.com/abc-defg-hij");
   await card.getByRole("button", { name: "Envoyer" }).click();

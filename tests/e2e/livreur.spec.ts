@@ -14,7 +14,7 @@ test("le livreur voit sa livraison, part puis livre ; le client voit « livrée 
   });
 
   await login(page, "690000004");
-  await expect(page).toHaveURL(/\/pro\/livreur/);
+  await page.goto("/pro/livreur");
   const card = page.getByTestId("delivery").filter({ hasText: `n° ${order.number} ` });
   await expect(card).toContainText("Rue E2E");
   await expect(card.getByRole("link", { name: "Appeler" })).toHaveAttribute("href", "tel:+237699999001");
@@ -35,6 +35,7 @@ test("le livreur voit sa livraison, part puis livre ; le client voit « livrée 
 test("le livreur se rend indisponible", async ({ page }) => {
   await sql`update profiles set available = true where id = ${SEED.livreur}`;
   await login(page, "690000004");
+  await page.goto("/pro/livreur");
   await page.getByTestId("available").uncheck();
   await expect(page.getByText("Je ne suis pas disponible")).toBeVisible();
   await expect.poll(async () => (await sql`select available from profiles where id = ${SEED.livreur}`)[0].available).toBe(false);

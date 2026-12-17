@@ -9,6 +9,7 @@ import { CartLink } from "./CartLink";
 import { logout } from "@/features/auth/actions";
 import { SpaceIcon } from "./SpaceIcon";
 import { LiveBell } from "@/features/notifications/LiveBell";
+import { InstallPrompt } from "@/features/install/InstallPrompt";
 
 type Labels = Record<
   | "home" | "shop" | "promos" | "appointment" | "quote" | "results" | "account" | "login" | "cart" | "pro" | "menu" | "closeMenu"
@@ -90,7 +91,10 @@ export function SiteHeader(p: Props) {
           <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
             <CartLink label={t.cart} />
             {p.loggedIn ? (
-              <LiveBell initial={p.unread} label={t.bell} role={p.role ?? "client"} userId={p.userId ?? null} />
+              <>
+                <LiveBell initial={p.unread} label={t.bell} role={p.role ?? "client"} userId={p.userId ?? null} />
+                <InstallPrompt />
+              </>
             ) : (
             <Link href="/notifications" className="relative inline-flex size-10 items-center justify-center rounded-full hover:bg-black/5" aria-label={t.bell} data-testid="bell">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -262,7 +266,7 @@ function SiteMenu(p: Props & { open: boolean; onClose: () => void; returnFocus: 
             )}
             {p.proHref && <Link href={p.proHref} prefetch className={row} data-testid="menu-pro"><BriefcaseIcon />{t.pro}</Link>}
             {p.loggedIn && (
-              <form action={logout}>
+              <form action={logout} onSubmit={() => p.onClose()}>
                 <button type="submit" className={`${row} w-full text-left text-red-700`} data-testid="menu-logout"><LogoutIcon />{t.logout}</button>
               </form>
             )}

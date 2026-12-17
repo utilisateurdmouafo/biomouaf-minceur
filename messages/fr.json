@@ -986,5 +986,14 @@
     "confirm": "Valider ma commande et payer",
     "confirmHint": "Votre commande est enregistrée tout de suite et vos produits réservés 24 h. Vous payez à l'étape suivante, sans rien perdre si vous quittez la page.",
     "reservedRdv": "Votre créneau est réservé pendant 2 h. Payez maintenant pour le confirmer. Si vous ne venez pas, la moitié vous est remboursée."
+  },
+  "install": {
+    "title": "Installer l'application ?",
+    "body": "Ajoutez Biomouaf Solution sur votre écran d'accueil : elle s'ouvre comme une vraie application, plus vite, et vous recevez vos alertes.",
+    "install": "Installer",
+    "later": "Plus tard",
+    "ok": "J'ai compris",
+    "iosStep1": "Touchez le bouton Partager (carré avec une flèche vers le haut).",
+    "iosStep2": "Choisissez « Sur l'écran d'accueil », puis « Ajouter »."
   }
 }

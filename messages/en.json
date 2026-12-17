@@ -986,5 +986,14 @@
     "confirm": "Confirm my order and pay",
     "confirmHint": "Your order is saved right away and your products reserved for 24 h. You pay at the next step, nothing is lost if you leave the page.",
     "reservedRdv": "Your slot is held for 2 h. Pay now to confirm it. If you don't come, half is refunded."
+  },
+  "install": {
+    "title": "Install the app?",
+    "body": "Add Biomouaf Solution to your home screen: it opens like a real app, faster, and you get your alerts.",
+    "install": "Install",
+    "later": "Later",
+    "ok": "Got it",
+    "iosStep1": "Tap the Share button (square with an up arrow).",
+    "iosStep2": "Choose “Add to Home Screen”, then “Add”."
   }
 }

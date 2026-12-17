@@ -55,6 +55,7 @@ test("le client écrit à son diététicien, qui répond et rédige un bilan", a
 
   await page.context().clearCookies();
   await login(page, "690000006");
+  await page.goto("/compte");
   await expect(page.getByTestId("messages-link")).toContainText("1");
   await expect(page.getByText("Objectif : -5 kg en 3 mois.").first()).toBeVisible();
 });

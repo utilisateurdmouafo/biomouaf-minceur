@@ -340,3 +340,9 @@ Rulings :
 - Test notifications WhatsApp rendu robuste (traitement par lots de 50).
 
 - 17/12 — Après chaque connexion (Google ou numéro, y compris après l'étape « nom » /bienvenue), on ouvre l'accueil, sauf si une page était demandée (`next` : panier, rendez-vous, devis). Vaut pour tous les rôles ; l'équipe garde le lien « Espace pro » dans l'en-tête.
+
+## 17/12 — Invitation « Installer l'application »
+
+- Demande de Dario : proposer l'installation à la personne connectée qui n'a pas encore installé l'application.
+- InstallPrompt (src/features/install) : Android/Chrome via beforeinstallprompt (bouton « Installer »), iPhone/iPad : explication Partager > « Sur l'écran d'accueil ». Rien si déjà installée (mode standalone ou appinstalled) ; « Plus tard » / « J'ai compris » = plus rien pendant 14 jours. Manifest complété (id, scope, description, lang) + appleWebApp.
+- Tests e2e adaptés à « l'accueil s'ouvre après chaque connexion » (autre fil) ; le menu se ferme maintenant au clic sur « Se déconnecter » (restait ouvert quand on se déconnecte depuis l'accueil).

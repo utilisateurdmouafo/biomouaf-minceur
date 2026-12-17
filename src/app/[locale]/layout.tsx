@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("description"),
     icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: brand.icons.png192, type: "image/png" }], apple: brand.icons.apple },
     manifest: "/manifest.webmanifest",
+    appleWebApp: { capable: true, title: brand.shortName, statusBarStyle: "default" },
     // Vérification du domaine pour Meta (WhatsApp Business), demandée le 16/12.
     other: { "facebook-domain-verification": "fre6ohvs7z00n4qsitu5bosnc7xytg" },
   };

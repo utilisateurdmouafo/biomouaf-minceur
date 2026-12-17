@@ -5,7 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: brand.name,
     short_name: brand.shortName,
+    id: "/",
+    description: "La solution pour le bien-être de la femme",
+    lang: "fr",
     start_url: "/",
+    scope: "/",
     display: "standalone",
     background_color: brand.colors.background,
     theme_color: brand.colors.primary,
