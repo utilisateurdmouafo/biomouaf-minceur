@@ -1,0 +1,40 @@
+# Lecture seule : sauvegarde complète des données (téléchargeable 30 jours dans l'onglet Actions) + inventaire exemples / ajouts manuels.
+name: Sauvegarde et inventaire
+on: workflow_dispatch
+
+jobs:
+  inventaire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - run: npm ci
+      - run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+      - name: Sauvegarde des données
+        run: supabase db dump --linked --data-only --password "$SUPABASE_DB_PASSWORD" -f sauvegarde-donnees.sql && ls -la sauvegarde-donnees.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-${{ github.run_id }}
+          path: sauvegarde-donnees.sql
+          retention-days: 30
+      - name: Récupérer la clé de service
+        run: |
+          OUT=$(supabase projects api-keys --remote="$PROJECT_REF" --reveal --output-format json)
+          KEY=$(echo "$OUT" | jq -r '[.. | strings | select(startswith("sb_secret_") and (contains("·") | not))][0] // empty')
+          if [ -z "$KEY" ]; then echo "Clé de service introuvable"; exit 1; fi
+          echo "::add-mask::$KEY"
+          echo "SUPABASE_SECRET_KEY=$KEY" >> "$GITHUB_ENV"
+      - name: Inventaire
+        run: npx tsx scripts/inventaire.ts

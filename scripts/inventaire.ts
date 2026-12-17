@@ -1,0 +1,61 @@
+/**
+ * Inventaire LECTURE SEULE de la base en ligne : ce qui vient des exemples de construction et ce qui a été ajouté à la main.
+ * N'écrit rien. N'affiche ni téléphone ni e-mail complet (prénoms et e-mails masqués seulement).
+ * Variables : SUPABASE_URL et SUPABASE_SECRET_KEY.
+ */
+import { readFileSync } from "node:fs";
+import { createClient } from "@supabase/supabase-js";
+
+const db = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+const first = (s?: string | null) => (s ?? "").trim().split(/\s+/)[0] || "(sans nom)";
+const mask = (e?: string | null) => (e ? e.replace(/^(.{3}).*@/, "$1…@") : "");
+const slugs = (f: string) => new Set(readFileSync(f, "utf8").split("\n").slice(1).map((l) => l.split(",")[0].replace(/"/g, "").trim()).filter(Boolean));
+const fromCsv = slugs("data/catalogue/produits.csv");
+const fromEx = slugs("data/catalogue/exemples.csv");
+
+async function all(table: string, select = "*") {
+  const { data, error } = await db.from(table).select(select).limit(5000);
+  if (error) throw new Error(`${table}: ${error.message}`);
+  return data as unknown as Record<string, any>[];
+}
+
+const products = await all("products", "id,slug,name_fr,active,created_at");
+const items = await all("order_items", "order_id,product_id,name,qty");
+const orders = await all("orders", "id,number,client_id,status,total_fcfa,created_at");
+const profiles = await all("profiles", "id,full_name,role,email,created_at");
+const who = new Map(profiles.map((p) => [p.id, `${first(p.full_name)} (${p.role})`]));
+const pname = new Map(products.map((p) => [p.id, p.slug]));
+
+console.log(`\n=== PRODUITS (${products.length})`);
+for (const p of products.sort((a, b) => a.created_at.localeCompare(b.created_at))) {
+  const src = p.slug.startsWith("exemple-") || fromEx.has(p.slug) ? "EXEMPLE" : p.slug === "produit-essai-test" ? "ESSAI" : fromCsv.has(p.slug) ? "IMPORT-FACEBOOK" : "AJOUT-MANUEL";
+  const n = items.filter((i) => i.product_id === p.id).length;
+  console.log(`${src.padEnd(16)} ${p.active ? "visible" : "caché  "} ${p.created_at.slice(0, 16)} ${p.slug} | ${p.name_fr} | dans ${n} commande(s)`);
+}
+
+console.log(`\n=== TÉMOIGNAGES`);
+for (const t of await all("testimonials", "display_name,is_example,added_by_staff,status,created_at,product_id,client_id")) {
+  console.log(`${t.is_example ? "EXEMPLE" : t.added_by_staff ? "AJOUT-ÉQUIPE" : "CLIENTE"} ${t.status} ${t.created_at.slice(0, 16)} « ${first(t.display_name)} » produit=${pname.get(t.product_id)} par ${who.get(t.client_id)}`);
+}
+
+console.log(`\n=== COMMANDES (${orders.length})`);
+for (const o of orders.sort((a, b) => a.number - b.number)) {
+  const its = items.filter((i) => i.order_id === o.id).map((i) => `${i.qty}× ${i.name}`).join(", ");
+  console.log(`n°${o.number} ${o.created_at.slice(0, 16)} ${o.status} ${o.total_fcfa} F par ${who.get(o.client_id)} : ${its}`);
+}
+
+console.log(`\n=== COMPTES (${profiles.length})`);
+for (const p of profiles.sort((a, b) => a.created_at.localeCompare(b.created_at))) console.log(`${p.created_at.slice(0, 16)} ${p.role} ${first(p.full_name)} ${mask(p.email)}`);
+
+console.log(`\n=== ÉQUIPE INVITÉE`);
+for (const s of await all("staff_invites", "email,role,created_at")) console.log(`${s.created_at.slice(0, 16)} ${s.role} ${mask(s.email)}`);
+
+for (const t of ["appointments", "quote_requests", "quotes", "messages", "weight_entries", "assessments", "deliveries", "notifications", "closed_days", "availability", "product_images", "categories", "boutiques", "pickup_points", "delivery_zones", "stock"]) {
+  const { count } = await db.from(t).select("*", { count: "exact", head: true });
+  console.log(`${t}: ${count}`);
+}
+console.log("\n=== RDV");
+for (const a of await all("appointments", "starts_at,status,client_id,created_at")) console.log(`${a.created_at.slice(0, 16)} rdv ${a.starts_at.slice(0, 16)} ${a.status} par ${who.get(a.client_id)}`);
+console.log("\n=== RÉGLAGES", JSON.stringify(await all("settings")));
+console.log("\n=== IMAGES PRODUITS EXTERNES (Unsplash)");
+for (const i of await all("product_images", "product_id,path")) if (/unsplash|demo\//.test(i.path)) console.log(`${pname.get(i.product_id)} ${i.path.slice(0, 60)}`);
