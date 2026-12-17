@@ -43,7 +43,7 @@ export default async function TestimonialsAdmin({ params }: { params: Promise<{ 
       {groups.map(([status, label]) => {
         const items = all.filter((x) => x.status === status);
         return (
-          <section key={status} id={status} className="panel scroll-mt-24 space-y-4" data-testid={`moderation-${status}`}>
+          <section key={status} id={status} className="panel scroll-mt-28 space-y-4" data-testid={`moderation-${status}`}>
             <h2 className="section-title flex items-center gap-2">
               <span className={`size-2.5 rounded-full ${TONE[status].dot}`} aria-hidden />
               {label}

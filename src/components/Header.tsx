@@ -31,6 +31,10 @@ export async function Header() {
       unread={unread}
       role={profile?.role}
       userId={profile?.id}
+      whoami={profile ? {
+        name: t("connectedAs", { name: (profile.full_name || "").trim().split(/\s+/)[0] || profile.phone || "" }),
+        role: t(`roleNames.${profile.role}` as "roleNames.client"),
+      } : null}
       promoCount={promoCount}
       spaces={spaces.map((s) => ({ slug: s.slug, name: s.name }))}
       labels={{

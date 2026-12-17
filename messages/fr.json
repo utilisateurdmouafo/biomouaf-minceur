@@ -25,7 +25,16 @@
     "call": "Appeler la boutique",
     "contact": "Nous joindre",
     "mainNav": "Navigation principale",
-    "results": "Résultats"
+    "results": "Résultats",
+    "connectedAs": "Connecté : {name}",
+    "roleNames": {
+      "client": "Cliente",
+      "gerant": "Gérant (admin)",
+      "boutique": "Vendeuse (boutique)",
+      "livreur": "Livreur",
+      "dieteticien": "Diététicien",
+      "dieteticienne_principale": "Diététicienne principale"
+    }
   },
   "home": {
     "bookAppointment": "Prendre rendez-vous",

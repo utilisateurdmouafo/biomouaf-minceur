@@ -16,9 +16,19 @@ type Labels = Record<
   string
 >;
 
+/** Couleur du bandeau « Connecté : … » selon le profil, pour savoir d'un coup d'œil qui on est pendant les tests. */
+const ROLE_TINT: Record<string, string> = {
+  client: "bg-sky-50 text-sky-900",
+  gerant: "bg-amber-50 text-amber-900",
+  boutique: "bg-emerald-50 text-emerald-900",
+  livreur: "bg-violet-50 text-violet-900",
+  dieteticien: "bg-rose-50 text-rose-900",
+  dieteticienne_principale: "bg-rose-50 text-rose-900",
+};
+
 type Props = {
   logo: string; brandName: string; phone: string; loggedIn: boolean; accountHref: string; proHref: string | null;
-  unread: number; role?: string; userId?: string; promoCount: number; spaces: { slug: string; name: string }[]; labels: Labels;
+  unread: number; role?: string; userId?: string; whoami?: { name: string; role: string } | null; promoCount: number; spaces: { slug: string; name: string }[]; labels: Labels;
 };
 
 const PROMOS = { pathname: "/boutique", query: { filtre: "promos" } } as const;
@@ -121,6 +131,15 @@ export function SiteHeader(p: Props) {
             </button>
           </div>
         </div>
+        {p.whoami && (
+          <div className={`border-t border-black/5 ${ROLE_TINT[p.role ?? "client"] ?? ROLE_TINT.client}`} data-testid="role-badge" data-role={p.role}>
+            <p className="mx-auto flex max-w-[1080px] items-center gap-2 px-4 py-1 text-[13px] leading-5 sm:px-6">
+              <span aria-hidden>👤</span>
+              <span className="min-w-0 truncate">{p.whoami.name}</span>
+              <span className="shrink-0 rounded-full bg-white/80 px-2 font-semibold">{p.whoami.role}</span>
+            </p>
+          </div>
+        )}
       </header>
       <SiteMenu {...p} open={open} onClose={() => setOpen(false)} returnFocus={menuButton} />
     </>

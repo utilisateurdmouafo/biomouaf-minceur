@@ -25,7 +25,16 @@
     "call": "Call the shop",
     "contact": "Contact us",
     "mainNav": "Main navigation",
-    "results": "Results"
+    "results": "Results",
+    "connectedAs": "Signed in: {name}",
+    "roleNames": {
+      "client": "Client",
+      "gerant": "Manager (admin)",
+      "boutique": "Seller (shop)",
+      "livreur": "Delivery",
+      "dieteticien": "Dietitian",
+      "dieteticienne_principale": "Head dietitian"
+    }
   },
   "home": {
     "bookAppointment": "Book an appointment",

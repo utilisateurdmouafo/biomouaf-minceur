@@ -63,7 +63,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         </Link>
       </section>
 
-      <section id="commandes" className="scroll-mt-20 space-y-2">
+      <section id="commandes" className="scroll-mt-28 space-y-2">
         <h2 className="font-semibold">{t("orders")}</h2>
         {orders.length === 0 ? <Examples kind="clientOrders" fallback={<p className="text-sm text-ink/70">{to("none")}</p>} /> : (
           <ul className="space-y-1.5">
@@ -82,7 +82,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         )}
       </section>
 
-      <section id="devis" className="scroll-mt-20 space-y-2">
+      <section id="devis" className="scroll-mt-28 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-semibold">{t("quotes")}</h2>
           <Link href="/devis" className="btn-outline min-h-9 px-3 text-xs">{tq("title")}</Link>

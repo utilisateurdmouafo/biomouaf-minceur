@@ -58,3 +58,28 @@ test("accueil : « Bonjour <prénom> et bienvenue » pour la personne connectée
     await sql`update profiles set full_name = ${old} where id = '00000000-0000-0000-0000-0000000000a5'`;
   }
 });
+
+for (const [phone, role, label] of [
+  ["690000006", "client", "Cliente"],
+  ["690000005", "gerant", "Gérant (admin)"],
+  ["690000003", "boutique", "Vendeuse (boutique)"],
+  ["690000004", "livreur", "Livreur"],
+  ["690000001", "dieteticienne_principale", "Diététicienne principale"],
+] as const) {
+  test(`le profil connecté est affiché en haut de chaque écran : ${label}`, async ({ page }) => {
+    await login(page, phone);
+    for (const url of ["/", "/boutique"]) {
+      await page.goto(url);
+      const badge = page.getByTestId("role-badge");
+      await expect(badge).toHaveAttribute("data-role", role);
+      await expect(badge).toContainText(label);
+      await expect(badge).toContainText("Connecté :");
+    }
+    await expectNoHorizontalOverflow(page);
+  });
+}
+
+test("pas de bandeau de profil pour un visiteur non connecté", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("role-badge")).toHaveCount(0);
+});
