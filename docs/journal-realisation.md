@@ -328,3 +328,4 @@ Rulings :
 - Migration 0032 : `order_items.available` + RPC `set_item_availability` ; la boutique coche chaque article, la cliente est prévenue si un article manque.
 - Ruling : les commandes restent groupées par numéro (Dario s'est corrigé).
 - 17/12 : Dario change le numéro Orange Money de paiement : +237 692 63 44 74 (migration 0039), pour toutes les boutiques.
+- 17/12 10:10 : numéro Orange Money corrigé : +237 692 63 84 74 (migration 0040), toutes les boutiques.
