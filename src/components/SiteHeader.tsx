@@ -18,7 +18,7 @@ type Labels = Record<
 
 type Props = {
   logo: string; brandName: string; phone: string; loggedIn: boolean; accountHref: string; proHref: string | null;
-  unread: number; role?: string; promoCount: number; spaces: { slug: string; name: string }[]; labels: Labels;
+  unread: number; role?: string; userId?: string; promoCount: number; spaces: { slug: string; name: string }[]; labels: Labels;
 };
 
 const PROMOS = { pathname: "/boutique", query: { filtre: "promos" } } as const;
@@ -80,7 +80,7 @@ export function SiteHeader(p: Props) {
           <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
             <CartLink label={t.cart} />
             {p.loggedIn ? (
-              <LiveBell initial={p.unread} label={t.bell} role={p.role ?? "client"} />
+              <LiveBell initial={p.unread} label={t.bell} role={p.role ?? "client"} userId={p.userId ?? null} />
             ) : (
             <Link href="/notifications" className="relative inline-flex size-10 items-center justify-center rounded-full hover:bg-black/5" aria-label={t.bell} data-testid="bell">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

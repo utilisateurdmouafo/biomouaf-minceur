@@ -16,6 +16,7 @@ const fromEx = slugs("data/catalogue/exemples.csv");
 async function all(table: string, select = "*") {
   const { data, error } = await db.from(table).select(select).limit(5000);
   if (error) throw new Error(`${table}: ${error.message}`);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return data as unknown as Record<string, any>[];
 }
 

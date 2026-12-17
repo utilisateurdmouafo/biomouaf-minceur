@@ -3,9 +3,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/browser";
+import { useLiveInserts } from "@/lib/supabase/live";
 import { notificationText } from "./text";
 
-const POLL_MS = 15_000;
+const POLL_MS = 15_000; // secours si le temps réel coupe
 
 /** Petit carillon (deux notes) joué sans fichier son. Les navigateurs ne le jouent qu'après un premier clic sur la page. */
 function chime() {
@@ -34,10 +35,10 @@ function chime() {
 type Alert = { id: string; text: string; href: string };
 
 /**
- * Cloche vivante : regarde toutes les 15 s s'il y a du nouveau. Si oui : carillon, vibration, cloche qui clignote,
+ * Cloche vivante : prévenue à la seconde (temps réel), avec une vérification toutes les 15 s en secours. Si oui : carillon, vibration, cloche qui clignote,
  * bandeau bien visible en haut de l'écran, titre de l'onglet qui clignote, et la page se met à jour.
  */
-export function LiveBell({ initial, label, role }: { initial: number; label: string; role: string }) {
+export function LiveBell({ initial, label, role, userId }: { initial: number; label: string; role: string; userId: string | null }) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -63,6 +64,8 @@ export function LiveBell({ initial, label, role }: { initial: number; label: str
     }
     last.current = n;
   }, [locale, role, router, t]);
+
+  useLiveInserts("notifications", userId ? `user_id=eq.${userId}` : null, check);
 
   useEffect(() => {
     const id = setInterval(check, POLL_MS);

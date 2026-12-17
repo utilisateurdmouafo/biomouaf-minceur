@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { useLiveInserts } from "@/lib/supabase/live";
 import { sendMessage } from "./actions";
 import type { Message } from "./queries";
 
@@ -15,7 +16,8 @@ export function Thread({ clientId, me, messages }: { clientId: string; me: strin
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
   }, [messages.length]);
-  // Rafraîchit la conversation toutes les 20 s tant que la page est ouverte
+  // Nouveau message : affiché à la seconde (temps réel) ; toutes les 20 s en secours
+  useLiveInserts("messages", `client_id=eq.${clientId}`, () => router.refresh());
   useEffect(() => {
     const id = setInterval(() => {
       if (document.visibilityState === "visible") router.refresh();

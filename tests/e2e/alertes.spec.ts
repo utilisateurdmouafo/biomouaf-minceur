@@ -27,3 +27,26 @@ test("alerte vivante : une nouvelle notification fait sonner et clignoter la clo
   await expect(alert).toHaveCount(0);
   await sql`update notifications set read_at = now() where user_id = ${GERANT} and read_at is null`;
 });
+
+test("temps réel : la notification arrive en quelques secondes, sans attendre la vérification des 15 s", async ({ page }) => {
+  test.setTimeout(60_000);
+  await sql`update notifications set read_at = now() where user_id = ${GERANT} and read_at is null`;
+  await login(page, "690000005");
+  await page.goto("/pro/gerant/produits");
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.liveNotifications), { timeout: 15_000 }).toBe("SUBSCRIBED");
+  await sql`select public.notify(${GERANT}::uuid, 'commande_livree', jsonb_build_object('order_id', gen_random_uuid(), 'number', 5151))`;
+  await expect(page.getByTestId("live-alerts")).toContainText("Commande n° 5151", { timeout: 5_000 });
+  await sql`update notifications set read_at = now() where user_id = ${GERANT} and read_at is null`;
+});
+
+test("temps réel : un message de l'équipe s'affiche chez la cliente sans actualiser", async ({ page }) => {
+  test.setTimeout(60_000);
+  await login(page, "690000006");
+  const [{ id }] = await sql`select id from profiles where phone = '+237690000006'`;
+  await sql`delete from messages where client_id = ${id}`;
+  await page.goto("/compte/messages");
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.liveMessages), { timeout: 15_000 }).toBe("SUBSCRIBED");
+  await sql`insert into messages (client_id, sender_id, body) values (${id}, '00000000-0000-0000-0000-0000000000a5', 'Bonjour, votre commande est prête.')`;
+  await expect(page.getByTestId("message")).toContainText("votre commande est prête", { timeout: 6_000 });
+  await sql`delete from messages where client_id = ${id}`;
+});

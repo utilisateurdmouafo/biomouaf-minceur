@@ -30,6 +30,7 @@ export async function Header() {
       proHref={isPro ? homeForRole(profile!.role) : null}
       unread={unread}
       role={profile?.role}
+      userId={profile?.id}
       promoCount={promoCount}
       spaces={spaces.map((s) => ({ slug: s.slug, name: s.name }))}
       labels={{
