@@ -20,7 +20,7 @@ select is((select total_fcfa from orders where id = (select id from t_o)), 5000,
 reset role;
 select is((select qty from stock where product_id = '00000000-0000-0000-0000-00000000c0f1'), 2, 'le produit est réservé');
 select is((select count(*)::int from notifications where user_id = '00000000-0000-0000-0000-00000000c0c2' and kind = 'commande_nouvelle'), 0, 'pas encore « paiement à vérifier »');
-select is((select count(*)::int from notifications where user_id = '00000000-0000-0000-0000-00000000c0c2' and kind = 'commande_attente'), 1, 'la boutique est prévenue dès la commande (en attente de paiement)');
+select is((select count(*)::int from notifications where user_id = '00000000-0000-0000-0000-00000000c0c2'), 0, 'la boutique n''est pas dérangée avant le paiement');
 set local role authenticated;
 
 select lives_ok($$ select resubmit_payment((select id from t_o), 'orange', 'pp241217.0930.a12345') $$, 'la cliente donne son code ensuite');

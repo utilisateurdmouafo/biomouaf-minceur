@@ -357,3 +357,4 @@ Rulings :
 
 - Constat (inventaire en ligne) : la commande n° 17 (Douala) est « en attente de paiement » ; par choix (0036) personne n'était prévenu avant l'envoi du code. Les n° 15 et 16 (Yaoundé) non plus. Et aucun compte vendeur·se n'est rattaché à Douala (seuls les gérants le seraient).
 - Migration 0045 : l'équipe (gérants + vendeur·se de la boutique) est prévenue dès la commande (« commande_attente », sans montant : il n'est pas encore calculé à l'insertion), puis à l'envoi du code (« commande_nouvelle »).
+- 19:38 Dario : « Non retire ça » (pas d'alerte avant paiement). Migration 0046 : retour au comportement 0036, alertes « commande_attente » supprimées. L'équipe n'est prévenue qu'à l'envoi du code.
