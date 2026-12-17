@@ -50,56 +50,63 @@ export function PaymentPanel({ kind = "order", orderId, total, numbers, refusedR
         ? <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{t("refused", { reason: refusedReason })}</p>
         : <p className="rounded-xl bg-primary/10 p-3 text-sm" data-testid="reserved">{t(kind === "rdv" ? "reservedRdv" : "reserved")}</p>}
 
-      <fieldset className="grid grid-cols-2 gap-2">
-        <legend className="mb-1 text-sm font-medium">{tc("operator")}</legend>
-        {(["orange", "mtn"] as const).map((op) => (
-          <label key={op} className={`card flex cursor-pointer items-center gap-2 p-3 text-sm ${operator === op ? "ring-2 ring-primary" : ""}`}>
-            <input type="radio" name="operator" value={op} checked={operator === op} onChange={() => { setOperator(op); setCode(extractPaymentCode(sms, op)); }} className="accent-[var(--brand-primary)]" />
-            {tc(op)}
-          </label>
-        ))}
-      </fieldset>
-
-      {number ? (
-        <ol className="space-y-4">
-          <li className="space-y-2">
-            <p className="font-semibold">{t("step1")}</p>
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-black/[0.03] p-2.5">
-              <div className="min-w-0"><p className="text-xs text-ink/60">{t("amount")}</p><p className="text-lg font-bold" data-testid="pay-amount">{formatFcfa(total)}</p></div>
-              <CopyButton value={amount} label={t("copyAmount")} testId="copy-amount" />
-            </div>
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-black/[0.03] p-2.5">
-              <div className="min-w-0"><p className="text-xs text-ink/60">{t("number", { operator: tc(operator) })}</p><p className="text-lg font-bold" data-testid="pay-number">{formatPhone(number)}</p></div>
-              <CopyButton value={number.replace(/^\+?237/, "")} label={t("copyNumber")} testId="copy-number" />
-            </div>
-            <a href={USSD_MENU[operator].href} className="btn-primary min-h-12 w-full text-base" data-testid="open-operator">
-              📱 {t("open", { operator: tc(operator), code: USSD_MENU[operator].code })}
-            </a>
-          </li>
-          <li className="space-y-2">
-            <label className="block space-y-1">
-              <span className="font-semibold">{t("step2")}</span>
-              <textarea name="sms" rows={3} className="input py-2" placeholder={t("smsPlaceholder")} value={sms}
-                onChange={(e) => { setSms(e.target.value); setCode(extractPaymentCode(e.target.value, operator)); }} data-testid="sms" />
-            </label>
-            <label className="block space-y-1">
-              <span className="text-sm font-medium">{tc("code")}</span>
-              <input name="paymentCode" className="input" placeholder={operator === "orange" ? "PP241217.0930.A12345" : "9876543210"} value={code}
-                onChange={(e) => setCode(e.target.value)} autoComplete="off" required minLength={4} data-testid="payment-code" />
-            </label>
-            {code && (shape
-              ? <p className="text-sm font-medium text-primary-dark" data-testid="code-ok">✓ {t("codeOk")}</p>
-              : <p className="text-sm font-medium text-accent" data-testid="code-warning">⚠️ {t(operator === "orange" ? "codeShapeOrange" : "codeShapeMtn")}</p>)}
-          </li>
-        </ol>
-      ) : (
-        <p className="text-sm text-red-700">{tc("noNumber")}</p>
-      )}
-
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <button className="btn-primary min-h-12 w-full text-base" disabled={busy || !number || code.trim().length < 4} data-testid="send-code">
-        {busy ? tc("placing") : t("send")}
-      </button>
+      <ol className="space-y-4">
+        <li className="space-y-2">
+          <p className="font-semibold">{t("step1")}</p>
+          <fieldset className="grid grid-cols-2 gap-2">
+            <legend className="sr-only">{tc("operator")}</legend>
+            {(["orange", "mtn"] as const).map((op) => (
+              <label key={op} className={`card flex cursor-pointer items-center gap-2 p-3 text-sm ${operator === op ? "ring-2 ring-primary" : ""}`}>
+                <input type="radio" name="operator" value={op} checked={operator === op} onChange={() => { setOperator(op); setCode(extractPaymentCode(sms, op)); }} className="accent-[var(--brand-primary)]" />
+                {tc(op)}
+              </label>
+            ))}
+          </fieldset>
+        </li>
+        {number ? (
+          <>
+            <li className="space-y-2">
+              <p className="font-semibold">{t("step2", { code: USSD_MENU[operator].code })}</p>
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-black/[0.03] p-2.5">
+                <div className="min-w-0"><p className="text-xs text-ink/60">{t("amount")}</p><p className="text-lg font-bold" data-testid="pay-amount">{formatFcfa(total)}</p></div>
+                <CopyButton value={amount} label={t("copyAmount")} testId="copy-amount" />
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-black/[0.03] p-2.5">
+                <div className="min-w-0"><p className="text-xs text-ink/60">{t("number", { operator: tc(operator) })}</p><p className="text-lg font-bold" data-testid="pay-number">{formatPhone(number)}</p></div>
+                <CopyButton value={number.replace(/^\+?237/, "")} label={t("copyNumber")} testId="copy-number" />
+              </div>
+              <a href={USSD_MENU[operator].href} className="btn-primary min-h-12 w-full text-base" data-testid="open-operator">
+                📱 {t("open", { code: USSD_MENU[operator].code })}
+              </a>
+            </li>
+            <li className="space-y-2">
+              <label className="block space-y-1">
+                <span className="font-semibold">{t("step3")}</span>
+                <textarea name="sms" rows={3} className="input py-2" placeholder={t("smsPlaceholder")} value={sms}
+                  onChange={(e) => { setSms(e.target.value); setCode(extractPaymentCode(e.target.value, operator)); }} data-testid="sms" />
+              </label>
+              <label className="block space-y-1">
+                <span className="text-sm font-medium">{t("codeLabel")}</span>
+                <input name="paymentCode" className="input" placeholder={operator === "orange" ? "PP241217.0930.A12345" : "9876543210"} value={code}
+                  onChange={(e) => setCode(e.target.value)} autoComplete="off" required minLength={4} data-testid="payment-code" />
+              </label>
+              {code && (shape
+                ? <p className="text-sm font-medium text-primary-dark" data-testid="code-ok">✓ {t("codeOk")}</p>
+                : <p className="text-sm font-medium text-accent" data-testid="code-warning">⚠️ {t(operator === "orange" ? "codeShapeOrange" : "codeShapeMtn")}</p>)}
+            </li>
+            <li className="space-y-2">
+              <p className="font-semibold">{t("step4")}</p>
+              {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+              <button className="btn-primary min-h-12 w-full text-base" disabled={busy || code.trim().length < 4} data-testid="send-code">
+                {busy ? tc("placing") : t("send")}
+              </button>
+            </li>
+            <li><p className="font-semibold">{t("step5")}</p><p className="text-sm text-ink/70">{t(kind === "rdv" ? "step5RdvHint" : "step5Hint")}</p></li>
+          </>
+        ) : (
+          <li><p className="text-sm text-red-700">{tc("noNumber")}</p></li>
+        )}
+      </ol>
     </form>
   );
 }
