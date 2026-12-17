@@ -62,4 +62,16 @@ console.log("\n=== RÉGLAGES", JSON.stringify(await all("settings")));
 console.log("\n=== IMAGES PRODUITS EXTERNES (Unsplash)");
 for (const i of await all("product_images", "product_id,url")) if (/unsplash|demo\//.test(i.url)) console.log(`${pname.get(i.product_id)} ${i.url.slice(0, 60)}`);
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+async function stockDetail() {
+  const bout = new Map((await all("boutiques", "id,name")).map((b) => [b.id, b.name]));
+  const prods = new Map((await all("products", "id,slug,active")).map((p) => [p.id, `${p.slug}${p.active ? "" : " (caché)"}`]));
+  console.log("\n=== STOCK");
+  for (const s of await all("stock", "product_id,boutique_id,qty")) console.log(`${prods.get(s.product_id)} @ ${bout.get(s.boutique_id)} = ${s.qty}`);
+  console.log("\n=== ZONES");
+  for (const z of await all("delivery_zones", "city,name,fee_fcfa,active,boutique_id")) console.log(`${z.city} ${z.name} ${z.fee_fcfa} F ${z.active ? "" : "(inactive)"} -> ${bout.get(z.boutique_id)}`);
+  console.log("\n=== POINTS DE RETRAIT");
+  for (const z of await all("pickup_points", "city,name,active,boutique_id")) console.log(`${z.city} ${z.name} ${z.active ? "" : "(inactif)"} -> ${bout.get(z.boutique_id)}`);
+  console.log("\n=== COMMANDES RÉCENTES");
+  for (const o of await all("orders", "number,status,created_at,boutique_id")) console.log(`n°${o.number} ${o.status} ${o.created_at.slice(0, 16)} ${bout.get(o.boutique_id)}`);
+}
+stockDetail().then(() => main()).catch((e) => { console.error(e); process.exit(1); });
