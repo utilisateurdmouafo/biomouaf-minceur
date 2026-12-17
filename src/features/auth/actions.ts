@@ -2,14 +2,14 @@
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getProfile } from "@/lib/auth";
-import { homeForRole } from "@/lib/roles";
 import { safeNext } from "@/lib/redirect";
 
-/** Après validation du code : renvoie vers la page demandée ou l'espace du rôle. */
+/** Après validation du code : renvoie vers la page demandée, sinon l'accueil. */
 export async function completeLogin(next: string | null) {
   const profile = await getProfile();
   const locale = await getLocale();
-  const target = safeNext(next) ?? (profile ? homeForRole(profile.role) : "/");
+  // Choix de Dario (17/12) : après chaque connexion, l'accueil, sauf page demandée (panier, rendez-vous…)
+  const target = safeNext(next) ?? "/";
   // Première connexion par numéro : on demande le nom une fois
   if (profile && !profile.full_name?.trim()) redirect({ href: { pathname: "/bienvenue", query: { next: target } }, locale });
   redirect({ href: target, locale });
@@ -25,7 +25,7 @@ export async function saveMyName(_: { error: boolean }, form: FormData): Promise
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ full_name: name }).eq("id", profile.id);
   if (error) return { error: true };
-  redirect({ href: safeNext(String(form.get("next") ?? "")) ?? homeForRole(profile.role), locale: await getLocale() });
+  redirect({ href: safeNext(String(form.get("next") ?? "")) ?? "/", locale: await getLocale() });
   return { error: false };
 }
 

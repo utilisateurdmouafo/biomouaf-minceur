@@ -30,7 +30,9 @@ test("connexion par numéro : un nouveau numéro devient un compte client, son n
   await expectNoHorizontalOverflow(page);
   await page.locator('input[name="full_name"]').fill("Aïcha Mballa");
   await page.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(page).toHaveURL(/\/compte/);
+  // après la connexion : l'accueil (choix de Dario, 17/12)
+  await expect(page).toHaveURL((url) => url.pathname === "/" || url.pathname === "/fr");
+  await page.goto("/compte");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Aïcha Mballa");
   await expectSignedIn(page);
   // seconde connexion : plus de question
@@ -41,7 +43,7 @@ test("connexion par numéro : un nouveau numéro devient un compte client, son n
   await page.getByRole("button", { name: /recevoir le code/i }).click();
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: /valider/i }).click();
-  await expect(page).toHaveURL(/\/compte/);
+  await expect(page).toHaveURL((url) => url.pathname === "/" || url.pathname === "/fr");
 });
 
 test("le même numéro écrit autrement retrouve le même compte", async ({ page, context }) => {

@@ -338,3 +338,5 @@ Rulings :
 - Page /compte/rendez-vous/[id] avec le même panneau de paiement que les commandes. Agenda diététicien : bloc « Rendez-vous passés à traiter » (absente / remboursé).
 - Ruling : en ligne, le rendez-vous est rattaché à la boutique de Yaoundé (siège), sinon la première ; Yaoundé est la ville proposée par défaut en présentiel.
 - Test notifications WhatsApp rendu robuste (traitement par lots de 50).
+
+- 17/12 — Après chaque connexion (Google ou numéro, y compris après l'étape « nom » /bienvenue), on ouvre l'accueil, sauf si une page était demandée (`next` : panier, rendez-vous, devis). Vaut pour tous les rôles ; l'équipe garde le lien « Espace pro » dans l'en-tête.

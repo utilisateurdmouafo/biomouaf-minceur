@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getProfile } from "@/lib/auth";
-import { homeForRole } from "@/lib/roles";
 import { safeNext } from "@/lib/redirect";
 import { NameForm } from "@/features/auth/NameForm";
 
@@ -14,7 +13,7 @@ export default async function WelcomePage({ params, searchParams }: {
   const { next } = await searchParams;
   const profile = await getProfile();
   if (!profile) return redirect({ href: "/connexion", locale });
-  const target = safeNext(next) ?? homeForRole(profile.role);
+  const target = safeNext(next) ?? "/";
   if (profile.full_name?.trim()) return redirect({ href: target, locale });
   const t = await getTranslations("login");
   return (
