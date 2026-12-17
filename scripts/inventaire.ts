@@ -1,4 +1,4 @@
-/** (relancé le 17/12 19:20 : notifications des commandes de Douala)
+/** (relancé le 17/12 20:20 : sauvegarde avant remise à zéro des commandes)
  * Inventaire LECTURE SEULE de la base en ligne : ce qui vient des exemples de construction et ce qui a été ajouté à la main.
  * N'écrit rien. N'affiche ni téléphone ni e-mail complet (prénoms et e-mails masqués seulement).
  * Variables : SUPABASE_URL et SUPABASE_SECRET_KEY.
