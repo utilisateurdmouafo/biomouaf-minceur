@@ -2,6 +2,8 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { after } from "next/server";
+import { flushPush } from "@/lib/push";
 
 type Result = { ok: true } | { ok: false; message: string };
 
@@ -25,7 +27,9 @@ export async function markPreparing(orderId: string) {
   return call("mark_preparing", { p_order: id.parse(orderId) });
 }
 export async function assignLivreur(orderId: string, livreurId: string) {
-  return call("assign_livreur", { p_order: id.parse(orderId), p_livreur: id.parse(livreurId) });
+  const r = await call("assign_livreur", { p_order: id.parse(orderId), p_livreur: id.parse(livreurId) });
+  if (r.ok) after(flushPush); // alerte sur le téléphone du livreur
+  return r;
 }
 export async function markReadyForPickup(orderId: string) {
   return call("mark_ready_for_pickup", { p_order: id.parse(orderId) });

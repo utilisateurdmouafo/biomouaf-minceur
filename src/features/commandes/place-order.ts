@@ -1,6 +1,8 @@
 "use server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { after } from "next/server";
+import { flushPush } from "@/lib/push";
 import { normalizePhone } from "@/lib/phone";
 
 const schema = z.object({
@@ -53,5 +55,6 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     console.error("place_order", error);
     return { ok: false, error: "unknown" };
   }
+  if (d.paymentCode) after(flushPush); // commande déjà payée : alerte sur le téléphone de l'équipe
   return { ok: true, orderId: data as string };
 }

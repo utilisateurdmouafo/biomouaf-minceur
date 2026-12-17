@@ -1,0 +1,11 @@
+begin;
+select plan(4);
+insert into auth.users (id, phone, aud, role) values ('00000000-0000-0000-0000-00000000f0f1', '237677111222', 'authenticated', 'authenticated');
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000f0f1","role":"authenticated"}';
+select lives_ok($$insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ('00000000-0000-0000-0000-00000000f0f1', 'https://push.example/1', 'k', 'a')$$, 'on abonne son propre téléphone');
+select throws_ok($$insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ('00000000-0000-0000-0000-0000000000a5', 'https://push.example/2', 'k', 'a')$$, '42501', null, 'pas le téléphone d''un autre');
+select is((select count(*)::int from push_subscriptions), 1, 'on ne voit que ses abonnements');
+select throws_ok($$select * from app_keys$$, '42501', null, 'les clés du serveur sont inaccessibles');
+select * from finish();
+rollback;

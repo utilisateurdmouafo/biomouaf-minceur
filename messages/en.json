@@ -1006,5 +1006,17 @@
     "ok": "Got it",
     "iosStep1": "Tap the Share button (square with an up arrow).",
     "iosStep2": "Choose “Add to Home Screen”, then “Add”."
+  },
+  "push": {
+    "title": "Alerts on this phone",
+    "help": "Get an alert on your phone, like WhatsApp, even when the site is closed: new paid order and delivery assigned.",
+    "onHelp": "On for this phone: new paid order and delivery assigned.",
+    "enable": "Turn on alerts",
+    "disable": "Turn off",
+    "test": "Send a test",
+    "testSent": "Test sent: look at the top of the screen.",
+    "denied": "Alerts are blocked for this site. Allow notifications in the browser settings, then come back.",
+    "iosInstall": "On iPhone, first install the app (Share, then “Add to Home Screen”), open it, then turn on alerts here.",
+    "error": "Could not turn on alerts on this phone. Try again."
   }
 }

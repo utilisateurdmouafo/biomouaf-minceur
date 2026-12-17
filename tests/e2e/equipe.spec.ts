@@ -74,7 +74,7 @@ test("le gérant ajoute un livreur par son numéro avec un nom ; à sa connexion
   const [p] = await sql`select role, full_name from profiles where id = ${u.id}`;
   expect(p).toEqual({ role: "livreur", full_name: "Paul Livreur Test" });
   await page.reload();
-  await expect(page.getByTestId("member").filter({ hasText: "Paul Livreur Test" })).toBeVisible();
+  await expect(page.getByTestId("member").filter({ hasText: phone })).toContainText("Paul Livreur Test");
   await expect(page.getByTestId("invite").filter({ hasText: phone })).toHaveCount(0);
   await sql`delete from staff_phone_invites where phone = ${phone}`;
 });

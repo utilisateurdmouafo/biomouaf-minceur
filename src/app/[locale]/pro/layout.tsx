@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 import type { Role } from "@/lib/roles";
 import { logout } from "@/features/auth/actions";
 import { ProNav } from "@/components/ProNav";
+import { PushToggle } from "@/features/push/PushToggle";
 
 const GUIDE = { href: "/pro/guide", key: "guide" };
 
@@ -33,6 +34,7 @@ export default async function ProLayout({ children }: { children: React.ReactNod
           </form>
         </ProNav>
       </nav>
+      {["gerant", "boutique", "livreur"].includes(profile.role) && <PushToggle />}
       {children}
     </div>
   );

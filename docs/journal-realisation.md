@@ -358,3 +358,10 @@ Rulings :
 - Constat (inventaire en ligne) : la commande n° 17 (Douala) est « en attente de paiement » ; par choix (0036) personne n'était prévenu avant l'envoi du code. Les n° 15 et 16 (Yaoundé) non plus. Et aucun compte vendeur·se n'est rattaché à Douala (seuls les gérants le seraient).
 - Migration 0045 : l'équipe (gérants + vendeur·se de la boutique) est prévenue dès la commande (« commande_attente », sans montant : il n'est pas encore calculé à l'insertion), puis à l'envoi du code (« commande_nouvelle »).
 - 19:38 Dario : « Non retire ça » (pas d'alerte avant paiement). Migration 0046 : retour au comportement 0036, alertes « commande_attente » supprimées. L'équipe n'est prévenue qu'à l'envoi du code.
+
+## 17/12 soir — Alertes sur le téléphone (Web Push)
+
+- Demande de Dario : alertes comme Uber Driver, SEULEMENT pour la commande payée (gérants + vendeur·se) et la livraison confiée (livreur).
+- Migration 0047 : push_subscriptions (RLS : ses propres téléphones), app_keys (clés VAPID créées par le serveur lui-même, lisibles par le seul service : personne n'a de secret à recopier), notifications.push_status.
+- src/lib/push.ts : flushPush() envoie les notifications commande_nouvelle / livraison_attribuee pas encore parties (30 min), appelé par after() après place_order payé, resubmit_payment, accept_quote, assign_livreur, et par la route WhatsApp en secours. Service worker servi par /api/push/sw (Service-Worker-Allowed: /), bannière qui reste (requireInteraction), vibration, clic = ouvre la commande.
+- Bloc « Alertes sur ce téléphone » en haut de l'espace pro (gérant, vendeur·se, livreur) : Activer / Envoyer un essai / Désactiver. iPhone : seulement dans l'application installée (iOS 16.4+).

@@ -2,6 +2,8 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { after } from "next/server";
+import { flushPush } from "@/lib/push";
 
 export async function requestQuote(kind: string, details: string) {
   const i = z.object({ k: z.enum(["programme", "gros"]), d: z.string().trim().min(5).max(3000) }).safeParse({ k: kind, d: details });
@@ -30,6 +32,7 @@ export async function acceptQuote(quoteId: string, operator: string, code: strin
   const { data, error } = await supabase.rpc("accept_quote", { p_quote: i.data.q, p_operator: i.data.o, p_payment_code: i.data.c });
   revalidatePath("/", "layout");
   if (error) return { ok: false as const, error: error.code === "23505" ? ("duplicate_code" as const) : ("unknown" as const) };
+  after(flushPush);
   return { ok: true as const, orderId: data as string };
 }
 

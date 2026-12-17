@@ -2,6 +2,8 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { after } from "next/server";
+import { flushPush } from "@/lib/push";
 
 export async function cancelMyOrder(orderId: string) {
   const id = z.guid().parse(orderId);
@@ -18,5 +20,6 @@ export async function resubmitPayment(orderId: string, operator: string, code: s
   const { error } = await supabase.rpc("resubmit_payment", { p_order: input.data.id, p_operator: input.data.operator, p_payment_code: input.data.code });
   revalidatePath("/", "layout");
   if (error) return { ok: false as const, error: error.code === "23505" ? ("duplicate_code" as const) : ("unknown" as const) };
+  after(flushPush); // alerte sur le téléphone de l'équipe
   return { ok: true as const };
 }

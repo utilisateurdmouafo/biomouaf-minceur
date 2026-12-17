@@ -4,6 +4,7 @@ import { createTranslator } from "next-intl";
 import { SUPABASE_URL } from "@/lib/supabase/env";
 import { sendWhatsApp } from "@/lib/whatsapp";
 import { notificationText } from "@/features/notifications/text";
+import { flushPush } from "@/lib/push";
 import fr from "../../../../../messages/fr.json";
 
 /**
@@ -18,6 +19,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "non autorisé" }, { status: 401 });
   }
   if (!serviceKey) return NextResponse.json({ error: "SUPABASE_SECRET_KEY manquante" }, { status: 500 });
+  await flushPush(); // secours : alertes téléphone pas encore parties
 
   const db = createAdmin(SUPABASE_URL, serviceKey, { auth: { persistSession: false } });
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
