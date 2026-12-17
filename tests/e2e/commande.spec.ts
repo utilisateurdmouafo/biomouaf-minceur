@@ -41,21 +41,36 @@ test("commande en livraison jusqu'au statut « paiement à vérifier »", async 
   // 2 × 12 500 + 1 000 de frais
   await expect(page.getByTestId("total")).toHaveText(/26.000.FCFA/);
   await expect(page.getByRole("note")).toContainText("n'est pas remboursée");
-  await expect(page.getByTestId("pay-instructions")).toContainText("+237 6 90 00 01 00");
-  await page.locator('input[name="paymentCode"]').fill(`E2E-LIV-${Date.now()}`);
   await expectNoHorizontalOverflow(page);
-  await page.getByRole("button", { name: "Valider ma commande" }).click();
+  await page.getByTestId("confirm-order").click();
 
+  // la commande est enregistrée AVANT le paiement : rien n'est perdu si la cliente quitte la page
   await page.waitForURL(/\/compte\/commandes\//);
+  await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "attente_paiement");
+  await expect(page.getByTestId("cart-count")).toHaveCount(0);
+  const panel = page.getByTestId("payment-panel");
+  await expect(panel.getByTestId("pay-amount")).toHaveText(/26.000.FCFA/);
+  await expect(panel.getByTestId("pay-number")).toContainText("6 90 00 01 00");
+  await expect(panel.getByTestId("open-operator")).toHaveAttribute("href", "tel:%23150%23");
+  await expectNoHorizontalOverflow(page);
+  await page.reload(); // elle revient plus tard : la commande l'attend
+  await expect(page.getByTestId("payment-panel")).toBeVisible();
+
+  // elle colle tout le SMS : le code est trouvé tout seul
+  const ref = String(Date.now()).slice(-5);
+  await page.getByTestId("sms").fill(`Transfert de 26000 FCFA vers 690000100 reussi. ID transaction: PP241217.0930.A${ref}. Orange Money`);
+  await expect(page.getByTestId("payment-code")).toHaveValue(`PP241217.0930.A${ref}`);
+  await expect(page.getByTestId("code-ok")).toBeVisible();
+  await page.getByTestId("send-code").click();
   await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "paiement_a_verifier");
   await expect(page.getByTestId("thanks")).toBeVisible();
-  await expect(page.getByTestId("cart-count")).toHaveCount(0);
+  await expect(page.getByTestId("payment-panel")).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });
 
 test("commande en retrait ; un code déjà utilisé est refusé", async ({ page }) => {
   await login(page, "690000006");
-  const code = `E2E-RET-${Date.now()}`;
+  const code = String(Date.now()).slice(-11); // identifiant MTN : des chiffres
   for (const attempt of [1, 2]) {
     await addFirstProducts(page, 2);
     await page.goto("/panier");
@@ -67,14 +82,39 @@ test("commande en retrait ; un code déjà utilisé est refusé", async ({ page 
     await page.locator('input[name="name"]').fill("Client Retrait");
     await page.getByRole("button", { name: "Continuer" }).click();
     await expect(page.getByTestId("total")).toHaveText(/20.500.FCFA/); // 12 500 + 8 000, sans frais
+    await page.getByTestId("confirm-order").click();
+    await page.waitForURL(/\/compte\/commandes\//);
     await page.getByLabel("MTN Mobile Money").check();
-    await page.locator('input[name="paymentCode"]').fill(code);
-    await page.getByRole("button", { name: "Valider ma commande" }).click();
+    await expect(page.getByTestId("open-operator")).toHaveAttribute("href", "tel:*126%23");
+    await page.getByTestId("payment-code").fill("12");
+    await page.getByTestId("payment-code").fill(code);
+    await page.getByTestId("send-code").click();
     if (attempt === 1) {
-      await page.waitForURL(/\/compte\/commandes\//);
       await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "paiement_a_verifier");
     } else {
       await expect(page.getByText("déjà été utilisé")).toBeVisible();
+      await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "attente_paiement");
     }
   }
+});
+
+test("un code qui n'a pas la bonne forme est signalé tout de suite", async ({ page }) => {
+  await login(page, "690000006");
+  await addFirstProducts(page, 1);
+  await page.goto("/panier");
+  await page.getByRole("button", { name: "Commander" }).click();
+  await page.getByLabel("Retrait en boutique ou point de retrait").check();
+  await page.locator('select[name="pickupCity"]').selectOption("Yaoundé");
+  const v = await page.locator('select[name="pickupPoint"] option').nth(1).getAttribute("value");
+  await page.locator('select[name="pickupPoint"]').selectOption(v!);
+  await page.locator('input[name="name"]').fill("Client Forme");
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByTestId("confirm-order").click();
+  await page.waitForURL(/\/compte\/commandes\//);
+  await page.getByTestId("payment-code").fill("PP2412");
+  await expect(page.getByTestId("code-warning")).toContainText("ne ressemble pas");
+  await expectNoHorizontalOverflow(page);
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Annuler la commande" }).click();
+  await expect(page.getByTestId("order-status")).toHaveAttribute("data-status", "annulee");
 });

@@ -45,7 +45,7 @@ select lives_ok($$ select reject_payment((select ret from t_orders), 'Code intro
 select is((select status || ':' || payment_rejection_reason from orders where id = (select ret from t_orders)), 'paiement_refuse:Code introuvable', '→ paiement refusé avec motif');
 
 reset role;
-select is((select count(*)::int from order_events where order_id = (select liv from t_orders)), 3, 'chaque étape est historisée');
+select is((select count(*)::int from order_events where order_id = (select liv from t_orders)), 4, 'chaque étape est historisée (dont « en attente de paiement »)');
 
 select * from finish();
 rollback;

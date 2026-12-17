@@ -25,10 +25,10 @@ test("une nouvelle commande allume la cloche de la boutique ; ouvrir la page des
 test("l'envoi WhatsApp exige le secret ; sans jeton Meta il marque les notifications « ignore »", async ({ request }) => {
   const secret = readFileSync(".env.local", "utf8").match(/^CRON_SECRET=(.+)$/m)![1].trim();
   expect((await request.post("/api/notifications/whatsapp")).status()).toBe(401);
-  await createOrder({ mode: "retrait" });
+  const order = await createOrder({ mode: "retrait" });
   const res = await request.post("/api/notifications/whatsapp", { headers: { Authorization: `Bearer ${secret}` } });
   expect(res.status()).toBe(200);
   expect((await res.json()).traitees).toBeGreaterThan(0);
-  const [{ n }] = await sql`select count(*)::int as n from notifications where wa_status is null and created_at > now() - interval '1 minute'`;
+  const [{ n }] = await sql`select count(*)::int as n from notifications where wa_status is null and payload ->> 'order_id' = ${order.id}`;
   expect(n).toBe(0);
 });

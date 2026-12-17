@@ -14,6 +14,7 @@ type Mode = "livraison" | "retrait";
 
 export function CartPage({ data, profile }: { data: CheckoutData; profile: { name: string; phone: string } | null }) {
   const t = useTranslations("cart");
+  const tp = useTranslations("pay");
   const router = useRouter();
   const items = useCart();
   const [step, setStep] = useState<Step>("cart");
@@ -24,8 +25,6 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   const [pickupId, setPickupId] = useState("");
   const [name, setName] = useState(profile?.name ?? "");
   const [phone, setPhone] = useState(profile?.phone ? formatPhone(profile.phone) : "");
-  const [operator, setOperator] = useState<"orange" | "mtn">("orange");
-  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,9 +37,6 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   const pickup = data.pickups.find((p) => p.id === pickupId);
   const fee = mode === "livraison" ? (zone?.feeFcfa ?? 0) : 0;
   const total = subtotal + fee;
-  const boutiqueId = mode === "livraison" ? zone?.boutiqueId : pickup?.boutiqueId;
-  const numbers = boutiqueId ? data.payment[boutiqueId] : undefined;
-  const payNumber = numbers?.[operator] ?? null;
 
   const deliveryValid =
     name.trim().length >= 2 && phone.trim().length >= 9 && (mode === "livraison" ? !!zone && address.trim().length >= 3 : !!pickup);
@@ -58,8 +54,6 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
       address: mode === "livraison" ? address : null,
       contactName: name,
       contactPhone: phone,
-      operator,
-      paymentCode: code,
     });
     if (res.ok) {
       cart.clear();
@@ -208,35 +202,17 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
 
       {step === "payment" && (
         <form className="space-y-3" onSubmit={submit}>
+          <h2 className="font-semibold">{tp("confirmTitle")}</h2>
           {Totals}
           <div className="rounded-xl border border-accent/40 bg-accent/10 p-3 text-sm" role="note">
             <p className="font-semibold">{t("noRefundTitle")}</p>
             <p>{t("noRefund")}</p>
           </div>
-          <fieldset className="grid grid-cols-2 gap-2">
-            <legend className="mb-1 text-sm font-medium">{t("operator")}</legend>
-            {(["orange", "mtn"] as const).map((op) => (
-              <label key={op} className={`card flex cursor-pointer items-center gap-2 p-3 text-sm ${operator === op ? "ring-2 ring-primary" : ""}`}>
-                <input type="radio" name="operator" value={op} checked={operator === op} onChange={() => setOperator(op)} className="accent-[var(--brand-primary)]" />
-                {t(op)}
-              </label>
-            ))}
-          </fieldset>
-          {payNumber ? (
-            <p className="text-sm" data-testid="pay-instructions">
-              {t("payInstructions", { amount: formatFcfa(total), number: formatPhone(payNumber), operator: t(operator) })}
-            </p>
-          ) : (
-            <p className="text-sm text-red-700">{t("noNumber")}</p>
-          )}
-          <label className="block space-y-1">
-            <span className="text-sm font-medium">{t("code")}</span>
-            <input name="paymentCode" className="input" placeholder={t("codePlaceholder")} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" required minLength={4} />
-          </label>
+          <p className="text-sm text-ink/70" data-testid="confirm-hint">{tp("confirmHint")}</p>
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <div className="flex gap-2">
             <button type="button" className="btn-outline flex-1" onClick={() => setStep("delivery")}>{t("back")}</button>
-            <button className="btn-primary flex-1" disabled={busy || !payNumber || code.trim().length < 4}>{busy ? t("placing") : t("placeOrder")}</button>
+            <button className="btn-primary flex-1" disabled={busy} data-testid="confirm-order">{busy ? t("placing") : tp("confirm")}</button>
           </div>
         </form>
       )}

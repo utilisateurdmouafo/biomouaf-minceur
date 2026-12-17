@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getUserId } from "@/lib/auth";
 
 export type OrderStatus =
-  | "paiement_a_verifier" | "paiement_refuse" | "payee" | "preparation" | "pret_a_retirer" | "attribuee"
+  | "attente_paiement" | "paiement_a_verifier" | "paiement_refuse" | "payee" | "preparation" | "pret_a_retirer" | "attribuee"
   | "expediee" | "en_route" | "livree" | "retiree" | "annulee";
 
 export type OrderDetail = {

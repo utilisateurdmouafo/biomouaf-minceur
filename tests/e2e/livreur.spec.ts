@@ -29,7 +29,7 @@ test("le livreur voit sa livraison, part puis livre ; le client voit « livrée 
   const [o] = await sql`select status from orders where id = ${order.id}`;
   expect(o.status).toBe("livree");
   const events = await sql`select status from order_events where order_id = ${order.id} order by id`;
-  expect(events.map((e) => e.status)).toEqual(["paiement_a_verifier", "payee", "attribuee", "en_route", "livree"]);
+  expect(events.map((e) => e.status)).toEqual(["attente_paiement", "paiement_a_verifier", "payee", "attribuee", "en_route", "livree"]);
 });
 
 test("le livreur se rend indisponible", async ({ page }) => {

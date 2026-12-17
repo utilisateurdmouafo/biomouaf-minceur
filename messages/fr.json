@@ -148,7 +148,7 @@
     "continue": "Continuer",
     "back": "Retour",
     "noRefundTitle": "À lire avant de payer",
-    "noRefund": "Une commande payée n'est pas remboursée. Tant que vous n'avez pas payé, vous pouvez simplement quitter cette page : rien n'est commandé.",
+    "noRefund": "Une commande payée n'est pas remboursée. Tant que vous n'avez pas payé, vous pouvez annuler la commande.",
     "operator": "Moyen de paiement",
     "orange": "Orange Money",
     "mtn": "MTN Mobile Money",
@@ -173,6 +173,7 @@
     "mine": "Mes commandes",
     "none": "Aucune commande pour l'instant.",
     "status": {
+      "attente_paiement": "En attente de paiement",
       "paiement_a_verifier": "Paiement en cours de vérification",
       "paiement_refuse": "Paiement refusé",
       "payee": "Payée",
@@ -921,5 +922,25 @@
         "example": "Commande n° 12 à Odza : « Itinéraire » ouvre la carte jusqu'au client."
       }
     }
+  },
+  "pay": {
+    "reserved": "Votre commande est enregistrée et vos produits sont réservés pendant 24 h. Il reste à payer : suivez les 2 étapes ci-dessous. Vous pouvez quitter cette page et revenir plus tard depuis « Mes commandes ».",
+    "refused": "La boutique n'a pas pu valider votre paiement : {reason}. Vérifiez puis envoyez un nouveau code.",
+    "step1": "1. Envoyez le montant exact",
+    "amount": "Montant à envoyer",
+    "number": "Numéro {operator} de la boutique",
+    "copyAmount": "Copier",
+    "copyNumber": "Copier",
+    "copied": "Copié",
+    "open": "Ouvrir {operator} ({code})",
+    "step2": "2. Collez ici le SMS de confirmation reçu",
+    "smsPlaceholder": "Appuyez longuement ici puis « Coller » : le code est trouvé tout seul",
+    "codeOk": "Le code a la bonne forme.",
+    "codeShapeOrange": "Ce code ne ressemble pas à un code Orange Money (ex. PP241217.0930.A12345). Vérifiez-le dans le SMS.",
+    "codeShapeMtn": "Ce code ne ressemble pas à un identifiant MTN (une suite de 8 à 13 chiffres). Vérifiez-le dans le SMS.",
+    "send": "J'ai payé : envoyer le code",
+    "confirmTitle": "Vérifiez et validez",
+    "confirm": "Valider ma commande et payer",
+    "confirmHint": "Votre commande est enregistrée tout de suite et vos produits réservés 24 h. Vous payez à l'étape suivante, sans rien perdre si vous quittez la page."
   }
 }

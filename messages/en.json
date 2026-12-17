@@ -148,7 +148,7 @@
     "continue": "Continue",
     "back": "Back",
     "noRefundTitle": "Please read before paying",
-    "noRefund": "A paid order is not refunded. Until you pay, you can simply leave this page: nothing is ordered.",
+    "noRefund": "A paid order is not refunded. Until you have paid, you can cancel the order.",
     "operator": "Payment method",
     "orange": "Orange Money",
     "mtn": "MTN Mobile Money",
@@ -173,6 +173,7 @@
     "mine": "My orders",
     "none": "No orders yet.",
     "status": {
+      "attente_paiement": "Awaiting payment",
       "paiement_a_verifier": "Payment being checked",
       "paiement_refuse": "Payment rejected",
       "payee": "Paid",
@@ -921,5 +922,25 @@
         "example": "Order #12 in Odza: directions open the map."
       }
     }
+  },
+  "pay": {
+    "reserved": "Your order is saved and your products are reserved for 24 h. All that's left is to pay: follow the 2 steps below. You can leave this page and come back later from « My orders ».",
+    "refused": "The shop could not confirm your payment: {reason}. Check, then send a new code.",
+    "step1": "1. Send the exact amount",
+    "amount": "Amount to send",
+    "number": "Shop's {operator} number",
+    "copyAmount": "Copy",
+    "copyNumber": "Copy",
+    "copied": "Copied",
+    "open": "Open {operator} ({code})",
+    "step2": "2. Paste the confirmation SMS here",
+    "smsPlaceholder": "Long-press here then « Paste »: the code is found automatically",
+    "codeOk": "The code looks right.",
+    "codeShapeOrange": "This doesn't look like an Orange Money code (e.g. PP241217.0930.A12345). Check it in the SMS.",
+    "codeShapeMtn": "This doesn't look like an MTN transaction ID (8 to 13 digits). Check it in the SMS.",
+    "send": "I've paid: send the code",
+    "confirmTitle": "Check and confirm",
+    "confirm": "Confirm my order and pay",
+    "confirmHint": "Your order is saved right away and your products reserved for 24 h. You pay at the next step, nothing is lost if you leave the page."
   }
 }

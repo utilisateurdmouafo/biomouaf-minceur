@@ -12,8 +12,8 @@ const schema = z.object({
   address: z.string().trim().max(500).nullable(),
   contactName: z.string().trim().min(2).max(100),
   contactPhone: z.string().trim(),
-  operator: z.enum(["orange", "mtn"]),
-  paymentCode: z.string().trim().min(4).max(60),
+  operator: z.enum(["orange", "mtn"]).nullable().optional(),
+  paymentCode: z.string().trim().min(4).max(60).nullable().optional(), // sans code : « en attente de paiement »
 });
 
 export type PlaceOrderInput = z.input<typeof schema>;
@@ -42,8 +42,8 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     p_quarter: d.mode === "livraison" ? d.quarter : null,
     p_address: d.mode === "livraison" ? d.address : null,
     p_contact_phone: phone,
-    p_operator: d.operator,
-    p_payment_code: d.paymentCode,
+    p_operator: d.operator ?? null,
+    p_payment_code: d.paymentCode ?? null,
     p_contact_name: d.contactName,
   });
   if (error) {
