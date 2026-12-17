@@ -30,7 +30,7 @@
     "roleNames": {
       "client": "Cliente",
       "gerant": "Gérant (admin)",
-      "boutique": "Vendeuse (boutique)",
+      "boutique": "Vendeur·se",
       "livreur": "Livreur",
       "dieteticien": "Diététicien",
       "dieteticienne_principale": "Diététicienne principale"
@@ -334,7 +334,7 @@
         "client": "Client (retirer de l'équipe)",
         "dieteticien": "Diététicien",
         "dieteticienne_principale": "Diététicienne principale",
-        "boutique": "Boutique",
+        "boutique": "Vendeur·se",
         "livreur": "Livreur",
         "gerant": "Gérant (administrateur)"
       },
@@ -903,7 +903,7 @@
         "title": "Ajouter une personne à l'équipe",
         "steps": [
           "Ouvrez « Équipe », partie « Ajouter une personne ».",
-          "Entrez son adresse Google (Gmail), choisissez son rôle et, pour une boutique ou un livreur, sa boutique.",
+          "Entrez son adresse Google (Gmail), choisissez son rôle et, pour un·e vendeur·se ou un livreur, sa boutique.",
           "Touchez « Ajouter ». Elle reçoit ce rôle dès qu'elle se connecte avec « Continuer avec Google ».",
           "Pour retirer quelqu'un, changez son rôle en « Client (retirer de l'équipe) »."
         ],

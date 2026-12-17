@@ -30,7 +30,7 @@
     "roleNames": {
       "client": "Client",
       "gerant": "Manager (admin)",
-      "boutique": "Seller (shop)",
+      "boutique": "Seller",
       "livreur": "Delivery",
       "dieteticien": "Dietitian",
       "dieteticienne_principale": "Head dietitian"
@@ -334,7 +334,7 @@
         "client": "Customer (remove from team)",
         "dieteticien": "Dietitian",
         "dieteticienne_principale": "Lead dietitian",
-        "boutique": "Shop",
+        "boutique": "Seller",
         "livreur": "Delivery rider",
         "gerant": "Manager (admin)"
       },

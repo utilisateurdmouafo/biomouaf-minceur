@@ -62,7 +62,7 @@ test("accueil : « Bonjour <prénom> et bienvenue » pour la personne connectée
 for (const [phone, role, label] of [
   ["690000006", "client", "Cliente"],
   ["690000005", "gerant", "Gérant (admin)"],
-  ["690000003", "boutique", "Vendeuse (boutique)"],
+  ["690000003", "boutique", "Vendeur·se"],
   ["690000004", "livreur", "Livreur"],
   ["690000001", "dieteticienne_principale", "Diététicienne principale"],
 ] as const) {
