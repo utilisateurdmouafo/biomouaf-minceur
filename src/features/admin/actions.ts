@@ -220,6 +220,9 @@ export async function saveSettings(_: FormState, form: FormData): Promise<FormSt
     price_bilan_fcfa: int(0), price_suivi_fcfa: int(0), slot_minutes: z.coerce.number().int().min(10).max(180),
     consult_days: z.array(z.coerce.number().int().min(1).max(7)).max(7),
     consult_start: hhmm, consult_end: hhmm,
+    cashout_fee_mode: z.enum(["pourcent", "fixe", "aucun"]),
+    cashout_fee_percent: z.coerce.number().min(0).max(20),
+    cashout_fee_min_fcfa: int(0), cashout_fee_fixed_fcfa: int(0),
   }).refine((v) => v.consult_start < v.consult_end).safeParse({ ...Object.fromEntries(form), consult_days: form.getAll("consult_days") });
   if (!i.success) return { ok: false, message: "invalid" };
   const supabase = await createClient();

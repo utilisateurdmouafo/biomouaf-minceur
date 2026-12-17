@@ -8,6 +8,7 @@ import { formatPhone } from "@/lib/phone";
 import { cart, useCart } from "./cart-store";
 import { placeOrder, type PlaceOrderResult } from "@/features/commandes/place-order";
 import type { CheckoutData } from "@/features/commandes/checkout-data";
+import { cashoutFee } from "@/features/commandes/cashout-fee";
 
 type Step = "cart" | "delivery" | "payment";
 type Mode = "livraison" | "retrait";
@@ -36,7 +37,8 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
   const zone = data.zones.find((z) => z.id === zoneId);
   const pickup = data.pickups.find((p) => p.id === pickupId);
   const fee = mode === "livraison" ? (zone?.feeFcfa ?? 0) : 0;
-  const total = subtotal + fee;
+  const momoFee = cashoutFee(subtotal + fee, data.cashout);
+  const total = subtotal + fee + momoFee;
 
   const boutiqueId = mode === "livraison" ? zone?.boutiqueId : pickup?.boutiqueId;
   // Articles que la boutique choisie n'a pas en quantité suffisante (vérifié avant de commander)
@@ -85,6 +87,9 @@ export function CartPage({ data, profile }: { data: CheckoutData; profile: { nam
       <div className="flex justify-between gap-2"><dt>{t("subtotal")}</dt><dd>{formatFcfa(subtotal)}</dd></div>
       {step !== "cart" && mode === "livraison" && zone && (
         <div className="flex justify-between gap-2"><dt>{t("deliveryFee")}</dt><dd>{formatFcfa(fee)}</dd></div>
+      )}
+      {step !== "cart" && momoFee > 0 && (
+        <div className="flex justify-between gap-2" data-testid="momo-fee-line"><dt>{t("momoFee")}</dt><dd data-testid="momo-fee">{formatFcfa(momoFee)}</dd></div>
       )}
       {step !== "cart" && (
         <div className="flex justify-between gap-2 text-base font-bold"><dt>{t("total")}</dt><dd data-testid="total">{formatFcfa(total)}</dd></div>

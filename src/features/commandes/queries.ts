@@ -9,7 +9,7 @@ export type OrderStatus =
 export type OrderDetail = {
   id: string; number: number; status: OrderStatus; mode: "livraison" | "retrait" | "devis"; created_at: string;
   city: string | null; quarter: string | null; address: string | null; contact_name: string; contact_phone: string | null;
-  subtotal_fcfa: number; delivery_fee_fcfa: number; total_fcfa: number; payment_operator: "orange" | "mtn" | null; payment_code: string | null;
+  subtotal_fcfa: number; delivery_fee_fcfa: number; cashout_fee_fcfa: number; total_fcfa: number; payment_operator: "orange" | "mtn" | null; payment_code: string | null;
   payment_rejection_reason: string | null; agency_name: string | null; shipment_number: string | null; delivery_method: "livreur" | "agence" | null;
   boutique_id: string; client_id: string;
   pickup_points: { name: string; address: string } | null;
@@ -17,7 +17,7 @@ export type OrderDetail = {
   order_events: { status: OrderStatus; note: string | null; created_at: string }[];
 };
 
-const DETAIL = `id, number, status, mode, created_at, city, quarter, address, contact_name, contact_phone, subtotal_fcfa, delivery_fee_fcfa,
+const DETAIL = `id, number, status, mode, created_at, city, quarter, address, contact_name, contact_phone, subtotal_fcfa, delivery_fee_fcfa, cashout_fee_fcfa,
   total_fcfa, payment_operator, payment_code, payment_rejection_reason, agency_name, shipment_number, delivery_method, boutique_id, client_id,
   pickup_points(name, address), order_items(product_id, name, unit_price_fcfa, qty, available), order_events(status, note, created_at)`;
 

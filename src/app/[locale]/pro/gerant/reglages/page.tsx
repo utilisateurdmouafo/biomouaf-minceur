@@ -12,7 +12,7 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
   const format = await getFormatter();
   const supabase = await createClient();
   const [{ data: s }, { data: products }, { data: closed }] = await Promise.all([
-    supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes, consult_days, consult_start, consult_end, announcement_fr, announcement_en, featured_product_id, show_example_testimonials").single(),
+    supabase.from("settings").select("price_bilan_fcfa, price_suivi_fcfa, slot_minutes, consult_days, consult_start, consult_end, announcement_fr, announcement_en, featured_product_id, show_example_testimonials, cashout_fee_mode, cashout_fee_percent, cashout_fee_min_fcfa, cashout_fee_fixed_fcfa").single(),
     supabase.from("products").select("id, name_fr, promo_percent").eq("active", true).order("position"),
     supabase.from("closed_days").select("day, reason").gte("day", new Date().toISOString().slice(0, 10)).order("day"),
   ]);
@@ -25,6 +25,22 @@ export default async function SettingsAdmin({ params }: { params: Promise<{ loca
           <Field label={t("priceSuivi")}><input name="price_suivi_fcfa" type="number" min={0} step={500} required inputMode="numeric" defaultValue={s?.price_suivi_fcfa} className="input" /></Field>
           <Field label={t("slotMinutes")}><input name="slot_minutes" type="number" min={10} max={180} step={5} required inputMode="numeric" defaultValue={s?.slot_minutes} className="input" /></Field>
         </div>
+        <fieldset className="space-y-2" data-testid="momo-fee-settings">
+          <legend className="text-sm font-semibold">{t("momoFeeTitle")}</legend>
+          <p className="text-xs text-ink/70">{t("momoFeeHint")}</p>
+          <div className="grid gap-2 sm:grid-cols-4">
+            <Field label={t("momoFeeMode")}>
+              <select name="cashout_fee_mode" defaultValue={s?.cashout_fee_mode ?? "pourcent"} className="input">
+                <option value="pourcent">{t("momoFeePercentMode")}</option>
+                <option value="fixe">{t("momoFeeFixedMode")}</option>
+                <option value="aucun">{t("momoFeeNone")}</option>
+              </select>
+            </Field>
+            <Field label={t("momoFeePercent")}><input name="cashout_fee_percent" type="number" min={0} max={20} step={0.1} required inputMode="decimal" defaultValue={s?.cashout_fee_percent ?? 1.5} className="input" /></Field>
+            <Field label={t("momoFeeMin")}><input name="cashout_fee_min_fcfa" type="number" min={0} step={50} required inputMode="numeric" defaultValue={s?.cashout_fee_min_fcfa ?? 50} className="input" /></Field>
+            <Field label={t("momoFeeFixed")}><input name="cashout_fee_fixed_fcfa" type="number" min={0} step={50} required inputMode="numeric" defaultValue={s?.cashout_fee_fixed_fcfa ?? 0} className="input" /></Field>
+          </div>
+        </fieldset>
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t("consultDays")}</legend>
           <div className="flex flex-wrap gap-1.5">
