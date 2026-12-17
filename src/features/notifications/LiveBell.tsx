@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/browser";
@@ -36,7 +37,7 @@ type Alert = { id: string; text: string; href: string };
 
 /**
  * Cloche vivante : prévenue à la seconde (temps réel), avec une vérification toutes les 15 s en secours. Si oui : carillon, vibration, cloche qui clignote,
- * bandeau bien visible en haut de l'écran, titre de l'onglet qui clignote, et la page se met à jour.
+ * pop-up au milieu de l'écran (« OK » pour continuer, la notification reste dans la cloche), titre de l'onglet qui clignote, et la page se met à jour.
  */
 export function LiveBell({ initial, label, role, userId }: { initial: number; label: string; role: string; userId: string | null }) {
   const t = useTranslations();
@@ -45,6 +46,9 @@ export function LiveBell({ initial, label, role, userId }: { initial: number; la
   const [unread, setUnread] = useState(initial);
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const last = useRef(initial);
+  const okRef = useRef<HTMLButtonElement>(null);
+  // La pop-up prend le focus : « OK » d'un coup de pouce ou avec Entrée
+  useEffect(() => { if (alerts.length > 0) okRef.current?.focus(); }, [alerts.length]);
 
   useEffect(() => { setUnread(initial); last.current = initial; }, [initial]);
 
@@ -96,19 +100,29 @@ export function LiveBell({ initial, label, role, userId }: { initial: number; la
           </span>
         )}
       </Link>
-      {alerts.length > 0 && (
-        <div className="fixed inset-x-2 top-2 z-[60] mx-auto max-w-md space-y-2" role="alert" data-testid="live-alerts">
-          {alerts.map((a) => (
-            <div key={a.id} className="alert-flash flex items-center gap-3 rounded-2xl border-2 border-accent bg-white p-3 shadow-[0_12px_32px_rgba(184,85,0,0.35)]">
-              <span className="bell-ring text-2xl" aria-hidden>🔔</span>
-              <p className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink">{a.text}</p>
-              <Link href={a.href} onClick={() => setAlerts((x) => x.filter((y) => y.id !== a.id))} className="btn-primary min-h-10 shrink-0 px-3 text-sm" data-testid="live-alert-open">
-                {t("notifications.open")}
-              </Link>
-              <button type="button" onClick={() => setAlerts((x) => x.filter((y) => y.id !== a.id))} className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-ink/60 hover:bg-black/5" aria-label={t("notifications.dismiss")}>✕</button>
-            </div>
-          ))}
-        </div>
+      {alerts.length > 0 && createPortal( // hors de l'en-tête (son flou casserait le centrage)
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]" data-testid="live-alerts-backdrop">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="live-alerts-title" data-testid="live-alerts"
+            className="alert-pop w-full max-w-sm space-y-4 rounded-3xl border-2 border-accent bg-white p-5 text-center shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+            <span className="bell-ring mx-auto flex size-16 items-center justify-center rounded-full bg-accent/10 text-4xl" aria-hidden>🔔</span>
+            <h2 id="live-alerts-title" className="font-serif text-2xl leading-tight text-ink">{t(alerts.length > 1 ? "notifications.popupTitleMany" : "notifications.popupTitle", { n: alerts.length })}</h2>
+            <ul className="space-y-2 text-left">
+              {alerts.map((a) => (
+                <li key={a.id} className="flex items-center gap-2 rounded-2xl bg-accent/5 p-3">
+                  <p className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink">{a.text}</p>
+                  <Link href={a.href} onClick={() => setAlerts([])} className="btn min-h-10 shrink-0 border border-primary/30 bg-white px-3 text-sm text-primary-dark" data-testid="live-alert-open">
+                    {t("notifications.open")}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <button type="button" ref={okRef} onClick={() => setAlerts([])} className="btn-primary min-h-12 w-full text-base" data-testid="live-alerts-ok">
+              {t("notifications.ok")}
+            </button>
+            <p className="text-xs text-ink/60">{t("notifications.popupHint")}</p>
+          </div>
+        </div>,
+        document.body,
       )}
     </>
   );

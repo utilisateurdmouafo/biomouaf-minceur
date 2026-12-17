@@ -499,7 +499,11 @@
     "payment": {
       "payee": "validé",
       "refuse": "refusé"
-    }
+    },
+    "ok": "OK",
+    "popupTitle": "Nouvelle notification",
+    "popupTitleMany": "{n} nouvelles notifications",
+    "popupHint": "Elle reste dans la cloche pour plus tard."
   },
   "admin": {
     "save": "Enregistrer",

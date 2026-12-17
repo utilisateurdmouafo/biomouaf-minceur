@@ -499,7 +499,11 @@
     "payment": {
       "payee": "approved",
       "refuse": "declined"
-    }
+    },
+    "ok": "OK",
+    "popupTitle": "New notification",
+    "popupTitleMany": "{n} new notifications",
+    "popupHint": "It stays in the bell for later."
   },
   "admin": {
     "save": "Save",
