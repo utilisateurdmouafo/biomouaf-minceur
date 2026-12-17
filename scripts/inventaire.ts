@@ -1,4 +1,4 @@
-/**
+/** (relancé le 17/12 après le nettoyage des essais)
  * Inventaire LECTURE SEULE de la base en ligne : ce qui vient des exemples de construction et ce qui a été ajouté à la main.
  * N'écrit rien. N'affiche ni téléphone ni e-mail complet (prénoms et e-mails masqués seulement).
  * Variables : SUPABASE_URL et SUPABASE_SECRET_KEY.
