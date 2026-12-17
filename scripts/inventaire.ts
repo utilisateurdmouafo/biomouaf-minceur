@@ -1,4 +1,4 @@
-/** (relancé le 17/12 après changement du numéro Orange)
+/** (relancé le 17/12 19:20 : notifications des commandes de Douala)
  * Inventaire LECTURE SEULE de la base en ligne : ce qui vient des exemples de construction et ce qui a été ajouté à la main.
  * N'écrit rien. N'affiche ni téléphone ni e-mail complet (prénoms et e-mails masqués seulement).
  * Variables : SUPABASE_URL et SUPABASE_SECRET_KEY.
@@ -75,5 +75,15 @@ async function stockDetail() {
   for (const z of await all("pickup_points", "city,name,active,boutique_id")) console.log(`${z.city} ${z.name} ${z.active ? "" : "(inactif)"} -> ${bout.get(z.boutique_id)}`);
   console.log("\n=== COMMANDES RÉCENTES");
   for (const o of await all("orders", "number,status,created_at,boutique_id")) console.log(`n°${o.number} ${o.status} ${o.created_at.slice(0, 16)} ${bout.get(o.boutique_id)}`);
+  console.log("\n=== ÉQUIPE ET BOUTIQUE");
+  const staff = (await all("profiles", "id,full_name,role,boutique_id")).filter((p) => p.role !== "client");
+  for (const p of staff) console.log(`${p.role} ${String(p.full_name ?? "").split(" ")[0]} -> ${bout.get(p.boutique_id) ?? "(aucune boutique)"}`);
+  console.log("\n=== INVITATIONS PAR NUMÉRO");
+  for (const i of await all("staff_phone_invites", "role,full_name,boutique_id,created_at")) console.log(`${i.created_at.slice(0, 16)} ${i.role} ${String(i.full_name).split(" ")[0]} -> ${bout.get(i.boutique_id)}`);
+  console.log("\n=== NOTIFICATIONS DES COMMANDES (24 h)");
+  const role = new Map(staff.map((p) => [p.id, `${p.role}@${bout.get(p.boutique_id) ?? "-"}`]));
+  const since = new Date(Date.now() - 86400_000).toISOString();
+  for (const n of await all("notifications", "user_id,kind,payload,created_at,read_at,wa_status"))
+    if (n.created_at >= since && String(n.kind).startsWith("commande")) console.log(`${n.created_at.slice(0, 16)} ${n.kind} n°${n.payload?.number} -> ${role.get(n.user_id) ?? "cliente"} ${n.read_at ? "lue" : "non lue"} wa=${n.wa_status}`);
 }
 stockDetail().then(() => main()).catch((e) => { console.error(e); process.exit(1); });
