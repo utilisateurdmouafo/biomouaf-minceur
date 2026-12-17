@@ -10,6 +10,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Fraunces, Inter } from "next/font/google";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { VisitPing } from "@/features/trafic/VisitPing";
 import "../globals.css";
 
 // Titres en serif (noms de produits, titres de sections)
@@ -73,6 +74,7 @@ export default async function LocaleLayout({
           <main className="mx-auto w-full max-w-[1080px] flex-1 px-4 py-5 sm:px-6"><PageFade>{children}</PageFade></main>
           <Footer />
           <Toaster />
+          <VisitPing />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -234,7 +234,8 @@
       "livreurView": "Vue livreur",
       "clientView": "Vue cliente",
       "rdvPayments": "Paiements RDV",
-      "guide": "Guide"
+      "guide": "Guide",
+      "traffic": "Trafic"
     },
     "shop": {
       "title": "Commandes de la boutique",
@@ -1013,5 +1014,32 @@
     "ok": "J'ai compris",
     "iosStep1": "Touchez le bouton Partager (carré avec une flèche vers le haut).",
     "iosStep2": "Choisissez « Sur l'écran d'accueil », puis « Ajouter »."
+  },
+  "traffic": {
+    "title": "Trafic du site",
+    "intro": "Personnes venues sur le site (un téléphone ou un ordinateur = une personne). Les visites de l'équipe ne sont pas comptées.",
+    "online": "En ligne maintenant",
+    "onlineConnected": "dont {n} connectée(s) à leur compte",
+    "today": "Aujourd'hui",
+    "visitors": "Visiteurs",
+    "connected": "Connectées à leur compte",
+    "pages": "Pages vues",
+    "byDay": "Par jour",
+    "byMonth": "Par mois",
+    "byYear": "Par an",
+    "last30": "30 derniers jours",
+    "last12": "12 derniers mois",
+    "allYears": "Depuis le début",
+    "total": "Total",
+    "loading": "Chargement…",
+    "error": "Impossible de charger les chiffres. Réessayez.",
+    "retry": "Réessayer",
+    "since": "Le comptage a commencé le 17/12/2026.",
+    "refresh": "Mise à jour toute seule chaque 30 s",
+    "pagesToday": "Pages vues aujourd'hui",
+    "thisMonth": "Ce mois : {n}",
+    "connectedShort": "Connectées",
+    "visitorsShort": "Visiteurs",
+    "pagesShort": "Pages"
   }
 }

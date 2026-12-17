@@ -367,3 +367,11 @@ Rulings :
 - Bloc « Alertes sur ce téléphone » en haut de l'espace pro (gérant, vendeur·se, livreur) : Activer / Envoyer un essai / Désactiver. iPhone : seulement dans l'application installée (iOS 16.4+).
 - 20:35 Dario : plus de bloc « Alertes sur ce téléphone » ni d'essai. L'autorisation est demandée une seule fois, au premier toucher dans l'espace pro (gérant, vendeur·se, livreur), puis tout est silencieux.
 - 20:41 Dario : page de paiement réécrite en 5 étapes numérotées (opérateur, composer #150#/*126# et envoyer le montant au numéro, coller le SMS, envoyer le code, vérification par la boutique), textes inutiles retirés. Même panneau pour les rendez-vous.
+
+## 17/12 soir : trafic du site (espace gérant)
+
+- Demande de Dario : voir le nombre de personnes en ligne maintenant, et les visiteurs / personnes connectées par jour, mois et an, avec un graphique, sans surcharger le site.
+- Migration 0049 : table site_visits (une ligne par appareil et par jour, jour du Cameroun), RPC ping_visite (anon + connectés), trafic_en_ligne et trafic_stats (gérant seul). Table fermée au public (droits explicites, exception ajoutée au test droits).
+- VisitPing (src/features/trafic) dans le layout : le navigateur prévient directement Supabase à chaque page ouverte, puis une fois par minute si l'onglet est affiché. Render n'est pas sollicité, la copie Cloudflare des pages publiques reste intacte. Les robots de test ne comptent pas (sauf localStorage bm-trafic-test).
+- Page /pro/gerant/trafic (onglet « Trafic ») : en ligne maintenant (vu dans les 2 min 30, mis à jour toutes les 30 s), tuiles aujourd'hui / mois / année, graphique en barres par jour (30 j), par mois (12 mois), par an, tableau des chiffres.
+- Ruling : une personne = un appareil (téléphone ou ordinateur) ; « connectées » = comptes différents ; les visites de l'équipe (tout rôle sauf client) ne sont pas comptées. Le comptage commence à la mise en ligne, pas d'historique avant.

@@ -20,7 +20,7 @@ const BY_ROLE: Record<string, string[]> = {
   "690000003": ["/pro/boutique", "/pro/boutique/stock", "/pro/boutique/rendez-vous"],
   "690000004": ["/pro/livreur"],
   "690000001": ["/pro/dieteticien", "/pro/dieteticien/disponibilites", "/pro/dieteticien/clients", "/pro/devis"],
-  "690000005": ["/pro/gerant/produits", "/pro/gerant/espaces", "/pro/gerant/equipe", "/pro/gerant/lieux", "/pro/gerant/zones", "/pro/gerant/reglages"],
+  "690000005": ["/pro/gerant/produits", "/pro/gerant/espaces", "/pro/gerant/equipe", "/pro/gerant/lieux", "/pro/gerant/zones", "/pro/gerant/reglages", "/pro/gerant/trafic"],
 };
 
 for (const locale of ["", "/en"]) {

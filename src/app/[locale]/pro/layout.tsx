@@ -14,7 +14,7 @@ const NAV: Record<Exclude<Role, "client">, { href: string; key: string }[]> = {
   dieteticienne_principale: [{ href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/devis", key: "quotes" }, { href: "/pro/temoignages", key: "testimonials" }, GUIDE],
   gerant: [
     { href: "/pro/boutique", key: "orders" }, { href: "/pro/dieteticien", key: "agenda" }, { href: "/pro/dieteticien/disponibilites", key: "availability" }, { href: "/pro/boutique/rendez-vous", key: "rdvPayments" }, { href: "/pro/gerant/produits", key: "products" }, { href: "/pro/boutique/stock", key: "stock" }, { href: "/pro/gerant/espaces", key: "spaces" }, { href: "/pro/gerant/equipe", key: "team" },
-    { href: "/pro/gerant/lieux", key: "places" }, { href: "/pro/gerant/zones", key: "zones" }, { href: "/pro/gerant/reglages", key: "settings" }, { href: "/pro/devis", key: "quotes" }, { href: "/pro/temoignages", key: "testimonials" },
+    { href: "/pro/gerant/lieux", key: "places" }, { href: "/pro/gerant/zones", key: "zones" }, { href: "/pro/gerant/reglages", key: "settings" }, { href: "/pro/gerant/trafic", key: "traffic" }, { href: "/pro/devis", key: "quotes" }, { href: "/pro/temoignages", key: "testimonials" },
     { href: "/pro/dieteticien/clients", key: "clients" }, { href: "/pro/livreur", key: "livreurView" }, { href: "/compte", key: "clientView" }, GUIDE,
   ],
 };

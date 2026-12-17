@@ -234,7 +234,8 @@
       "livreurView": "Courier view",
       "clientView": "Client view",
       "rdvPayments": "Booking payments",
-      "guide": "Guide"
+      "guide": "Guide",
+      "traffic": "Traffic"
     },
     "shop": {
       "title": "Shop orders",
@@ -1013,5 +1014,32 @@
     "ok": "Got it",
     "iosStep1": "Tap the Share button (square with an up arrow).",
     "iosStep2": "Choose “Add to Home Screen”, then “Add”."
+  },
+  "traffic": {
+    "title": "Site traffic",
+    "intro": "People who came to the site (one phone or computer = one person). Team visits are not counted.",
+    "online": "Online now",
+    "onlineConnected": "of whom {n} signed in",
+    "today": "Today",
+    "visitors": "Visitors",
+    "connected": "Signed in",
+    "pages": "Page views",
+    "byDay": "By day",
+    "byMonth": "By month",
+    "byYear": "By year",
+    "last30": "Last 30 days",
+    "last12": "Last 12 months",
+    "allYears": "Since the start",
+    "total": "Total",
+    "loading": "Loading…",
+    "error": "Could not load the figures. Try again.",
+    "retry": "Try again",
+    "since": "Counting started on 17/12/2026.",
+    "refresh": "Updates by itself every 30 s",
+    "pagesToday": "Page views today",
+    "thisMonth": "This month: {n}",
+    "connectedShort": "Signed in",
+    "visitorsShort": "Visitors",
+    "pagesShort": "Pages"
   }
 }
