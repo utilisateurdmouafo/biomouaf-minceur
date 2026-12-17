@@ -19,6 +19,7 @@ async function all(table: string, select = "*") {
   return data as unknown as Record<string, any>[];
 }
 
+async function main() {
 const products = await all("products", "id,slug,name_fr,active,created_at");
 const items = await all("order_items", "order_id,product_id,name,qty");
 const orders = await all("orders", "id,number,client_id,status,total_fcfa,created_at");
@@ -59,3 +60,5 @@ for (const a of await all("appointments", "starts_at,status,client_id,created_at
 console.log("\n=== RÉGLAGES", JSON.stringify(await all("settings")));
 console.log("\n=== IMAGES PRODUITS EXTERNES (Unsplash)");
 for (const i of await all("product_images", "product_id,path")) if (/unsplash|demo\//.test(i.path)) console.log(`${pname.get(i.product_id)} ${i.path.slice(0, 60)}`);
+}
+main().catch((e) => { console.error(e); process.exit(1); });
