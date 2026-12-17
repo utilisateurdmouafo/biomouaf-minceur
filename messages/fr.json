@@ -1006,17 +1006,5 @@
     "ok": "J'ai compris",
     "iosStep1": "Touchez le bouton Partager (carré avec une flèche vers le haut).",
     "iosStep2": "Choisissez « Sur l'écran d'accueil », puis « Ajouter »."
-  },
-  "push": {
-    "title": "Alertes sur ce téléphone",
-    "help": "Recevez une alerte sur votre téléphone, comme WhatsApp, même quand le site est fermé : nouvelle commande payée et livraison confiée.",
-    "onHelp": "Activées sur ce téléphone : nouvelle commande payée et livraison confiée.",
-    "enable": "Activer les alertes",
-    "disable": "Désactiver",
-    "test": "Envoyer un essai",
-    "testSent": "Essai envoyé : regardez en haut de l'écran.",
-    "denied": "Les alertes sont bloquées pour ce site. Autorisez les notifications dans les réglages du navigateur, puis revenez ici.",
-    "iosInstall": "Sur iPhone, installez d'abord l'application (Partager, puis « Sur l'écran d'accueil »), ouvrez-la, puis activez les alertes ici.",
-    "error": "Impossible d'activer les alertes sur ce téléphone. Réessayez."
   }
 }

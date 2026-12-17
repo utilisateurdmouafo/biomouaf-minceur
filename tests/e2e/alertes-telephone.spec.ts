@@ -2,26 +2,16 @@ import { expect, test } from "@playwright/test";
 import { expectNoHorizontalOverflow, login } from "./helpers";
 import { createOrder, sql, SEED } from "./db";
 
-test("espace pro : le livreur voit « Alertes sur ce téléphone » ; le service des alertes est servi", async ({ page, context, request }) => {
-  await context.grantPermissions(["notifications"]);
+test("espace pro : aucun bloc d'alertes affiché ; le service des alertes est servi", async ({ page, request }) => {
   await login(page, "690000004");
   await page.goto("/pro/livreur");
-  const box = page.getByTestId("push-toggle");
-  await expect(box).toBeVisible();
-  await expect(box).toHaveAttribute("data-state", /off|on/);
-  await expect(box).toContainText("livraison confiée");
+  await expect(page.getByText("Alertes sur ce téléphone")).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 
   const sw = await request.get("/api/push/sw");
   expect(sw.status()).toBe(200);
   expect(sw.headers()["service-worker-allowed"]).toBe("/");
   expect(await sw.text()).toContain("showNotification");
-});
-
-test("pas d'alertes téléphone proposées à une cliente", async ({ page }) => {
-  await login(page, "690000006");
-  await page.goto("/compte");
-  await expect(page.getByTestId("push-toggle")).toHaveCount(0);
 });
 
 test("livraison confiée : l'alerte téléphone part aussitôt (et seulement pour ces alertes)", async ({ page }) => {

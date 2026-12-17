@@ -84,13 +84,3 @@ export async function flushPush(): Promise<void> {
     console.error("alertes téléphone", e);
   }
 }
-
-/** Alerte d'essai sur les téléphones de la personne. */
-export async function testPush(userId: string): Promise<number> {
-  const db = admin();
-  const keys = await vapidKeys();
-  if (!db || !keys) return 0;
-  webpush.setVapidDetails(`mailto:${brand.contact.email}`, keys.publicKey, keys.privateKey);
-  const { data: subs } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth").eq("user_id", userId);
-  return subs?.length ? sendTo(db, subs as Sub[], JSON.stringify({ title: brand.name, body: "Essai : les alertes arrivent bien sur ce téléphone.", url: "/pro", tag: "essai" })) : 0;
-}
