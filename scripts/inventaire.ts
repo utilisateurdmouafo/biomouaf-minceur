@@ -67,6 +67,8 @@ async function stockDetail() {
   const prods = new Map((await all("products", "id,slug,active")).map((p) => [p.id, `${p.slug}${p.active ? "" : " (caché)"}`]));
   console.log("\n=== STOCK");
   for (const s of await all("stock", "product_id,boutique_id,qty")) console.log(`${prods.get(s.product_id)} @ ${bout.get(s.boutique_id)} = ${s.qty}`);
+  console.log("\n=== NUMÉROS DE PAIEMENT");
+  for (const b of await all("boutiques", "name,orange_money_number,mtn_money_number")) console.log(`${b.name} Orange ${b.orange_money_number} MTN ${b.mtn_money_number}`);
   console.log("\n=== ZONES");
   for (const z of await all("delivery_zones", "city,name,fee_fcfa,active,boutique_id")) console.log(`${z.city} ${z.name} ${z.fee_fcfa} F ${z.active ? "" : "(inactive)"} -> ${bout.get(z.boutique_id)}`);
   console.log("\n=== POINTS DE RETRAIT");
