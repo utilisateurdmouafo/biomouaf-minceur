@@ -179,7 +179,8 @@
     "shortTitle": "Not enough stock at {shop}:",
     "shortNone": "{name}: out of stock here.",
     "shortSome": "{name}: only {n} left here.",
-    "shortElsewhere": "Available at {shop}: choose that city or pick-up point."
+    "shortElsewhere": "Available at {shop}: choose that city or pick-up point.",
+    "momoFee": "Mobile Money withdrawal fee"
   },
   "orders": {
     "title": "Order no. {number}",
@@ -626,7 +627,16 @@
     "addClosed": "Close this day",
     "removeClosed": "Reopen",
     "noClosed": "No closed day.",
-    "stockLabel": "Stock:"
+    "stockLabel": "Stock:",
+    "momoFeeTitle": "Orange Money / MTN withdrawal fee",
+    "momoFeeHint": "Added to each order's total to cover the cost of withdrawing the money received. Rounded up to 50 FCFA.",
+    "momoFeeMode": "Calculation",
+    "momoFeePercentMode": "Percentage of total",
+    "momoFeeFixedMode": "Fixed amount",
+    "momoFeeNone": "No fee",
+    "momoFeePercent": "Percentage (%)",
+    "momoFeeMin": "Minimum (FCFA)",
+    "momoFeeFixed": "Fixed amount (FCFA)"
   },
   "legal": {
     "privacyLink": "Privacy",

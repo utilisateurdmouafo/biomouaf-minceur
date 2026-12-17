@@ -67,3 +67,5 @@ update products set category_id = (select id from categories where slug = 'mince
 
 -- Tests locaux : pas d'exemples (témoignages, créneaux pris) sauf quand un test les active
 update settings set show_example_testimonials = false;
+-- frais de retrait Mobile Money coupés pour les tests existants (des tests dédiés les activent)
+update settings set cashout_fee_mode = 'aucun';

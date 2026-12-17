@@ -34,6 +34,9 @@ export async function OrderView({ order }: { order: OrderDetail }) {
           {order.delivery_fee_fcfa > 0 && (
             <div className="flex justify-between"><dt>{tc("deliveryFee")}</dt><dd>{formatFcfa(order.delivery_fee_fcfa)}</dd></div>
           )}
+          {order.cashout_fee_fcfa > 0 && (
+            <div className="flex justify-between"><dt>{tc("momoFee")}</dt><dd>{formatFcfa(order.cashout_fee_fcfa)}</dd></div>
+          )}
           <div className="flex justify-between font-bold"><dt>{tc("total")}</dt><dd>{formatFcfa(order.total_fcfa)}</dd></div>
         </dl>
         {order.payment_operator && order.payment_code && (

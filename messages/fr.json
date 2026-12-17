@@ -179,7 +179,8 @@
     "shortTitle": "Pas assez de stock à {shop} :",
     "shortNone": "{name} : plus en stock ici.",
     "shortSome": "{name} : il n'en reste que {n} ici.",
-    "shortElsewhere": "Disponible à {shop} : choisissez cette ville ou ce point de retrait."
+    "shortElsewhere": "Disponible à {shop} : choisissez cette ville ou ce point de retrait.",
+    "momoFee": "Frais de retrait Mobile Money"
   },
   "orders": {
     "title": "Commande n° {number}",
@@ -626,7 +627,16 @@
     "addClosed": "Fermer ce jour",
     "removeClosed": "Rouvrir",
     "noClosed": "Aucun jour fermé.",
-    "stockLabel": "Stock :"
+    "stockLabel": "Stock :",
+    "momoFeeTitle": "Frais de retrait Orange Money / MTN",
+    "momoFeeHint": "Ajoutés au total de chaque commande pour couvrir ce que coûte le retrait de l'argent reçu. Arrondis aux 50 FCFA au-dessus.",
+    "momoFeeMode": "Calcul",
+    "momoFeePercentMode": "Pourcentage du total",
+    "momoFeeFixedMode": "Montant fixe",
+    "momoFeeNone": "Aucun frais",
+    "momoFeePercent": "Pourcentage (%)",
+    "momoFeeMin": "Minimum (FCFA)",
+    "momoFeeFixed": "Montant fixe (FCFA)"
   },
   "legal": {
     "privacyLink": "Confidentialité",

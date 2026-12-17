@@ -329,3 +329,4 @@ Rulings :
 - Ruling : les commandes restent groupées par numéro (Dario s'est corrigé).
 - 17/12 : Dario change le numéro Orange Money de paiement : +237 692 63 44 74 (migration 0039), pour toutes les boutiques.
 - 17/12 10:10 : numéro Orange Money corrigé : +237 692 63 84 74 (migration 0040), toutes les boutiques.
+- 17/12 : frais de retrait Mobile Money ajoutés au total (choix de Dario : 1,5 %, minimum 50 F, arrondi aux 50 F), réglables dans Réglages (migration 0041). Le seed les coupe pour les anciens tests ; tests dédiés les activent.

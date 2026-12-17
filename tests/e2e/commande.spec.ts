@@ -152,3 +152,31 @@ test("stock seulement dans l'autre boutique : le panier le dit avant de commande
     await sql`update stock set qty = ${before} where product_id = ${P} and boutique_id = ${ODZA}`;
   }
 });
+
+test("frais de retrait Mobile Money : ligne à part, ajoutés au montant à payer", async ({ page }) => {
+  await sql`update settings set cashout_fee_mode = 'pourcent', cashout_fee_percent = 1.5, cashout_fee_min_fcfa = 50`;
+  try {
+    await login(page, "690000006");
+    await page.goto("/produit/produit-demo-1");
+    await page.getByRole("button", { name: "Ajouter au panier" }).first().click();
+    await page.goto("/panier");
+    await page.getByRole("button", { name: "Commander" }).click();
+    await page.getByLabel("Retrait en boutique ou point de retrait").check();
+    await page.locator('select[name="pickupCity"]').selectOption("Douala");
+    const d = await page.locator('select[name="pickupPoint"] option').nth(1).getAttribute("value");
+    await page.locator('select[name="pickupPoint"]').selectOption(d!);
+    await page.locator('input[name="name"]').fill("Client Frais");
+    // 12 500 → 1,5 % = 187,5, arrondi à 200
+    await expect(page.getByTestId("momo-fee-line")).toContainText("Frais de retrait Mobile Money");
+    await expect(page.getByTestId("momo-fee")).toHaveText(/200.FCFA/);
+    await expect(page.getByTestId("total")).toHaveText(/12.700.FCFA/);
+    await page.getByRole("button", { name: "Continuer" }).click();
+    await page.getByTestId("confirm-order").click();
+    await page.waitForURL(/\/compte\/commandes\//);
+    await expect(page.getByTestId("pay-amount")).toHaveText(/12.700.FCFA/);
+    await expect(page.getByText("Frais de retrait Mobile Money")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  } finally {
+    await sql`update settings set cashout_fee_mode = 'aucun'`;
+  }
+});
