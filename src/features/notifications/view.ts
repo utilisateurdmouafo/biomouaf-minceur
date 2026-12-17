@@ -9,6 +9,7 @@ export function notificationView(n: NotificationRow, role: string = "client"): N
   const staff = role !== "client";
   switch (n.kind) {
     case "commande_nouvelle":
+    case "commande_attente":
       return { key: n.kind, values: { number: Number(p.number), total: Number(p.total) }, href: `/pro/boutique/commandes/${str(p.order_id)}` };
     case "commande_statut":
       return { key: n.kind, values: { number: Number(p.number), status: str(p.status) }, href: `/compte/commandes/${str(p.order_id)}` };

@@ -525,6 +525,7 @@
     "dismiss": "Close",
     "kinds": {
       "commande_nouvelle": "New order no. {number} ({total}): payment to check.",
+      "commande_attente": "New order no. {number}: waiting for the client's payment.",
       "commande_statut": "Order no. {number}: {status}.",
       "livraison_attribuee": "A delivery is assigned to you: order no. {number}.",
       "commande_livree": "Order no. {number} delivered by the courier.",

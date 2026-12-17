@@ -352,3 +352,8 @@ Rulings :
 - Demande de Dario : Admin > Équipe > Ajouter une personne par son numéro (ex. un livreur), avec un nom retenu sur le site.
 - Migration 0044 : table staff_phone_invites (numéro +2376XXXXXXXX, nom, rôle, boutique), RPC invite_staff_phone / remove_phone_invite, normalize_cm_phone. Le rôle et le nom s'appliquent quand le numéro est prouvé (code saisi, déclencheur zz_on_auth_user_phone_invite), tout de suite si le compte existe. On ne se fie jamais au numéro tapé dans un profil. Invitation Google : nom facultatif aussi (invite_staff_named, staff_invites.full_name).
 - Formulaire : « Avec son numéro (code WhatsApp) » par défaut, ou « Avec Google (Gmail) » ; nom obligatoire.
+
+## 17/12 soir — Commandes de Douala sans notification
+
+- Constat (inventaire en ligne) : la commande n° 17 (Douala) est « en attente de paiement » ; par choix (0036) personne n'était prévenu avant l'envoi du code. Les n° 15 et 16 (Yaoundé) non plus. Et aucun compte vendeur·se n'est rattaché à Douala (seuls les gérants le seraient).
+- Migration 0045 : l'équipe (gérants + vendeur·se de la boutique) est prévenue dès la commande (« commande_attente », sans montant : il n'est pas encore calculé à l'insertion), puis à l'envoi du code (« commande_nouvelle »).

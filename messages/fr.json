@@ -525,6 +525,7 @@
     "dismiss": "Fermer",
     "kinds": {
       "commande_nouvelle": "Nouvelle commande n° {number} ({total}) : paiement à vérifier.",
+      "commande_attente": "Nouvelle commande n° {number} : en attente du paiement de la cliente.",
       "commande_statut": "Commande n° {number} : {status}.",
       "livraison_attribuee": "Une livraison vous est confiée : commande n° {number}.",
       "commande_livree": "Commande n° {number} livrée par le livreur.",

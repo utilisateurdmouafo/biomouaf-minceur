@@ -11,7 +11,8 @@ test("une nouvelle commande allume la cloche de la boutique ; ouvrir la page des
   await expectNoHorizontalOverflow(page);
   await page.getByTestId("bell").click();
   await expect(page).toHaveURL(/\/notifications/);
-  const item = page.getByTestId("notification").filter({ hasText: `Nouvelle commande n° ${number}` });
+  const item = page.getByTestId("notification").filter({ hasText: `Nouvelle commande n° ${number} (` }); // « paiement à vérifier »
+  await expect(page.getByTestId("notification").filter({ hasText: `Nouvelle commande n° ${number} : en attente` })).toBeVisible();
   await expect(item).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await expect.poll(async () => (await sql`select count(*)::int as n from notifications n join profiles p on p.id = n.user_id
